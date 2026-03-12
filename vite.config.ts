@@ -27,7 +27,7 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/app/api': 'http://10.8.0.11:8000',
+      '/app/api': 'http://10.0.0.10:8000',
     },
     host: '0.0.0.0',
     port: 5173,

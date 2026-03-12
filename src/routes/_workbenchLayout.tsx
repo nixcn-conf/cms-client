@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, useRouterState } from '@tanstack/react-router';
 import { Suspense } from 'react';
 import { CheckinScannerNavContainer } from '@/components/checkin/checkin-scanner-nav.container';
+import { CheckinScannerNavSkeleton } from '@/components/checkin/checkin-scanner-nav.skeleton';
 import { AppSidebar } from '@/components/sidebar/app-sidebar.view';
 import { NavUserContainer } from '@/components/sidebar/nav-user.container';
 import { NavUserSkeleton } from '@/components/sidebar/nav-user.skeletion';
@@ -39,7 +40,7 @@ function RouteComponent() {
           </Suspense>
         )}
         secondaryNavExtra={(
-          <Suspense fallback={null}>
+          <Suspense fallback={<CheckinScannerNavSkeleton />}>
             <CheckinScannerNavContainer />
           </Suspense>
         )}
