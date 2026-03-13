@@ -88,6 +88,9 @@ export function EventDetailView({
   event: EventInfo;
   isAttendanceGuideLoading?: boolean;
 }) {
+  const hasDescription = (event.description?.trim().length ?? 0) > 0;
+  const hasAttendanceGuide = (event.attendanceGuide?.trim().length ?? 0) > 0;
+
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-3 py-4 sm:px-4 md:gap-6 md:px-6 md:py-6">
       <div>
@@ -167,15 +170,15 @@ export function EventDetailView({
               <CardTitle>活动介绍</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 px-4 md:px-6">
-              {event.description?.trim()
+              {hasDescription
                 ? (
-                  <div className="prose prose-sm max-w-none break-words text-foreground/90">
-                    <ReactMarkdown>{event.description}</ReactMarkdown>
-                  </div>
-                )
+                    <div className="prose prose-sm max-w-none break-words text-foreground/90">
+                      <ReactMarkdown>{event.description}</ReactMarkdown>
+                    </div>
+                  )
                 : (
-                  <p className="text-sm leading-7 text-foreground/90">暂无活动介绍。</p>
-                )}
+                    <p className="text-sm leading-7 text-foreground/90">暂无活动介绍。</p>
+                  )}
             </CardContent>
           </Card>
 
@@ -187,17 +190,17 @@ export function EventDetailView({
               <CardContent className="px-4 md:px-6">
                 {isAttendanceGuideLoading
                   ? (
-                    <p className="text-sm leading-7 text-muted-foreground">参会指南加载中...</p>
-                  )
-                  : event.attendanceGuide?.trim()
-                    ? (
-                      <div className="prose prose-sm max-w-none break-words text-foreground/90">
-                        <ReactMarkdown>{event.attendanceGuide}</ReactMarkdown>
-                      </div>
+                      <p className="text-sm leading-7 text-muted-foreground">参会指南加载中...</p>
                     )
+                  : hasAttendanceGuide
+                    ? (
+                        <div className="prose prose-sm max-w-none break-words text-foreground/90">
+                          <ReactMarkdown>{event.attendanceGuide}</ReactMarkdown>
+                        </div>
+                      )
                     : (
-                      <p className="text-sm leading-7 text-foreground/90">暂无参会指南。</p>
-                    )}
+                        <p className="text-sm leading-7 text-foreground/90">暂无参会指南。</p>
+                      )}
               </CardContent>
             </Card>
           )}

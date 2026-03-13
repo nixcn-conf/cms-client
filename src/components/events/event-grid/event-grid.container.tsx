@@ -71,21 +71,21 @@ export function EventGridContainer() {
     isLoading
       ? <EventGridSkeleton />
       : (
-        <div className="flex flex-col gap-4">
-          <Tabs value={filter} onValueChange={value => setFilter(value as 'all' | 'joined')} className="gap-0">
-            <TabsList className="w-full sm:w-auto">
-              <TabsTrigger className="flex-1 sm:min-w-24" value="all">全部活动</TabsTrigger>
-              <TabsTrigger className="flex-1 sm:min-w-24" value="joined">已加入</TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <div className="flex flex-col gap-4">
+            <Tabs value={filter} onValueChange={value => setFilter(value as 'all' | 'joined')} className="gap-0">
+              <TabsList className="w-full sm:w-auto">
+                <TabsTrigger className="flex-1 sm:min-w-24" value="all">全部活动</TabsTrigger>
+                <TabsTrigger className="flex-1 sm:min-w-24" value="joined">已加入</TabsTrigger>
+              </TabsList>
+            </Tabs>
 
-          <EventGridView
-            events={filteredEvents}
-            emptyTitle={showJoinedOnly ? '暂无已加入活动' : undefined}
-            emptyDescription={showJoinedOnly ? '你还没有加入任何活动，先去浏览并加入感兴趣的活动吧。' : undefined}
-            footer={event => <EventGridFooter event={event} />}
-          />
-        </div>
-      )
+            <EventGridView
+              events={filteredEvents}
+              emptyTitle={showJoinedOnly ? '暂无已加入活动' : undefined}
+              emptyDescription={showJoinedOnly ? '你还没有加入任何活动，先去浏览并加入感兴趣的活动吧。' : undefined}
+              footer={event => <EventGridFooter event={event} />}
+            />
+          </div>
+        )
   );
 }

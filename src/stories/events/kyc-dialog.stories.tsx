@@ -42,7 +42,7 @@ export const Pending: Story = {
 };
 
 export const Success: Story = {
-  render: () => <KycSuccessDialogView />,
+  render: () => <KycSuccessDialogView onConfirm={() => { }} />,
   args: {
     next: () => { },
   },
