@@ -5,6 +5,8 @@ import { router } from './router';
 
 const ACCESS_TOKEN_LOCALSTORAGE_KEY = 'token';
 const REFRESH_TOKEN_LOCALSTORAGE_KEY = 'refreshToken';
+let refreshTokenAbortController: AbortController | null = null;
+let refreshTokenPromise: Promise<ServiceAuthTokenResponse | undefined> | null = null;
 
 export function setAccessToken(token: string) {
   localStorage.setItem(ACCESS_TOKEN_LOCALSTORAGE_KEY, token);
@@ -35,20 +37,31 @@ export function clearTokens() {
   removeRefreshToken();
 }
 
-const refreshTokenAbortController = new AbortController();
-
 export async function doRefreshToken(refreshToken: string): Promise<ServiceAuthTokenResponse | undefined> {
-  const { data } = await postAuthRefresh({
+  if (refreshTokenPromise) {
+    return refreshTokenPromise;
+  }
+
+  refreshTokenAbortController = new AbortController();
+  refreshTokenPromise = postAuthRefresh({
     body: {
       refresh_token: refreshToken,
     },
     signal: refreshTokenAbortController.signal,
-  });
-  return data?.data;
+  })
+    .then(({ data }) => data?.data)
+    .finally(() => {
+      refreshTokenPromise = null;
+      refreshTokenAbortController = null;
+    });
+
+  return refreshTokenPromise;
 }
 
 export function logout(message: string = '已登出') {
-  refreshTokenAbortController.abort();
+  refreshTokenAbortController?.abort();
+  refreshTokenAbortController = null;
+  refreshTokenPromise = null;
   clearTokens();
   void router.navigate({ to: '/authorize' }).then(() => {
     toast.info(message);
