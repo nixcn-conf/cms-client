@@ -1,4 +1,4 @@
-import type { ServiceUserUserInfoData } from '@/client';
+import type { ServiceUserUserInfoUpdateData } from '@/client';
 import { useForm } from '@tanstack/react-form';
 import {
   useEffect,
@@ -34,7 +34,7 @@ const formSchema = z.object({
   avatar: z.string().url().or(z.literal('')),
   allow_public: z.boolean(),
 });
-export function EditProfileDialogView({ user, updateProfile }: { user: ServiceUserUserInfoData; updateProfile: (data: ServiceUserUserInfoData) => Promise<void> }) {
+export function EditProfileDialogView({ user, updateProfile }: { user: ServiceUserUserInfoUpdateData; updateProfile: (data: ServiceUserUserInfoUpdateData) => Promise<void> }) {
   const form = useForm({
     defaultValues: {
       avatar: user.avatar,

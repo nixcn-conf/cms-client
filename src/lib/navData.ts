@@ -1,5 +1,4 @@
 import {
-  IconCalendarClock,
   IconCalendarEvent,
   IconDashboard,
   IconUser,
@@ -16,11 +15,6 @@ export const navData = {
       title: '活动列表',
       url: '/events',
       icon: IconCalendarEvent,
-    },
-    {
-      title: '已加入的活动',
-      url: '/joined-events',
-      icon: IconCalendarClock,
     },
   ],
   navSecondary: [

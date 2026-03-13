@@ -1,5 +1,7 @@
 import type { DataEventIndexDoc } from '@/client';
+import { isEmpty } from 'lodash-es';
 import PlaceholderImage from '@/assets/event-placeholder.png';
+import { base64ToUtf8 } from '@/lib/utils';
 
 export interface EventInfo {
   type: 'official' | 'party';
@@ -9,22 +11,24 @@ export interface EventInfo {
   requireKyc: boolean;
   coverImage: string;
   eventName: string;
-  description: string;
+  description: string | null;
+  subtitle: string;
   startTime: Date;
   endTime: Date;
 }
 
 export function toEventInfo(raw: DataEventIndexDoc): EventInfo {
   return {
-    type: raw.type! as EventInfo['type'],
-    eventId: raw.event_id!,
-    isJoined: raw.is_joined!,
-    requireKyc: raw.enable_kyc!,
+    type: raw.type as EventInfo['type'],
+    eventId: raw.event_id,
+    isJoined: raw.is_joined ?? false,
+    requireKyc: raw.enable_kyc,
     isCheckedIn: raw.is_checked_in ?? false,
-    coverImage: raw.thumbnail! || PlaceholderImage,
-    eventName: raw.name!,
-    description: raw.description!,
-    startTime: new Date(raw.start_time!),
-    endTime: new Date(raw.end_time!),
+    coverImage: isEmpty(raw.thumbnail) ? PlaceholderImage : raw.thumbnail!,
+    eventName: raw.name,
+    description: base64ToUtf8(raw.description ?? ''),
+    subtitle: raw.subtitle,
+    startTime: new Date(raw.start_time),
+    endTime: new Date(raw.end_time),
   };
 }

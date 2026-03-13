@@ -3,13 +3,13 @@ import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../
 
 export function CheckinQrDialogError() {
   return (
-    <DialogContent className="sm:max-w-[425px]">
+    <DialogContent className="max-h-[calc(100vh-1.5rem)] w-[calc(100vw-1.5rem)] max-w-[26rem] overflow-y-auto p-4 sm:p-6">
       <DialogHeader>
         <DialogTitle>签到码</DialogTitle>
         <DialogDescription>
           签到码获取出错。请稍后重试。
-          <div className="flex justify-center my-12">
-            <TicketX size={100} className="stroke-[1.5]" />
+          <div className="my-8 flex justify-center sm:my-12">
+            <TicketX size={88} className="stroke-[1.5] sm:size-[100px]" />
           </div>
         </DialogDescription>
       </DialogHeader>

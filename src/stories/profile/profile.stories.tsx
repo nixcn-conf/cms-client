@@ -32,7 +32,7 @@ export const Primary: Story = {
 export const Loading: Story = {
   render: () => <ProfileSkeleton />,
   args: {
-    user: {},
+    user,
     onSaveBio: async () => Promise.resolve(),
   },
 };
@@ -48,6 +48,7 @@ export const Error: Story = {
   ],
   args: {
     user: {
+      ...user,
       allow_public: false,
     },
     onSaveBio: async () => Promise.resolve(),

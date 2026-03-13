@@ -24,8 +24,8 @@ function RouteComponent() {
   const { mutate } = useMutation({
     ...postAuthTokenMutation(),
     onSuccess: (data) => {
-      setAccessToken(data.data!.access_token!);
-      setRefreshToken(data.data!.refresh_token!);
+      setAccessToken(data.data!.access_token);
+      setRefreshToken(data.data!.refresh_token);
       void navigate({ to: '/' });
     },
     throwOnError: true,

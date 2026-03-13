@@ -12,6 +12,6 @@ export const Route = createFileRoute('/_workbenchLayout/profile/')({
 function RouteComponent() {
   const { data } = useUserInfo();
   return (
-    <Navigate to="/profile/$userId" params={{ userId: data.data!.user_id! }} />
+    <Navigate to="/profile/$userId" params={{ userId: data.data!.user_id }} />
   );
 }

@@ -41,8 +41,8 @@ export function configInternalApiClient() {
           const refreshResponse = await doRefreshToken(refreshToken);
           if (!isEmpty(refreshResponse)) {
             const { access_token, refresh_token } = refreshResponse;
-            setAccessToken(access_token!);
-            setRefreshToken(refresh_token!);
+            setAccessToken(access_token);
+            setRefreshToken(refresh_token);
 
             const fetchFn = options.fetch ?? globalThis.fetch;
             const headers = new Headers(request.headers);

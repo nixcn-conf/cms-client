@@ -13,7 +13,7 @@ import {
 import { Skeleton } from '../ui/skeleton';
 
 export function EventCardView({ eventInfo, actionFooter }: { eventInfo: EventInfo; actionFooter: React.ReactNode }) {
-  const { type, coverImage, eventName, description, startTime, endTime } = eventInfo;
+  const { type, coverImage, eventName, subtitle, startTime, endTime } = eventInfo;
   const startDayJs = dayjs(startTime);
   const endDayJs = dayjs(endTime);
   return (
@@ -37,7 +37,7 @@ export function EventCardView({ eventInfo, actionFooter }: { eventInfo: EventInf
           {`${startDayJs.format('YYYY/MM/DD')} - ${endDayJs.format('YYYY/MM/DD')}`}
         </CardDescription>
         <CardDescription className="mt-1">
-          {description}
+          {subtitle}
         </CardDescription>
       </CardHeader>
       <CardFooter>

@@ -29,6 +29,7 @@ export const Loading: Story = {
       coverImage: '',
       isJoined: false,
       eventName: '',
+      subtitle: '',
       description: '',
       startTime: new Date(0),
       endTime: new Date(0),

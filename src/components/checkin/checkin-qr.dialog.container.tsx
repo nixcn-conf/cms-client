@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useCheckinCode } from '@/hooks/data/useCheckinCode';
 import { Dialog } from '../ui/dialog';
 import { CheckinQrDialogError } from './checkin-qr.dialog.error';
-import { CheckinQrDialogSkeleton } from './checkin-qr.dialog.skeleton';
 import { CheckinQrDialogView } from './checkin-qr.dialog.view';
 
 export function CheckinQrDialogContainer({ event, children }: { event: EventInfo; children: React.ReactNode }) {
@@ -14,14 +13,14 @@ export function CheckinQrDialogContainer({ event, children }: { event: EventInfo
   return (
     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
       {children}
-      {isLoading && (
-        <CheckinQrDialogSkeleton />
-      )}
       {isError && (
         <CheckinQrDialogError />
       )}
-      {!isLoading && !isError && !isNil(data) && (
-        <CheckinQrDialogView checkinCode={String(data.data!.checkin_code)} />
+      {!isError && isDialogOpen && (
+        <CheckinQrDialogView
+          isLoading={isLoading || isNil(data)}
+          checkinCode={isNil(data) ? undefined : String(data.data!.checkin_code)}
+        />
       )}
     </Dialog>
   );

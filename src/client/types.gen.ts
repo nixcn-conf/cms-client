@@ -7,26 +7,26 @@ export type ClientOptions = {
 export type DataEventIndexDoc = {
     checkin_count?: number;
     description?: string;
-    enable_kyc?: boolean;
-    end_time?: string;
-    event_id?: string;
+    enable_kyc: boolean;
+    end_time: string;
+    event_id: string;
     is_checked_in?: boolean;
     is_joined?: boolean;
     join_count?: number;
-    name?: string;
-    start_time?: string;
+    name: string;
+    start_time: string;
+    subtitle: string;
     thumbnail?: string;
-    type?: string;
+    type: string;
 };
 
 export type DataUserIndexDoc = {
     avatar?: string;
-    email?: string;
+    email: string;
     nickname?: string;
     subtitle?: string;
-    type?: string;
-    user_id?: string;
-    username?: string;
+    user_id: string;
+    username: string;
 };
 
 export type ServiceAgendaSubmitData = {
@@ -46,7 +46,7 @@ export type ServiceAuthExchangeData = {
 };
 
 export type ServiceAuthExchangeResponse = {
-    redirect_uri?: string;
+    redirect_uri: string;
 };
 
 export type ServiceAuthMagicData = {
@@ -59,7 +59,7 @@ export type ServiceAuthMagicData = {
 };
 
 export type ServiceAuthMagicResponse = {
-    uri?: string;
+    uri: string;
 };
 
 export type ServiceAuthRefreshData = {
@@ -71,15 +71,15 @@ export type ServiceAuthTokenData = {
 };
 
 export type ServiceAuthTokenResponse = {
-    access_token?: string;
-    refresh_token?: string;
+    access_token: string;
+    refresh_token: string;
 };
 
 export type ServiceEventAttendanceListResponse = {
-    attendance_id?: string;
+    attendance_id: string;
     kyc_info?: unknown;
     kyc_type?: string;
-    user_info?: ServiceUserUserInfoData;
+    user_info: ServiceUserUserInfoData;
 };
 
 export type ServiceEventCheckinQueryResponse = {
@@ -87,7 +87,7 @@ export type ServiceEventCheckinQueryResponse = {
 };
 
 export type ServiceEventCheckinResponse = {
-    checkin_code?: string;
+    checkin_code: string;
 };
 
 export type ServiceEventCheckinSubmitData = {
@@ -100,7 +100,7 @@ export type ServiceEventEventJoinData = {
 };
 
 export type ServiceEventEventJoinResponse = {
-    attendance_id?: string;
+    attendance_id: string;
 };
 
 export type ServiceKycKycQueryData = {
@@ -111,7 +111,7 @@ export type ServiceKycKycQueryResponse = {
     /**
      * success | pending | failed
      */
-    status?: string;
+    status: string;
 };
 
 export type ServiceKycKycSessionData = {
@@ -131,26 +131,36 @@ export type ServiceKycKycSessionResponse = {
     /**
      * success | processing
      */
-    status?: string;
+    status: string;
 };
 
 export type ServiceUserUserInfoData = {
+    allow_public: boolean;
+    avatar?: string;
+    bio?: string;
+    email: string;
+    nickname?: string;
+    permission_level: number;
+    subtitle?: string;
+    user_id: string;
+    username: string;
+};
+
+export type ServiceUserUserInfoUpdateData = {
     allow_public?: boolean;
     avatar?: string;
     bio?: string;
-    email?: string;
     nickname?: string;
     permission_level?: number;
     subtitle?: string;
-    user_id?: string;
     username?: string;
 };
 
 export type UtilsRespStatus = {
-    code?: number;
-    data?: unknown;
-    error_id?: string;
-    status?: string;
+    code: number;
+    data: unknown;
+    error_id: string;
+    status: string;
 };
 
 export type PostAgendaSubmitData = {
@@ -1129,7 +1139,7 @@ export type PatchUserUpdateData = {
     /**
      * Updated User Profile Data
      */
-    body: ServiceUserUserInfoData;
+    body: ServiceUserUserInfoUpdateData;
     path?: never;
     query?: never;
     url: '/user/update';
