@@ -12,6 +12,7 @@ export interface EventInfo {
   coverImage: string;
   eventName: string;
   description: string | null;
+  attendanceGuide?: string | null;
   subtitle: string;
   startTime: Date;
   endTime: Date;
@@ -27,6 +28,7 @@ export function toEventInfo(raw: DataEventIndexDoc): EventInfo {
     coverImage: isEmpty(raw.thumbnail) ? PlaceholderImage : raw.thumbnail!,
     eventName: raw.name,
     description: base64ToUtf8(raw.description ?? ''),
+    attendanceGuide: null,
     subtitle: raw.subtitle,
     startTime: new Date(raw.start_time),
     endTime: new Date(raw.end_time),

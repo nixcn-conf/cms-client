@@ -73,6 +73,10 @@ export const zServiceAuthTokenResponse = z.object({
     refresh_token: z.string()
 });
 
+export const zServiceEventAttendanceGuideResponse = z.object({
+    attendance_guide: z.string()
+});
+
 export const zServiceEventCheckinQueryResponse = z.object({
     checkin_at: z.string().optional()
 });
@@ -281,6 +285,21 @@ export const zPostEventCheckinSubmitData = z.object({
  */
 export const zPostEventCheckinSubmitResponse = zUtilsRespStatus.and(z.object({
     data: z.record(z.unknown()).optional()
+}));
+
+export const zGetEventGuideData = z.object({
+    body: z.never().optional(),
+    path: z.never().optional(),
+    query: z.object({
+        event_id: z.string()
+    })
+});
+
+/**
+ * Successful retrieval
+ */
+export const zGetEventGuideResponse = zUtilsRespStatus.and(z.object({
+    data: zServiceEventAttendanceGuideResponse.optional()
 }));
 
 export const zGetEventInfoData = z.object({

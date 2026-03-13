@@ -1,7 +1,7 @@
 import type { EventInfo } from './types';
 import { Link } from '@tanstack/react-router';
 import dayjs from 'dayjs';
-import { Calendar, CheckCircle2, ChevronLeft, Clock3, MapPinned, ShieldCheck, Ticket } from 'lucide-react';
+import { Calendar, CheckCircle2, ChevronLeft, Clock3, ShieldCheck, Ticket } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { isInDateRange } from '@/lib/utils';
 import { CheckinQrDialogContainer } from '../checkin/checkin-qr.dialog.container';
@@ -81,7 +81,13 @@ function EventPrimaryAction({ event }: { event: EventInfo }) {
   );
 }
 
-export function EventDetailView({ event }: { event: EventInfo }) {
+export function EventDetailView({
+  event,
+  isAttendanceGuideLoading = false,
+}: {
+  event: EventInfo;
+  isAttendanceGuideLoading?: boolean;
+}) {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-3 py-4 sm:px-4 md:gap-6 md:px-6 md:py-6">
       <div>
@@ -132,8 +138,14 @@ export function EventDetailView({ event }: { event: EventInfo }) {
                   活动时间
                 </div>
                 <div className="space-y-1 text-sm text-muted-foreground">
-                  <div>{dayjs(event.startTime).format('YYYY/MM/DD HH:mm')}</div>
-                  <div>{dayjs(event.endTime).format('YYYY/MM/DD HH:mm')}</div>
+                  <div>
+                    开始：
+                    {dayjs(event.startTime).format('YYYY/MM/DD HH:mm')}
+                  </div>
+                  <div>
+                    结束：
+                    {dayjs(event.endTime).format('YYYY/MM/DD HH:mm')}
+                  </div>
                 </div>
               </div>
               <div className="rounded-2xl border bg-muted/30 p-4">
@@ -153,24 +165,42 @@ export function EventDetailView({ event }: { event: EventInfo }) {
           <Card>
             <CardHeader className="px-4 md:px-6">
               <CardTitle>活动介绍</CardTitle>
-              <CardDescription>以下内容来自活动详情数据。</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 px-4 md:px-6">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <MapPinned className="size-4" />
-                {event.subtitle}
-              </div>
               {event.description?.trim()
                 ? (
-                    <div className="prose prose-sm max-w-none break-words text-foreground/90">
-                      <ReactMarkdown>{event.description}</ReactMarkdown>
-                    </div>
-                  )
+                  <div className="prose prose-sm max-w-none break-words text-foreground/90">
+                    <ReactMarkdown>{event.description}</ReactMarkdown>
+                  </div>
+                )
                 : (
-                    <p className="text-sm leading-7 text-foreground/90">暂无活动介绍。</p>
-                  )}
+                  <p className="text-sm leading-7 text-foreground/90">暂无活动介绍。</p>
+                )}
             </CardContent>
           </Card>
+
+          {event.isJoined && (
+            <Card>
+              <CardHeader className="px-4 md:px-6">
+                <CardTitle>参会指南</CardTitle>
+              </CardHeader>
+              <CardContent className="px-4 md:px-6">
+                {isAttendanceGuideLoading
+                  ? (
+                    <p className="text-sm leading-7 text-muted-foreground">参会指南加载中...</p>
+                  )
+                  : event.attendanceGuide?.trim()
+                    ? (
+                      <div className="prose prose-sm max-w-none break-words text-foreground/90">
+                        <ReactMarkdown>{event.attendanceGuide}</ReactMarkdown>
+                      </div>
+                    )
+                    : (
+                      <p className="text-sm leading-7 text-foreground/90">暂无参会指南。</p>
+                    )}
+              </CardContent>
+            </Card>
+          )}
         </div>
 
         <Card className="order-first h-fit gap-4 lg:order-none lg:sticky lg:top-6">

@@ -75,6 +75,10 @@ export type ServiceAuthTokenResponse = {
     refresh_token: string;
 };
 
+export type ServiceEventAttendanceGuideResponse = {
+    attendance_guide: string;
+};
+
 export type ServiceEventAttendanceListResponse = {
     attendance_id: string;
     kyc_info?: unknown;
@@ -641,6 +645,66 @@ export type PostEventCheckinSubmitResponses = {
 };
 
 export type PostEventCheckinSubmitResponse = PostEventCheckinSubmitResponses[keyof PostEventCheckinSubmitResponses];
+
+export type GetEventGuideData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Event UUID
+         */
+        event_id: string;
+    };
+    url: '/event/guide';
+};
+
+export type GetEventGuideErrors = {
+    /**
+     * Invalid Input
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Missing User ID / Unauthorized
+     */
+    401: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Event Not Found
+     */
+    404: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type GetEventGuideError = GetEventGuideErrors[keyof GetEventGuideErrors];
+
+export type GetEventGuideResponses = {
+    /**
+     * Successful retrieval
+     */
+    200: UtilsRespStatus & {
+        data?: ServiceEventAttendanceGuideResponse;
+    };
+};
+
+export type GetEventGuideResponse = GetEventGuideResponses[keyof GetEventGuideResponses];
 
 export type GetEventInfoData = {
     body?: never;
