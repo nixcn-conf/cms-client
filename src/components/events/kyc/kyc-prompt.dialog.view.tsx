@@ -6,7 +6,7 @@ export function KycPromptDialogView({ next }: { next: () => void }) {
     <DialogContent className="max-w-md">
       <DialogHeader>
         <DialogTitle>需要身份认证</DialogTitle>
-        <DialogDescription className="prose">
+        <DialogDescription className="prose text-left [&_li]:text-left [&_p]:text-left [&_ul]:pl-5">
           <p>为了确保会议的安全性及合规性，我们需要对参会者进行实名认证。</p>
           <p>您的个人隐私对我们至关重要：</p>
           <ul>
