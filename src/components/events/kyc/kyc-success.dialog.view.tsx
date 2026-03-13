@@ -1,7 +1,8 @@
 import { Check } from 'lucide-react';
-import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../../ui/dialog';
+import { Button } from '../../ui/button';
+import { DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../../ui/dialog';
 
-export function KycSuccessDialogView() {
+export function KycSuccessDialogView({ onConfirm }: { onConfirm: () => void }) {
   return (
     <DialogContent className="max-w-md">
       <DialogHeader>
@@ -13,6 +14,9 @@ export function KycSuccessDialogView() {
           </div>
         </DialogDescription>
       </DialogHeader>
+      <DialogFooter>
+        <Button onClick={onConfirm}>完成</Button>
+      </DialogFooter>
     </DialogContent>
   );
 }

@@ -1,11 +1,12 @@
 import type { EventInfo } from '../types';
 import type { KycSubmission } from './kyc.types';
 import { Dialog } from '@radix-ui/react-dialog';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { postKycQuery } from '@/client';
 import { useCreateKycSession } from '@/hooks/data/useCreateKycSession';
-import { useJoinEvent } from '@/hooks/data/useJoinEvent';
+import { invalidateJoinEventQueries, useJoinEvent } from '@/hooks/data/useJoinEvent';
 import { KycFailedDialogView } from './kyc-failed.dialog.view';
 import { KycMethodSelectionDialogView } from './kyc-method-selection.dialog.view';
 import { KycPendingDialogView } from './kyc-pending.dialog.view';
@@ -21,8 +22,17 @@ export function KycDialogContainer({ event, children }: { event: EventInfo; chil
   const setStage = useStore(store, s => s.setStage);
   const setKycId = useStore(store, s => s.setKycId);
 
+  const queryClient = useQueryClient();
   const { mutateAsync: createKycSessionAsync } = useCreateKycSession();
-  const { mutateAsync: joinEventAsync } = useJoinEvent();
+  const { mutateAsync: joinEventAsync } = useJoinEvent({ invalidateOnSuccess: false });
+
+  const handleOpenChange = useCallback(async (open: boolean) => {
+    setIsDialogOpen(open);
+
+    if (!open && stage === 'success') {
+      await invalidateJoinEventQueries(queryClient, event.eventId);
+    }
+  }, [event.eventId, queryClient, setIsDialogOpen, stage]);
 
   const joinEvent = useCallback(async (eventId: string, kycId: string, abortSignal?: AbortSignal) => {
     try {
@@ -106,13 +116,13 @@ export function KycDialogContainer({ event, children }: { event: EventInfo; chil
   return (
     <Dialog
       open={isDialogOpen}
-      onOpenChange={setIsDialogOpen}
+      onOpenChange={open => void handleOpenChange(open)}
     >
       {children}
       {stage === 'prompt' && <KycPromptDialogView next={() => setStage('methodSelection')} />}
       {stage === 'methodSelection' && <KycMethodSelectionDialogView onSubmit={onKycSessionCreate} />}
       {stage === 'pending' && <KycPendingDialogView />}
-      {stage === 'success' && <KycSuccessDialogView />}
+      {stage === 'success' && <KycSuccessDialogView onConfirm={() => void handleOpenChange(false)} />}
       {stage === 'failed' && <KycFailedDialogView />}
     </Dialog>
   );
