@@ -7,6 +7,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from '@/components/ui/sidebar';
 
 export function NavMain({
@@ -18,6 +19,8 @@ export function NavMain({
     icon?: Icon;
   }[];
 }) {
+  const { isMobile, setOpenMobile } = useSidebar();
+
   return (
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
@@ -26,6 +29,11 @@ export function NavMain({
             <SidebarMenuItem key={item.title}>
               <Link
                 to={item.url}
+                onClick={() => {
+                  if (isMobile) {
+                    setOpenMobile(false);
+                  }
+                }}
               >
                 {({ isActive }) => {
                   return (
