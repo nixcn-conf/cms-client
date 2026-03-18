@@ -24,6 +24,7 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * Creates a new agenda item for a specific attendance record.
  */
 export const postAgendaSubmit = <ThrowOnError extends boolean = false>(options: Options<PostAgendaSubmitData, ThrowOnError>) => (options.client ?? client).post<PostAgendaSubmitResponses, PostAgendaSubmitErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
     url: '/agenda/submit',
     ...options,
     headers: {
@@ -38,6 +39,7 @@ export const postAgendaSubmit = <ThrowOnError extends boolean = false>(options: 
  * Exchanges client credentials and user session for a specific redirect authorization code.
  */
 export const postAuthExchange = <ThrowOnError extends boolean = false>(options: Options<PostAuthExchangeData, ThrowOnError>) => (options.client ?? client).post<PostAuthExchangeResponses, PostAuthExchangeErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
     url: '/auth/exchange',
     ...options,
     headers: {
@@ -100,14 +102,22 @@ export const postAuthToken = <ThrowOnError extends boolean = false>(options: Opt
  *
  * Retrieves the list of attendees, including user info and decrypted KYC data for a specified event.
  */
-export const getEventAttendance = <ThrowOnError extends boolean = false>(options: Options<GetEventAttendanceData, ThrowOnError>) => (options.client ?? client).get<GetEventAttendanceResponses, GetEventAttendanceErrors, ThrowOnError>({ url: '/event/attendance', ...options });
+export const getEventAttendance = <ThrowOnError extends boolean = false>(options: Options<GetEventAttendanceData, ThrowOnError>) => (options.client ?? client).get<GetEventAttendanceResponses, GetEventAttendanceErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/event/attendance',
+    ...options
+});
 
 /**
  * Generate Check-in Code
  *
  * Creates a temporary check-in code for the authenticated user and event.
  */
-export const getEventCheckin = <ThrowOnError extends boolean = false>(options: Options<GetEventCheckinData, ThrowOnError>) => (options.client ?? client).get<GetEventCheckinResponses, GetEventCheckinErrors, ThrowOnError>({ url: '/event/checkin', ...options });
+export const getEventCheckin = <ThrowOnError extends boolean = false>(options: Options<GetEventCheckinData, ThrowOnError>) => (options.client ?? client).get<GetEventCheckinResponses, GetEventCheckinErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/event/checkin',
+    ...options
+});
 
 /**
  * Query Check-in Status
@@ -122,6 +132,7 @@ export const getEventCheckinQuery = <ThrowOnError extends boolean = false>(optio
  * Submits the generated code to mark the user as attended.
  */
 export const postEventCheckinSubmit = <ThrowOnError extends boolean = false>(options: Options<PostEventCheckinSubmitData, ThrowOnError>) => (options.client ?? client).post<PostEventCheckinSubmitResponses, PostEventCheckinSubmitErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
     url: '/event/checkin/submit',
     ...options,
     headers: {
@@ -135,14 +146,22 @@ export const postEventCheckinSubmit = <ThrowOnError extends boolean = false>(opt
  *
  * Fetching attendance guide of an event using its UUID.
  */
-export const getEventGuide = <ThrowOnError extends boolean = false>(options: Options<GetEventGuideData, ThrowOnError>) => (options.client ?? client).get<GetEventGuideResponses, GetEventGuideErrors, ThrowOnError>({ url: '/event/guide', ...options });
+export const getEventGuide = <ThrowOnError extends boolean = false>(options: Options<GetEventGuideData, ThrowOnError>) => (options.client ?? client).get<GetEventGuideResponses, GetEventGuideErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/event/guide',
+    ...options
+});
 
 /**
  * Get Event Information
  *
  * Fetches the name, start time, and end time of an event using its UUID.
  */
-export const getEventInfo = <ThrowOnError extends boolean = false>(options: Options<GetEventInfoData, ThrowOnError>) => (options.client ?? client).get<GetEventInfoResponses, GetEventInfoErrors, ThrowOnError>({ url: '/event/info', ...options });
+export const getEventInfo = <ThrowOnError extends boolean = false>(options: Options<GetEventInfoData, ThrowOnError>) => (options.client ?? client).get<GetEventInfoResponses, GetEventInfoErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/event/info',
+    ...options
+});
 
 /**
  * Join an Event
@@ -150,6 +169,7 @@ export const getEventInfo = <ThrowOnError extends boolean = false>(options: Opti
  * Allows an authenticated user to join an event by providing the event ID. The user's role and state are initialized by the service.
  */
 export const postEventJoin = <ThrowOnError extends boolean = false>(options: Options<PostEventJoinData, ThrowOnError>) => (options.client ?? client).post<PostEventJoinResponses, PostEventJoinErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
     url: '/event/join',
     ...options,
     headers: {
@@ -163,14 +183,22 @@ export const postEventJoin = <ThrowOnError extends boolean = false>(options: Opt
  *
  * Fetches a list of events where the authenticated user is a participant. Supports pagination.
  */
-export const getEventJoined = <ThrowOnError extends boolean = false>(options?: Options<GetEventJoinedData, ThrowOnError>) => (options?.client ?? client).get<GetEventJoinedResponses, GetEventJoinedErrors, ThrowOnError>({ url: '/event/joined', ...options });
+export const getEventJoined = <ThrowOnError extends boolean = false>(options?: Options<GetEventJoinedData, ThrowOnError>) => (options?.client ?? client).get<GetEventJoinedResponses, GetEventJoinedErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/event/joined',
+    ...options
+});
 
 /**
  * List Events
  *
  * Fetches a list of events with support for pagination via limit and offset. Data is retrieved directly from the database for consistency.
  */
-export const getEventList = <ThrowOnError extends boolean = false>(options?: Options<GetEventListData, ThrowOnError>) => (options?.client ?? client).get<GetEventListResponses, GetEventListErrors, ThrowOnError>({ url: '/event/list', ...options });
+export const getEventList = <ThrowOnError extends boolean = false>(options?: Options<GetEventListData, ThrowOnError>) => (options?.client ?? client).get<GetEventListResponses, GetEventListErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/event/list',
+    ...options
+});
 
 /**
  * Query KYC Status
@@ -178,6 +206,7 @@ export const getEventList = <ThrowOnError extends boolean = false>(options?: Opt
  * Checks the current state of a KYC session and updates local database if approved.
  */
 export const postKycQuery = <ThrowOnError extends boolean = false>(options: Options<PostKycQueryData, ThrowOnError>) => (options.client ?? client).post<PostKycQueryResponses, PostKycQueryErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
     url: '/kyc/query',
     ...options,
     headers: {
@@ -192,6 +221,7 @@ export const postKycQuery = <ThrowOnError extends boolean = false>(options: Opti
  * Initializes a KYC process (CNRid or Passport) and returns the status or redirect URI.
  */
 export const postKycSession = <ThrowOnError extends boolean = false>(options: Options<PostKycSessionData, ThrowOnError>) => (options.client ?? client).post<PostKycSessionResponses, PostKycSessionErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
     url: '/kyc/session',
     ...options,
     headers: {
@@ -205,21 +235,33 @@ export const postKycSession = <ThrowOnError extends boolean = false>(options: Op
  *
  * Fetches the complete profile data for the user associated with the provided session/token.
  */
-export const getUserInfo = <ThrowOnError extends boolean = false>(options?: Options<GetUserInfoData, ThrowOnError>) => (options?.client ?? client).get<GetUserInfoResponses, GetUserInfoErrors, ThrowOnError>({ url: '/user/info', ...options });
+export const getUserInfo = <ThrowOnError extends boolean = false>(options?: Options<GetUserInfoData, ThrowOnError>) => (options?.client ?? client).get<GetUserInfoResponses, GetUserInfoErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/user/info',
+    ...options
+});
 
 /**
  * Get Other User Information
  *
  * Fetches the complete profile data for the user associated with the provided session/token.
  */
-export const getUserInfoByUserId = <ThrowOnError extends boolean = false>(options: Options<GetUserInfoByUserIdData, ThrowOnError>) => (options.client ?? client).get<GetUserInfoByUserIdResponses, GetUserInfoByUserIdErrors, ThrowOnError>({ url: '/user/info/{user_id}', ...options });
+export const getUserInfoByUserId = <ThrowOnError extends boolean = false>(options: Options<GetUserInfoByUserIdData, ThrowOnError>) => (options.client ?? client).get<GetUserInfoByUserIdResponses, GetUserInfoByUserIdErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/user/info/{user_id}',
+    ...options
+});
 
 /**
  * List Users
  *
  * Fetches a list of users with support for pagination via limit and offset. Data is sourced from the search engine for high performance.
  */
-export const getUserList = <ThrowOnError extends boolean = false>(options: Options<GetUserListData, ThrowOnError>) => (options.client ?? client).get<GetUserListResponses, GetUserListErrors, ThrowOnError>({ url: '/user/list', ...options });
+export const getUserList = <ThrowOnError extends boolean = false>(options: Options<GetUserListData, ThrowOnError>) => (options.client ?? client).get<GetUserListResponses, GetUserListErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/user/list',
+    ...options
+});
 
 /**
  * Update User Information
@@ -228,6 +270,7 @@ export const getUserList = <ThrowOnError extends boolean = false>(options: Optio
  * Validation: Username (5-255 chars), Nickname (max 24 chars), Subtitle (max 32 chars).
  */
 export const patchUserUpdate = <ThrowOnError extends boolean = false>(options: Options<PatchUserUpdateData, ThrowOnError>) => (options.client ?? client).patch<PatchUserUpdateResponses, PatchUserUpdateErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
     url: '/user/update',
     ...options,
     headers: {

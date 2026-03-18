@@ -12,9 +12,6 @@ import {
 export function configInternalApiClient() {
   client.setConfig({
     baseUrl: '/app/api/v1/',
-    headers: {
-      'X-Api-Version': 'latest',
-    },
   });
 
   client.interceptors.request.use((request) => {
