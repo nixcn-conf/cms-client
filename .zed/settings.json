@@ -1,4 +1,5 @@
 {
+  "tab_size": 2,
   "file_scan_exclusions": [
     "src/components/ui",
     ".tanstack",
@@ -13,6 +14,6 @@
     "**/.DS_Store",
     "**/Thumbs.db",
     "**/.classpath",
-    "**/.settings"
-  ]
+    "**/.settings",
+  ],
 }
