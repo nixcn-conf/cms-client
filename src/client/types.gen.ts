@@ -4,31 +4,6 @@ export type ClientOptions = {
     baseUrl: 'http://localhost:8000/app/api/v1' | 'https://localhost:8000/app/api/v1' | (string & {});
 };
 
-export type DataEventIndexDoc = {
-    checkin_count?: number;
-    description?: string;
-    enable_kyc: boolean;
-    end_time: string;
-    event_id: string;
-    is_checked_in?: boolean;
-    is_joined?: boolean;
-    join_count?: number;
-    name: string;
-    start_time: string;
-    subtitle: string;
-    thumbnail?: string;
-    type: string;
-};
-
-export type DataUserIndexDoc = {
-    avatar?: string;
-    email: string;
-    nickname?: string;
-    subtitle?: string;
-    user_id: string;
-    username: string;
-};
-
 export type ServiceAgendaSubmitData = {
     description?: string;
     event_id?: string;
@@ -98,6 +73,22 @@ export type ServiceEventCheckinSubmitData = {
     checkin_code?: string;
 };
 
+export type ServiceEventEventInfoResponse = {
+    checkin_count?: number;
+    description?: string;
+    enable_kyc: boolean;
+    end_time: string;
+    event_id: string;
+    is_checked_in?: boolean;
+    is_joined?: boolean;
+    join_count?: number;
+    name: string;
+    start_time: string;
+    subtitle: string;
+    thumbnail?: string;
+    type: string;
+};
+
 export type ServiceEventEventJoinData = {
     event_id?: string;
     kyc_id?: string;
@@ -105,6 +96,20 @@ export type ServiceEventEventJoinData = {
 
 export type ServiceEventEventJoinResponse = {
     attendance_id: string;
+};
+
+export type ServiceEventEventListResponse = {
+    description?: string;
+    enable_kyc: boolean;
+    end_time: string;
+    event_id: string;
+    is_checked_in?: boolean;
+    is_joined?: boolean;
+    name: string;
+    start_time: string;
+    subtitle: string;
+    thumbnail?: string;
+    type: string;
 };
 
 export type ServiceKycKycQueryData = {
@@ -158,6 +163,15 @@ export type ServiceUserUserInfoUpdateData = {
     permission_level?: number;
     subtitle?: string;
     username?: string;
+};
+
+export type ServiceUserUserListResponse = {
+    avatar?: string;
+    email: string;
+    nickname?: string;
+    subtitle?: string;
+    user_id: string;
+    username: string;
 };
 
 export type UtilsRespStatus = {
@@ -760,7 +774,7 @@ export type GetEventInfoResponses = {
      * Successful retrieval
      */
     200: UtilsRespStatus & {
-        data?: DataEventIndexDoc;
+        data?: ServiceEventEventInfoResponse;
     };
 };
 
@@ -824,62 +838,6 @@ export type PostEventJoinResponses = {
 
 export type PostEventJoinResponse = PostEventJoinResponses[keyof PostEventJoinResponses];
 
-export type GetEventJoinedData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * Maximum number of events to return (default 20)
-         */
-        limit?: number;
-        /**
-         * Number of events to skip
-         */
-        offset?: number;
-    };
-    url: '/event/joined';
-};
-
-export type GetEventJoinedErrors = {
-    /**
-     * Invalid Input
-     */
-    400: UtilsRespStatus & {
-        data?: {
-            [key: string]: unknown;
-        };
-    };
-    /**
-     * Unauthorized
-     */
-    401: UtilsRespStatus & {
-        data?: {
-            [key: string]: unknown;
-        };
-    };
-    /**
-     * Internal Server Error
-     */
-    500: UtilsRespStatus & {
-        data?: {
-            [key: string]: unknown;
-        };
-    };
-};
-
-export type GetEventJoinedError = GetEventJoinedErrors[keyof GetEventJoinedErrors];
-
-export type GetEventJoinedResponses = {
-    /**
-     * Successful retrieval of joined events
-     */
-    200: UtilsRespStatus & {
-        data?: Array<DataEventIndexDoc>;
-    };
-};
-
-export type GetEventJoinedResponse = GetEventJoinedResponses[keyof GetEventJoinedResponses];
-
 export type GetEventListData = {
     body?: never;
     path?: never;
@@ -930,7 +888,7 @@ export type GetEventListResponses = {
      * Successful paginated list retrieval
      */
     200: UtilsRespStatus & {
-        data?: Array<DataEventIndexDoc>;
+        data?: Array<ServiceEventEventListResponse>;
     };
 };
 
@@ -1193,7 +1151,7 @@ export type GetUserListResponses = {
      * Successful paginated list retrieval
      */
     200: UtilsRespStatus & {
-        data?: Array<DataUserIndexDoc>;
+        data?: Array<ServiceUserUserListResponse>;
     };
 };
 

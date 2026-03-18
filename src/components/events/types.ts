@@ -1,4 +1,4 @@
-import type { DataEventIndexDoc } from '@/client';
+import type { ServiceEventEventListResponse } from '@/client';
 import { isEmpty } from 'lodash-es';
 import PlaceholderImage from '@/assets/event-placeholder.png';
 import { base64ToUtf8 } from '@/lib/utils';
@@ -18,7 +18,7 @@ export interface EventInfo {
   endTime: Date;
 }
 
-export function toEventInfo(raw: DataEventIndexDoc): EventInfo {
+export function toEventInfo(raw: ServiceEventEventListResponse): EventInfo {
   return {
     type: raw.type as EventInfo['type'],
     eventId: raw.event_id,

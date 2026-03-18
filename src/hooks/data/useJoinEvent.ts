@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   getEventInfoQueryKey,
-  getEventJoinedInfiniteQueryKey,
   getEventListInfiniteQueryKey,
   postEventJoinMutation,
 } from '@/client/@tanstack/react-query.gen';
@@ -11,9 +10,6 @@ export async function invalidateJoinEventQueries(queryClient: ReturnType<typeof 
   await Promise.all([
     queryClient.invalidateQueries({
       queryKey: getEventListInfiniteQueryKey(),
-    }),
-    queryClient.invalidateQueries({
-      queryKey: getEventJoinedInfiniteQueryKey(),
     }),
     queryClient.invalidateQueries({
       queryKey: getEventInfoQueryKey({
