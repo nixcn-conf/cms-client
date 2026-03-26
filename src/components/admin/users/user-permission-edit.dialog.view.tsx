@@ -58,37 +58,43 @@ export function UserPermissionEditDialogView({
             {targetUsername}
           </DialogTitle>
         </DialogHeader>
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-muted-foreground">当前权限：</span>
-            <Badge>
-              {getRoleLabel(targetCurrentLevel)}
-            </Badge>
-          </div>
-          <Select
-            value={String(selectedLevel)}
-            onValueChange={val => setSelectedLevel(Number(val))}
-          >
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {assignableLevels.map(level => (
-                <SelectItem key={level} value={String(level)}>
-                  {getRoleLabel(level)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <DialogFooter>
-          <Button
-            disabled={selectedLevel === targetCurrentLevel || isPending}
-            onClick={() => { void handleSubmit(); }}
-          >
-            {isPending ? '提交中…' : '确认修改'}
-          </Button>
-        </DialogFooter>
+        {assignableLevels.length === 0
+          ? <p className="text-sm text-muted-foreground">无权修改此用户权限</p>
+          : (
+              <>
+                <div className="flex flex-col gap-4">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-muted-foreground">当前权限：</span>
+                    <Badge>
+                      {getRoleLabel(targetCurrentLevel)}
+                    </Badge>
+                  </div>
+                  <Select
+                    value={String(selectedLevel)}
+                    onValueChange={val => setSelectedLevel(Number(val))}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {assignableLevels.map(level => (
+                        <SelectItem key={level} value={String(level)}>
+                          {getRoleLabel(level)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <DialogFooter>
+                  <Button
+                    disabled={selectedLevel === targetCurrentLevel || isPending}
+                    onClick={() => { void handleSubmit(); }}
+                  >
+                    {isPending ? '提交中…' : '确认修改'}
+                  </Button>
+                </DialogFooter>
+              </>
+            )}
       </DialogContent>
     </Dialog>
   );

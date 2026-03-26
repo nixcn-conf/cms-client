@@ -141,7 +141,14 @@ export function UserAdminListView({
         </TableHeader>
         <TableBody>
           {users.map(row => (
-            <TableRow key={row.user_id}>
+            <TableRow
+              key={row.user_id}
+              className={canEditPermission(currentUserLevel, currentUserId, row.permission_level, row.user_id, lv50Count) ? 'cursor-pointer' : undefined}
+              onClick={() => {
+                if (canEditPermission(currentUserLevel, currentUserId, row.permission_level, row.user_id, lv50Count))
+                  onEditUser(row.user_id, row.permission_level);
+              }}
+            >
               <TableCell>
                 {row.avatar !== ''
                   ? <img src={row.avatar} alt="" className="size-8 rounded-full object-cover" />
