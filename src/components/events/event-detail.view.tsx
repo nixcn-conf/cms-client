@@ -1,8 +1,14 @@
 import type { EventInfo } from './types';
+import { Suspense } from 'react';
 import { Link } from '@tanstack/react-router';
 import dayjs from 'dayjs';
 import { Calendar, CheckCircle2, ChevronLeft, Clock3, ShieldCheck, Ticket } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import { AgendaMyListContainer } from '@/components/agenda/agenda-my-list.container';
+import { AgendaMyListSkeleton } from '@/components/agenda/agenda-my-list.skeleton';
+import { AgendaScheduleContainer } from '@/components/agenda/agenda-schedule.container';
+import { AgendaScheduleSkeleton } from '@/components/agenda/agenda-schedule.skeleton';
+import { AgendaSubmitDialogContainer } from '@/components/agenda/agenda-submit.dialog.container';
 import { isInDateRange } from '@/lib/utils';
 import { CheckinQrDialogContainer } from '../checkin/checkin-qr.dialog.container';
 import { Badge } from '../ui/badge';
@@ -204,6 +210,39 @@ export function EventDetailView({
               </CardContent>
             </Card>
           )}
+
+          {event.isAgendaPublished && (
+            <Card>
+              <CardHeader className="px-4 md:px-6">
+                <CardTitle>活动日程</CardTitle>
+              </CardHeader>
+              <CardContent className="px-4 md:px-6">
+                <Suspense fallback={<AgendaScheduleSkeleton />}>
+                  <AgendaScheduleContainer
+                    eventId={event.eventId}
+                    isAgendaPublished={event.isAgendaPublished}
+                  />
+                </Suspense>
+              </CardContent>
+            </Card>
+          )}
+
+          {event.isJoined && (
+            <Card>
+              <CardHeader className="px-4 md:px-6">
+                <CardTitle>我的议程</CardTitle>
+              </CardHeader>
+              <CardContent className="px-4 md:px-6">
+                <Suspense fallback={<AgendaMyListSkeleton />}>
+                  <AgendaMyListContainer
+                    eventId={event.eventId}
+                    eventStartTime={event.startTime.toISOString()}
+                    isAgendaPublished={event.isAgendaPublished}
+                  />
+                </Suspense>
+              </CardContent>
+            </Card>
+          )}
         </div>
 
         <Card className="order-first h-fit gap-4 lg:order-none lg:sticky lg:top-6">
@@ -223,8 +262,16 @@ export function EventDetailView({
               {!event.isJoined && '加入活动后，签到入口会在活动开始时开放。'}
             </div>
           </CardContent>
-          <CardFooter className="px-4 md:px-6">
+          <CardFooter className="flex flex-col gap-2 px-4 md:px-6">
             <EventPrimaryAction event={event} />
+            {event.isJoined && !event.isAgendaPublished && new Date() < event.startTime && (
+              <AgendaSubmitDialogContainer
+                eventId={event.eventId}
+                eventStartTime={event.startTime.toISOString()}
+                isAgendaPublished={event.isAgendaPublished}
+                trigger={<Button variant="outline" className="w-full">提交议程</Button>}
+              />
+            )}
           </CardFooter>
         </Card>
       </div>

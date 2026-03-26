@@ -16,6 +16,7 @@ export interface EventInfo {
   subtitle: string;
   startTime: Date;
   endTime: Date;
+  isAgendaPublished: boolean;
 }
 
 export function toEventInfo(raw: ServiceEventEventListResponse): EventInfo {
@@ -32,5 +33,6 @@ export function toEventInfo(raw: ServiceEventEventListResponse): EventInfo {
     subtitle: raw.subtitle,
     startTime: new Date(raw.start_time),
     endTime: new Date(raw.end_time),
+    isAgendaPublished: (raw as unknown as { is_agenda_published?: boolean }).is_agenda_published ?? false,
   };
 }
