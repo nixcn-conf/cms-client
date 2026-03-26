@@ -39,6 +39,20 @@ export const Published: Story = {
   },
 };
 
+const approvedScheduledAgendas = decodedAgendas.map(a => ({
+  ...a,
+  status: 'approved' as const,
+  start_time: a.start_time !== '' ? a.start_time : '2026-04-15T11:00:00Z',
+  end_time: a.end_time !== '' ? a.end_time : '2026-04-15T11:30:00Z',
+}));
+
+export const ApprovedScheduled: Story = {
+  args: {
+    ...Primary.args,
+    agendas: approvedScheduledAgendas,
+  },
+};
+
 export const Loading: Story = {
   render: () => <AgendaListSkeleton />,
 };

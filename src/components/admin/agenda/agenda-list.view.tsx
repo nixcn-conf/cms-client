@@ -327,8 +327,8 @@ export function AgendaListView({
           <TableRow>
             <TableHead>提交者</TableHead>
             <TableHead>名称</TableHead>
+            <TableHead>描述</TableHead>
             <TableHead>状态</TableHead>
-            <TableHead>时间</TableHead>
             <TableHead>操作</TableHead>
           </TableRow>
         </TableHeader>
@@ -339,6 +339,8 @@ export function AgendaListView({
                 <TableCell>{row.submitter_username}</TableCell>
                 <TableCell>
                   <div className="font-medium">{row.name}</div>
+                </TableCell>
+                <TableCell>
                   <div
                     className={`cursor-pointer text-xs text-muted-foreground ${expandedIds.has(row.agenda_id) ? '' : 'line-clamp-2'}`}
                     onClick={() => toggleExpand(row.agenda_id)}
@@ -346,8 +348,12 @@ export function AgendaListView({
                     {row.description || '—'}
                   </div>
                 </TableCell>
-                <TableCell>{statusBadge(row.status)}</TableCell>
-                <TableCell>{renderTimeCell(row)}</TableCell>
+                <TableCell>
+                  <div className="flex flex-col gap-1">
+                    {statusBadge(row.status)}
+                    {renderTimeCell(row)}
+                  </div>
+                </TableCell>
                 <TableCell>
                   <div className="flex gap-1">
                     {renderActionButtons(row)}

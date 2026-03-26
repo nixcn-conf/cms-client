@@ -1,4 +1,5 @@
 import type { AgendaRow } from './agenda-list.view';
+import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
@@ -23,6 +24,8 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
   const permissionLevel = userData.data?.permission_level ?? 0;
   const navigate = useNavigate();
 
+  const queryClient = useQueryClient();
+
   const { data, isPending } = useAdminAgendaList(eventId);
 
   const reviewMutation = useReviewAgenda();
@@ -38,6 +41,7 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
   async function handleApprove(agendaId: string) {
     try {
       await reviewMutation.mutateAsync({ agenda_id: agendaId, action: 'approve' });
+      await queryClient.invalidateQueries({ queryKey: ['admin-agenda', eventId] });
       toast.success('已通过');
     }
     catch {
@@ -48,6 +52,7 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
   async function handleReject(agendaId: string) {
     try {
       await reviewMutation.mutateAsync({ agenda_id: agendaId, action: 'reject' });
+      await queryClient.invalidateQueries({ queryKey: ['admin-agenda', eventId] });
       toast.success('已驳回');
     }
     catch {
@@ -58,6 +63,7 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
   async function handleSchedule(agendaId: string, startTime: string, endTime: string) {
     try {
       await scheduleMutation.mutateAsync({ agenda_id: agendaId, start_time: startTime, end_time: endTime });
+      await queryClient.invalidateQueries({ queryKey: ['admin-agenda', eventId] });
       toast.success('排期已保存');
     }
     catch {
@@ -68,6 +74,7 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
   async function handleEdit(agendaId: string, name: string, description: string) {
     try {
       await editMutation.mutateAsync({ agenda_id: agendaId, name, description: utf8ToBase64(description) });
+      await queryClient.invalidateQueries({ queryKey: ['admin-agenda', eventId] });
       toast.success('已保存');
     }
     catch {
