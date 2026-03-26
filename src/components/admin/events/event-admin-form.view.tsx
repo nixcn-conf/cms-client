@@ -10,7 +10,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { isOfficialAdmin } from '@/lib/permissions';
-import { base64ToUtf8, utf8ToBase64 } from '@/lib/utils';
+import { utf8ToBase64 } from '@/lib/utils';
 
 const formSchema = z.object({
   name: z.string().min(1, '名称不能为空'),
@@ -49,11 +49,11 @@ export function EventAdminFormView({
     defaultValues: {
       name: defaultValues?.name ?? '',
       subtitle: defaultValues?.subtitle ?? '',
-      description: base64ToUtf8(defaultValues?.description ?? ''),
+      description: defaultValues?.description ?? '',
       thumbnail: defaultValues?.thumbnail ?? '',
       start_time: defaultValues?.start_time ?? '',
       end_time: defaultValues?.end_time ?? '',
-      attendance_guide: base64ToUtf8(defaultValues?.attendance_guide ?? ''),
+      attendance_guide: defaultValues?.attendance_guide ?? '',
       type: defaultValues?.type ?? 'party',
       enable_kyc: defaultValues?.enable_kyc ?? false,
       is_agenda_published: defaultValues?.is_agenda_published ?? false,

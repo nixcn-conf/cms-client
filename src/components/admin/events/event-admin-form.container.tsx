@@ -91,15 +91,16 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
     if (mode === 'create') {
       const created = await createEvent({ body: values }) as { data?: { event_id?: string } };
       const newEventId = created?.data?.event_id;
-      if (newEventId !== undefined) {
-        try {
-          await createGuide({ body: { event_id: newEventId, attendance_guide: values.attendance_guide } });
-        }
-        catch {
-          toast('参会指南保存失败，活动已创建', { description: '请在编辑页面重新保存参会指南' });
-        }
-        void navigate({ to: '/admin/events/$eventId', params: { eventId: newEventId } });
+      if (newEventId === undefined || newEventId === '') {
+        throw new Error('创建失败：未获取到活动 ID');
       }
+      try {
+        await createGuide({ body: { event_id: newEventId, attendance_guide: values.attendance_guide } });
+      }
+      catch {
+        toast('参会指南保存失败，活动已创建', { description: '请在编辑页面重新保存参会指南' });
+      }
+      void navigate({ to: '/admin/events/$eventId', params: { eventId: newEventId } });
     }
     else {
       // parallel update: event + guide
