@@ -19,6 +19,15 @@ import { Route as WorkbenchLayoutProfileIndexRouteImport } from './routes/_workb
 import { Route as WorkbenchLayoutEventsIndexRouteImport } from './routes/_workbenchLayout/events/index'
 import { Route as WorkbenchLayoutProfileUserIdRouteImport } from './routes/_workbenchLayout/profile/$userId'
 import { Route as WorkbenchLayoutEventsEventIdRouteImport } from './routes/_workbenchLayout/events/$eventId'
+import { Route as WorkbenchLayoutAdminUsersIndexRouteImport } from './routes/_workbenchLayout/admin/users/index'
+import { Route as WorkbenchLayoutAdminStatsIndexRouteImport } from './routes/_workbenchLayout/admin/stats/index'
+import { Route as WorkbenchLayoutAdminEventsIndexRouteImport } from './routes/_workbenchLayout/admin/events/index'
+import { Route as WorkbenchLayoutAdminEventsNewRouteImport } from './routes/_workbenchLayout/admin/events/new'
+import { Route as WorkbenchLayoutAdminEventsEventIdRouteImport } from './routes/_workbenchLayout/admin/events/$eventId'
+import { Route as WorkbenchLayoutAdminEventsEventIdIndexRouteImport } from './routes/_workbenchLayout/admin/events/$eventId/index'
+import { Route as WorkbenchLayoutAdminEventsEventIdStatsRouteImport } from './routes/_workbenchLayout/admin/events/$eventId/stats'
+import { Route as WorkbenchLayoutAdminEventsEventIdAttendanceRouteImport } from './routes/_workbenchLayout/admin/events/$eventId/attendance'
+import { Route as WorkbenchLayoutAdminEventsEventIdAgendaRouteImport } from './routes/_workbenchLayout/admin/events/$eventId/agenda'
 
 const TokenRoute = TokenRouteImport.update({
   id: '/token',
@@ -74,6 +83,60 @@ const WorkbenchLayoutEventsEventIdRoute =
     path: '/events/$eventId',
     getParentRoute: () => WorkbenchLayoutRoute,
   } as any)
+const WorkbenchLayoutAdminUsersIndexRoute =
+  WorkbenchLayoutAdminUsersIndexRouteImport.update({
+    id: '/admin/users/',
+    path: '/admin/users/',
+    getParentRoute: () => WorkbenchLayoutRoute,
+  } as any)
+const WorkbenchLayoutAdminStatsIndexRoute =
+  WorkbenchLayoutAdminStatsIndexRouteImport.update({
+    id: '/admin/stats/',
+    path: '/admin/stats/',
+    getParentRoute: () => WorkbenchLayoutRoute,
+  } as any)
+const WorkbenchLayoutAdminEventsIndexRoute =
+  WorkbenchLayoutAdminEventsIndexRouteImport.update({
+    id: '/admin/events/',
+    path: '/admin/events/',
+    getParentRoute: () => WorkbenchLayoutRoute,
+  } as any)
+const WorkbenchLayoutAdminEventsNewRoute =
+  WorkbenchLayoutAdminEventsNewRouteImport.update({
+    id: '/admin/events/new',
+    path: '/admin/events/new',
+    getParentRoute: () => WorkbenchLayoutRoute,
+  } as any)
+const WorkbenchLayoutAdminEventsEventIdRoute =
+  WorkbenchLayoutAdminEventsEventIdRouteImport.update({
+    id: '/admin/events/$eventId',
+    path: '/admin/events/$eventId',
+    getParentRoute: () => WorkbenchLayoutRoute,
+  } as any)
+const WorkbenchLayoutAdminEventsEventIdIndexRoute =
+  WorkbenchLayoutAdminEventsEventIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => WorkbenchLayoutAdminEventsEventIdRoute,
+  } as any)
+const WorkbenchLayoutAdminEventsEventIdStatsRoute =
+  WorkbenchLayoutAdminEventsEventIdStatsRouteImport.update({
+    id: '/stats',
+    path: '/stats',
+    getParentRoute: () => WorkbenchLayoutAdminEventsEventIdRoute,
+  } as any)
+const WorkbenchLayoutAdminEventsEventIdAttendanceRoute =
+  WorkbenchLayoutAdminEventsEventIdAttendanceRouteImport.update({
+    id: '/attendance',
+    path: '/attendance',
+    getParentRoute: () => WorkbenchLayoutAdminEventsEventIdRoute,
+  } as any)
+const WorkbenchLayoutAdminEventsEventIdAgendaRoute =
+  WorkbenchLayoutAdminEventsEventIdAgendaRouteImport.update({
+    id: '/agenda',
+    path: '/agenda',
+    getParentRoute: () => WorkbenchLayoutAdminEventsEventIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof WorkbenchLayoutIndexRoute
@@ -85,6 +148,15 @@ export interface FileRoutesByFullPath {
   '/profile/$userId': typeof WorkbenchLayoutProfileUserIdRoute
   '/events/': typeof WorkbenchLayoutEventsIndexRoute
   '/profile/': typeof WorkbenchLayoutProfileIndexRoute
+  '/admin/events/$eventId': typeof WorkbenchLayoutAdminEventsEventIdRouteWithChildren
+  '/admin/events/new': typeof WorkbenchLayoutAdminEventsNewRoute
+  '/admin/events/': typeof WorkbenchLayoutAdminEventsIndexRoute
+  '/admin/stats/': typeof WorkbenchLayoutAdminStatsIndexRoute
+  '/admin/users/': typeof WorkbenchLayoutAdminUsersIndexRoute
+  '/admin/events/$eventId/agenda': typeof WorkbenchLayoutAdminEventsEventIdAgendaRoute
+  '/admin/events/$eventId/attendance': typeof WorkbenchLayoutAdminEventsEventIdAttendanceRoute
+  '/admin/events/$eventId/stats': typeof WorkbenchLayoutAdminEventsEventIdStatsRoute
+  '/admin/events/$eventId/': typeof WorkbenchLayoutAdminEventsEventIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/authorize': typeof AuthorizeRoute
@@ -96,6 +168,14 @@ export interface FileRoutesByTo {
   '/profile/$userId': typeof WorkbenchLayoutProfileUserIdRoute
   '/events': typeof WorkbenchLayoutEventsIndexRoute
   '/profile': typeof WorkbenchLayoutProfileIndexRoute
+  '/admin/events/new': typeof WorkbenchLayoutAdminEventsNewRoute
+  '/admin/events': typeof WorkbenchLayoutAdminEventsIndexRoute
+  '/admin/stats': typeof WorkbenchLayoutAdminStatsIndexRoute
+  '/admin/users': typeof WorkbenchLayoutAdminUsersIndexRoute
+  '/admin/events/$eventId/agenda': typeof WorkbenchLayoutAdminEventsEventIdAgendaRoute
+  '/admin/events/$eventId/attendance': typeof WorkbenchLayoutAdminEventsEventIdAttendanceRoute
+  '/admin/events/$eventId/stats': typeof WorkbenchLayoutAdminEventsEventIdStatsRoute
+  '/admin/events/$eventId': typeof WorkbenchLayoutAdminEventsEventIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -109,6 +189,15 @@ export interface FileRoutesById {
   '/_workbenchLayout/profile/$userId': typeof WorkbenchLayoutProfileUserIdRoute
   '/_workbenchLayout/events/': typeof WorkbenchLayoutEventsIndexRoute
   '/_workbenchLayout/profile/': typeof WorkbenchLayoutProfileIndexRoute
+  '/_workbenchLayout/admin/events/$eventId': typeof WorkbenchLayoutAdminEventsEventIdRouteWithChildren
+  '/_workbenchLayout/admin/events/new': typeof WorkbenchLayoutAdminEventsNewRoute
+  '/_workbenchLayout/admin/events/': typeof WorkbenchLayoutAdminEventsIndexRoute
+  '/_workbenchLayout/admin/stats/': typeof WorkbenchLayoutAdminStatsIndexRoute
+  '/_workbenchLayout/admin/users/': typeof WorkbenchLayoutAdminUsersIndexRoute
+  '/_workbenchLayout/admin/events/$eventId/agenda': typeof WorkbenchLayoutAdminEventsEventIdAgendaRoute
+  '/_workbenchLayout/admin/events/$eventId/attendance': typeof WorkbenchLayoutAdminEventsEventIdAttendanceRoute
+  '/_workbenchLayout/admin/events/$eventId/stats': typeof WorkbenchLayoutAdminEventsEventIdStatsRoute
+  '/_workbenchLayout/admin/events/$eventId/': typeof WorkbenchLayoutAdminEventsEventIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -122,6 +211,15 @@ export interface FileRouteTypes {
     | '/profile/$userId'
     | '/events/'
     | '/profile/'
+    | '/admin/events/$eventId'
+    | '/admin/events/new'
+    | '/admin/events/'
+    | '/admin/stats/'
+    | '/admin/users/'
+    | '/admin/events/$eventId/agenda'
+    | '/admin/events/$eventId/attendance'
+    | '/admin/events/$eventId/stats'
+    | '/admin/events/$eventId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/authorize'
@@ -133,6 +231,14 @@ export interface FileRouteTypes {
     | '/profile/$userId'
     | '/events'
     | '/profile'
+    | '/admin/events/new'
+    | '/admin/events'
+    | '/admin/stats'
+    | '/admin/users'
+    | '/admin/events/$eventId/agenda'
+    | '/admin/events/$eventId/attendance'
+    | '/admin/events/$eventId/stats'
+    | '/admin/events/$eventId'
   id:
     | '__root__'
     | '/_workbenchLayout'
@@ -145,6 +251,15 @@ export interface FileRouteTypes {
     | '/_workbenchLayout/profile/$userId'
     | '/_workbenchLayout/events/'
     | '/_workbenchLayout/profile/'
+    | '/_workbenchLayout/admin/events/$eventId'
+    | '/_workbenchLayout/admin/events/new'
+    | '/_workbenchLayout/admin/events/'
+    | '/_workbenchLayout/admin/stats/'
+    | '/_workbenchLayout/admin/users/'
+    | '/_workbenchLayout/admin/events/$eventId/agenda'
+    | '/_workbenchLayout/admin/events/$eventId/attendance'
+    | '/_workbenchLayout/admin/events/$eventId/stats'
+    | '/_workbenchLayout/admin/events/$eventId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -226,8 +341,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkbenchLayoutEventsEventIdRouteImport
       parentRoute: typeof WorkbenchLayoutRoute
     }
+    '/_workbenchLayout/admin/users/': {
+      id: '/_workbenchLayout/admin/users/'
+      path: '/admin/users'
+      fullPath: '/admin/users/'
+      preLoaderRoute: typeof WorkbenchLayoutAdminUsersIndexRouteImport
+      parentRoute: typeof WorkbenchLayoutRoute
+    }
+    '/_workbenchLayout/admin/stats/': {
+      id: '/_workbenchLayout/admin/stats/'
+      path: '/admin/stats'
+      fullPath: '/admin/stats/'
+      preLoaderRoute: typeof WorkbenchLayoutAdminStatsIndexRouteImport
+      parentRoute: typeof WorkbenchLayoutRoute
+    }
+    '/_workbenchLayout/admin/events/': {
+      id: '/_workbenchLayout/admin/events/'
+      path: '/admin/events'
+      fullPath: '/admin/events/'
+      preLoaderRoute: typeof WorkbenchLayoutAdminEventsIndexRouteImport
+      parentRoute: typeof WorkbenchLayoutRoute
+    }
+    '/_workbenchLayout/admin/events/new': {
+      id: '/_workbenchLayout/admin/events/new'
+      path: '/admin/events/new'
+      fullPath: '/admin/events/new'
+      preLoaderRoute: typeof WorkbenchLayoutAdminEventsNewRouteImport
+      parentRoute: typeof WorkbenchLayoutRoute
+    }
+    '/_workbenchLayout/admin/events/$eventId': {
+      id: '/_workbenchLayout/admin/events/$eventId'
+      path: '/admin/events/$eventId'
+      fullPath: '/admin/events/$eventId'
+      preLoaderRoute: typeof WorkbenchLayoutAdminEventsEventIdRouteImport
+      parentRoute: typeof WorkbenchLayoutRoute
+    }
+    '/_workbenchLayout/admin/events/$eventId/': {
+      id: '/_workbenchLayout/admin/events/$eventId/'
+      path: '/'
+      fullPath: '/admin/events/$eventId/'
+      preLoaderRoute: typeof WorkbenchLayoutAdminEventsEventIdIndexRouteImport
+      parentRoute: typeof WorkbenchLayoutAdminEventsEventIdRoute
+    }
+    '/_workbenchLayout/admin/events/$eventId/stats': {
+      id: '/_workbenchLayout/admin/events/$eventId/stats'
+      path: '/stats'
+      fullPath: '/admin/events/$eventId/stats'
+      preLoaderRoute: typeof WorkbenchLayoutAdminEventsEventIdStatsRouteImport
+      parentRoute: typeof WorkbenchLayoutAdminEventsEventIdRoute
+    }
+    '/_workbenchLayout/admin/events/$eventId/attendance': {
+      id: '/_workbenchLayout/admin/events/$eventId/attendance'
+      path: '/attendance'
+      fullPath: '/admin/events/$eventId/attendance'
+      preLoaderRoute: typeof WorkbenchLayoutAdminEventsEventIdAttendanceRouteImport
+      parentRoute: typeof WorkbenchLayoutAdminEventsEventIdRoute
+    }
+    '/_workbenchLayout/admin/events/$eventId/agenda': {
+      id: '/_workbenchLayout/admin/events/$eventId/agenda'
+      path: '/agenda'
+      fullPath: '/admin/events/$eventId/agenda'
+      preLoaderRoute: typeof WorkbenchLayoutAdminEventsEventIdAgendaRouteImport
+      parentRoute: typeof WorkbenchLayoutAdminEventsEventIdRoute
+    }
   }
 }
+
+interface WorkbenchLayoutAdminEventsEventIdRouteChildren {
+  WorkbenchLayoutAdminEventsEventIdAgendaRoute: typeof WorkbenchLayoutAdminEventsEventIdAgendaRoute
+  WorkbenchLayoutAdminEventsEventIdAttendanceRoute: typeof WorkbenchLayoutAdminEventsEventIdAttendanceRoute
+  WorkbenchLayoutAdminEventsEventIdStatsRoute: typeof WorkbenchLayoutAdminEventsEventIdStatsRoute
+  WorkbenchLayoutAdminEventsEventIdIndexRoute: typeof WorkbenchLayoutAdminEventsEventIdIndexRoute
+}
+
+const WorkbenchLayoutAdminEventsEventIdRouteChildren: WorkbenchLayoutAdminEventsEventIdRouteChildren =
+  {
+    WorkbenchLayoutAdminEventsEventIdAgendaRoute:
+      WorkbenchLayoutAdminEventsEventIdAgendaRoute,
+    WorkbenchLayoutAdminEventsEventIdAttendanceRoute:
+      WorkbenchLayoutAdminEventsEventIdAttendanceRoute,
+    WorkbenchLayoutAdminEventsEventIdStatsRoute:
+      WorkbenchLayoutAdminEventsEventIdStatsRoute,
+    WorkbenchLayoutAdminEventsEventIdIndexRoute:
+      WorkbenchLayoutAdminEventsEventIdIndexRoute,
+  }
+
+const WorkbenchLayoutAdminEventsEventIdRouteWithChildren =
+  WorkbenchLayoutAdminEventsEventIdRoute._addFileChildren(
+    WorkbenchLayoutAdminEventsEventIdRouteChildren,
+  )
 
 interface WorkbenchLayoutRouteChildren {
   WorkbenchLayoutJoinedEventsRoute: typeof WorkbenchLayoutJoinedEventsRoute
@@ -236,6 +438,11 @@ interface WorkbenchLayoutRouteChildren {
   WorkbenchLayoutProfileUserIdRoute: typeof WorkbenchLayoutProfileUserIdRoute
   WorkbenchLayoutEventsIndexRoute: typeof WorkbenchLayoutEventsIndexRoute
   WorkbenchLayoutProfileIndexRoute: typeof WorkbenchLayoutProfileIndexRoute
+  WorkbenchLayoutAdminEventsEventIdRoute: typeof WorkbenchLayoutAdminEventsEventIdRouteWithChildren
+  WorkbenchLayoutAdminEventsNewRoute: typeof WorkbenchLayoutAdminEventsNewRoute
+  WorkbenchLayoutAdminEventsIndexRoute: typeof WorkbenchLayoutAdminEventsIndexRoute
+  WorkbenchLayoutAdminStatsIndexRoute: typeof WorkbenchLayoutAdminStatsIndexRoute
+  WorkbenchLayoutAdminUsersIndexRoute: typeof WorkbenchLayoutAdminUsersIndexRoute
 }
 
 const WorkbenchLayoutRouteChildren: WorkbenchLayoutRouteChildren = {
@@ -245,6 +452,12 @@ const WorkbenchLayoutRouteChildren: WorkbenchLayoutRouteChildren = {
   WorkbenchLayoutProfileUserIdRoute: WorkbenchLayoutProfileUserIdRoute,
   WorkbenchLayoutEventsIndexRoute: WorkbenchLayoutEventsIndexRoute,
   WorkbenchLayoutProfileIndexRoute: WorkbenchLayoutProfileIndexRoute,
+  WorkbenchLayoutAdminEventsEventIdRoute:
+    WorkbenchLayoutAdminEventsEventIdRouteWithChildren,
+  WorkbenchLayoutAdminEventsNewRoute: WorkbenchLayoutAdminEventsNewRoute,
+  WorkbenchLayoutAdminEventsIndexRoute: WorkbenchLayoutAdminEventsIndexRoute,
+  WorkbenchLayoutAdminStatsIndexRoute: WorkbenchLayoutAdminStatsIndexRoute,
+  WorkbenchLayoutAdminUsersIndexRoute: WorkbenchLayoutAdminUsersIndexRoute,
 }
 
 const WorkbenchLayoutRouteWithChildren = WorkbenchLayoutRoute._addFileChildren(
