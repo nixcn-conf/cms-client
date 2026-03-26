@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AgendaListSkeleton } from '@/components/admin/agenda/agenda-list.skeleton';
 import { AgendaListView } from '@/components/admin/agenda/agenda-list.view';
+import { base64ToUtf8 } from '@/lib/utils';
 import { exampleAdminEvents, exampleAgendas } from '@/stories/admin/admin.examples';
 
 const meta = {
@@ -13,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 const decodedAgendas = exampleAgendas.map(a => ({
   ...a,
-  description: a.description ? atob(a.description) : '',
+  description: a.description ? base64ToUtf8(a.description) : '',
   status: a.status as 'pending' | 'approved' | 'rejected',
 }));
 

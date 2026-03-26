@@ -57,7 +57,7 @@ function hasOverlap(
       return false;
     if (a.status !== 'approved' || a.start_time === '' || a.end_time === '')
       return false;
-    return start < a.end_time && end > a.start_time;
+    return new Date(start).getTime() < new Date(a.end_time).getTime() && new Date(end).getTime() > new Date(a.start_time).getTime();
   });
 }
 
@@ -71,9 +71,9 @@ function validateSchedule(
 ): string {
   if (!start || !end)
     return '请填写开始和结束时间';
-  if (end <= start)
+  if (new Date(end).getTime() <= new Date(start).getTime())
     return '结束时间必须晚于开始时间';
-  if (start < eventStart || end > eventEnd)
+  if (new Date(start).getTime() < new Date(eventStart).getTime() || new Date(end).getTime() > new Date(eventEnd).getTime())
     return '时间必须在活动范围内';
   const conflict = hasOverlap(agendas, agendaId, start, end);
   if (conflict !== undefined) {
@@ -84,12 +84,12 @@ function validateSchedule(
   return '';
 }
 
-function toDatetimeLocalValue(iso: string): string {
-  if (!iso)
+function toDatetimeLocalValue(isoString: string): string {
+  if (!isoString)
     return '';
-  const d = new Date(iso);
+  const d = new Date(isoString);
   const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
 }
 
 export function AgendaListView({
