@@ -3,7 +3,7 @@ import type { AdminEventRow } from '@/components/admin/events/event-admin-list.v
 import { EventAdminListSkeleton } from '@/components/admin/events/event-admin-list.skeleton';
 import { EventAdminListView } from '@/components/admin/events/event-admin-list.view';
 import { PERMISSION_LEVELS } from '@/lib/permissions';
-import { exampleAdminEvents } from '../../admin.examples';
+import { exampleAdminEvents } from '@/stories/admin/admin.examples';
 
 const meta = {
   title: 'Admin/Events/EventAdminList',

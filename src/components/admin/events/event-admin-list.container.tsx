@@ -29,21 +29,6 @@ export function EventAdminListContainer() {
 
   const { mutateAsync: deleteEvent } = useDeleteEvent();
 
-  // Permission guard — redirect after all hooks are called
-  useEffect(() => {
-    if (!canManageEvents(permissionLevel)) {
-      void navigate({ to: '/' });
-    }
-  }, [permissionLevel, navigate]);
-
-  if (!canManageEvents(permissionLevel)) {
-    return null;
-  }
-
-  if (isPending) {
-    return <EventAdminListSkeleton />;
-  }
-
   function handleSortChange(column: string) {
     if (sortBy === column) {
       setSortDir(prev => prev === 'asc' ? 'desc' : 'asc');
@@ -70,6 +55,22 @@ export function EventAdminListContainer() {
     }
   }
 
+  // Permission guard — redirect after all hooks are called
+  useEffect(() => {
+    if (!canManageEvents(permissionLevel)) {
+      void navigate({ to: '/' });
+    }
+  }, [permissionLevel, navigate]);
+
+  if (!canManageEvents(permissionLevel)) {
+    return null;
+  }
+
+  if (isPending) {
+    return <EventAdminListSkeleton />;
+  }
+
+  // TODO: remove casts when real hook is wired after pnpm gen; data will be typed
   return (
     <EventAdminListView
       events={(data as { events?: unknown[] } | undefined)?.events ?? []}
