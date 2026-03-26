@@ -1,11 +1,10 @@
-import type { GetEventInfoResponse } from '@/client';
 import type { EventFormValues } from './event-admin-form.view';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 import { useAdminAgendaList } from '@/hooks/data/useAdminAgendaList';
 import { useAdminEventDetail } from '@/hooks/data/useAdminEventDetail';
-import { useCreateEvent, useCreateGuide, useUpdateEvent, useUpdateGuide } from '@/hooks/data/useAdminEventMutations';
+import { useCreateEvent, useCreateGuide, useUpdateEvent } from '@/hooks/data/useAdminEventMutations';
 import { useUserInfo } from '@/hooks/data/useUserInfo';
 import { canManageEvents } from '@/lib/permissions';
 import { base64ToUtf8 } from '@/lib/utils';
@@ -22,17 +21,17 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
   const navigate = useNavigate();
 
   const mode = eventId !== undefined ? 'edit' : 'create';
+  const isEditMode = mode === 'edit';
 
-  // Fetch event detail (edit mode); placeholder returns undefined
-  const { data: eventData, isPending: isEventPending } = useAdminEventDetail(eventId ?? '');
+  // Fetch event detail (edit mode only)
+  const { data: eventData, isPending: isEventPending } = useAdminEventDetail(eventId ?? '', isEditMode);
 
-  // Fetch agenda list for pre-flight validation (edit mode)
-  const { data: agendaData } = useAdminAgendaList(eventId ?? '');
+  // Fetch agenda list for pre-flight validation (edit mode only)
+  const { data: agendaData } = useAdminAgendaList(eventId ?? '', isEditMode);
 
   const { mutateAsync: createEvent } = useCreateEvent();
   const { mutateAsync: updateEvent } = useUpdateEvent();
   const { mutateAsync: createGuide } = useCreateGuide();
-  const { mutateAsync: updateGuide } = useUpdateGuide();
 
   useEffect(() => {
     if (!canManageEvents(permissionLevel)) {
@@ -60,7 +59,7 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
     : null;
 
   // Map raw API data to form default values (decode base64 fields)
-  const rawEvent = (eventData as GetEventInfoResponse | undefined)?.data;
+  const rawEvent = eventData?.data;
 
   const defaultValues = rawEvent !== undefined
     ? {
@@ -93,16 +92,13 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
       void navigate({ to: '/admin/events/$eventId', params: { eventId: newEventId } });
     }
     else {
-      // parallel update: event + guide
-      const results = await Promise.allSettled([
-        updateEvent({ body: { ...values, event_id: eventId } }),
-        updateGuide({ body: { event_id: eventId!, attendance_guide: values.attendance_guide } }),
-      ]);
-      results.forEach((result) => {
-        if (result.status === 'rejected') {
-          toast.error('部分更新失败，请重试');
-        }
-      });
+      const { type: _type, enable_kyc: _enableKyc, ...eventValues } = values;
+      try {
+        await updateEvent({ body: { ...eventValues, event_id: eventId } });
+      }
+      catch {
+        toast.error('部分更新失败，请重试');
+      }
     }
   }
 

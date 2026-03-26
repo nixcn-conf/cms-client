@@ -13,7 +13,7 @@ export function WorkbenchContainer() {
   const nickname = user.nickname?.trim() ?? '';
   const displayName = nickname.length > 0 ? nickname : user.username;
   const allEvents = (eventsQuery.data?.pages ?? [])
-    .flatMap(page => page.data ?? [])
+    .flatMap(page => page.data?.items ?? [])
     .map(toEventInfo)
     .sort((a, b) => a.startTime.getTime() - b.startTime.getTime());
 

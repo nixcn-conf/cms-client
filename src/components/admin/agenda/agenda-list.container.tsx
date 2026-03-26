@@ -26,7 +26,7 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
 
   const queryClient = useQueryClient();
 
-  const { data, isPending } = useAdminAgendaList(eventId);
+  const { data, isPending } = useAdminAgendaList(eventId, true);
 
   const reviewMutation = useReviewAgenda();
   const scheduleMutation = useScheduleAgenda();

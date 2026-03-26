@@ -28,25 +28,34 @@ export function EventStatsContainer({ eventId }: EventStatsContainerProps) {
     return null;
   }
 
-  const typedData = data as unknown as {
-    join_count?: number;
-    checkin_count?: number;
-    checkin_rate?: number;
-    kyc_pass_rate?: number;
-    agenda_count?: number;
-  } | undefined;
+  const typedData = (data as unknown as {
+    data?: {
+      join_count?: number;
+      checkin_count?: number;
+      checkin_rate?: number;
+      kyc_pass_rate?: number;
+      agenda_submission_count?: number;
+    };
+  } | undefined)?.data;
 
   if (isPending || typedData === undefined) {
     return <EventStatsSkeleton />;
   }
 
+  const checkinRate = typedData.checkin_rate ?? (typedData.join_count !== undefined && typedData.join_count > 0
+    ? (typedData.checkin_count ?? 0) / typedData.join_count
+    : 0);
+  const kycPassRate = typedData.kyc_pass_rate !== undefined
+    ? (typedData.kyc_pass_rate > 1 ? typedData.kyc_pass_rate / 100 : typedData.kyc_pass_rate)
+    : 0;
+
   return (
     <EventStatsView
       joinCount={typedData.join_count ?? 0}
       checkinCount={typedData.checkin_count ?? 0}
-      checkinRate={typedData.checkin_rate ?? 0}
-      kycPassRate={typedData.kyc_pass_rate ?? 0}
-      agendaCount={typedData.agenda_count ?? 0}
+      checkinRate={checkinRate}
+      kycPassRate={kycPassRate}
+      agendaCount={typedData.agenda_submission_count ?? 0}
     />
   );
 }

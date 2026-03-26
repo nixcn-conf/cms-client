@@ -14,7 +14,7 @@ const baseUrl = import.meta.env.VITE_APP_BASE_URL;
 const authorizeSchema = z.object({
   response_type: z.literal('code').default('code'),
   client_id: z.literal('org_client').default('org_client'),
-  redirect_uri: z.string().default(`${addTrailingSlash(new URL(baseUrl).toString())}token`),
+  redirect_uri: z.string().default(`${addTrailingSlash(new URL(baseUrl).toString())}app/token`),
   state: z.string().default(generateOAuthState()),
 });
 

@@ -322,6 +322,9 @@ export function AgendaListView({
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4 lg:p-6">
       <h2 className="text-lg font-semibold">议程管理</h2>
+      {agendas.length === 0 && (
+        <p className="text-sm text-muted-foreground">暂无议程提交</p>
+      )}
       <Table>
         <TableHeader>
           <TableRow>

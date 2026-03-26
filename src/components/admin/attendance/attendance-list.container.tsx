@@ -11,6 +11,27 @@ interface AttendanceListContainerProps {
   eventId: string;
 }
 
+interface AttendanceApiRow {
+  attendance_id: string;
+  kyc_type?: string;
+  kyc_status?: string;
+  joined_at?: string;
+  checked_in_at?: string | null;
+  user_info: {
+    user_id: string;
+    username: string;
+    nickname?: string;
+    avatar?: string;
+  };
+}
+
+export function mapKycStatusFilterToQuery(status: string | undefined) {
+  if (status === 'approved') {
+    return 'with_kyc';
+  }
+  return status;
+}
+
 export function AttendanceListContainer({ eventId }: AttendanceListContainerProps) {
   const { data: userData } = useUserInfo();
   const permissionLevel = userData.data?.permission_level ?? 0;
@@ -25,7 +46,7 @@ export function AttendanceListContainer({ eventId }: AttendanceListContainerProp
   const { data, isPending } = useAdminAttendance({
     eventId,
     name: nameFilter || undefined,
-    kyc_status: kycStatusFilter,
+    kyc_status: mapKycStatusFilterToQuery(kycStatusFilter),
     page,
     page_size: 50,
     sort_by: sortBy,
@@ -62,16 +83,27 @@ export function AttendanceListContainer({ eventId }: AttendanceListContainerProp
     return null;
   }
 
-  const typedData = data as unknown as { attendees?: AttendanceRow[]; total?: number } | undefined;
+  const typedData = (data as unknown as { data?: { items?: AttendanceApiRow[]; total?: number } } | undefined)?.data;
 
   if (isPending || typedData === undefined) {
     return <AttendanceListSkeleton />;
   }
 
+  const attendees: AttendanceRow[] = (typedData.items ?? []).map(row => ({
+    user_id: row.user_info.user_id,
+    username: row.user_info.username,
+    nickname: row.user_info.nickname ?? '',
+    avatar: row.user_info.avatar ?? '',
+    kyc_type: row.kyc_type ?? null,
+    kyc_status: row.kyc_status ?? null,
+    joined_at: row.joined_at ?? '',
+    checked_in_at: row.checked_in_at ?? null,
+  }));
+
   return (
     <AttendanceListView
-      attendees={typedData?.attendees ?? []}
-      total={typedData?.total ?? 0}
+      attendees={attendees}
+      total={typedData.total ?? attendees.length}
       page={page}
       pageSize={50}
       sortBy={sortBy}
