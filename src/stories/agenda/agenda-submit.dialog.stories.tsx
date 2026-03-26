@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { AgendaSubmitDialogSkeleton } from '@/components/agenda/agenda-submit.dialog.skeleton';
 import { AgendaSubmitDialogView } from '@/components/agenda/agenda-submit.dialog.view';
 import { Button } from '@/components/ui/button';
 
@@ -50,4 +51,8 @@ export const BlockedLimit: Story = {
     onSubmit: async () => {},
     trigger: <Button disabled>提交议程</Button>,
   },
+};
+
+export const Loading: Story = {
+  render: () => <AgendaSubmitDialogSkeleton />,
 };
