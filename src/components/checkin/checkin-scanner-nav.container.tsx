@@ -6,7 +6,7 @@ export function CheckinScannerNavContainer() {
   const { data } = useUserInfo();
   const { mutate, isPending } = useCheckinSubmit();
 
-  if ((data.data?.permission_level ?? 0) <= 20) {
+  if ((data.data?.permission_level ?? 0) < 20) {
     return null;
   }
 
