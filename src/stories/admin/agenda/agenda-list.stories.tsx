@@ -53,6 +53,19 @@ export const ApprovedScheduled: Story = {
   },
 };
 
+const pendingAgendas = decodedAgendas.map(a => ({
+  ...a,
+  status: 'pending' as const,
+}));
+
+export const PendingAgendas: Story = {
+  args: {
+    ...Primary.args,
+    agendas: pendingAgendas,
+    isPublished: false,
+  },
+};
+
 export const Loading: Story = {
   render: () => <AgendaListSkeleton />,
 };
