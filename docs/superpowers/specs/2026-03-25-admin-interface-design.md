@@ -316,7 +316,7 @@ For APIs not yet in the generated client, hooks return a stub state so container
 ```ts
 export function useAdminEvents(_params?: { type?: string }) {
   // TODO: replace with generated hook after pnpm gen
-  return { data: undefined, isPending: true, isError: false }
+  return { data: undefined, isPending: true, isError: false };
 }
 ```
 

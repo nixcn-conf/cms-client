@@ -1,8 +1,6 @@
 import type React from 'react';
 import { useForm } from '@tanstack/react-form';
-import { zodValidator } from '@tanstack/zod-form-adapter';
 import { useState } from 'react';
-import z from 'zod';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -15,11 +13,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-
-const agendaSchema = z.object({
-  name: z.string().min(1, '请填写名称').max(255, '名称最多 255 字'),
-  description: z.string().min(1, '请填写描述'),
-});
 
 interface AgendaSubmitDialogViewProps {
   mode: 'create' | 'edit';
@@ -44,10 +37,6 @@ export function AgendaSubmitDialogView({
     defaultValues: {
       name: defaultValues?.name ?? '',
       description: defaultValues?.description ?? '',
-    },
-    validatorAdapter: zodValidator(),
-    validators: {
-      onChange: agendaSchema,
     },
     onSubmit: async ({ value }) => {
       await onSubmit(value);
@@ -79,7 +68,15 @@ export function AgendaSubmitDialogView({
                 <div className="flex flex-col gap-4 py-4">
                   <form.Field
                     name="name"
-                    validators={{ onChange: agendaSchema.shape.name }}
+                    validators={{
+                      onChange: ({ value }) => {
+                        if (value.length === 0)
+                          return '请填写名称';
+                        if (value.length > 255)
+                          return '名称最多 255 字';
+                        return undefined;
+                      },
+                    }}
                   >
                     {field => (
                       <div className="flex flex-col gap-1.5">
@@ -91,14 +88,16 @@ export function AgendaSubmitDialogView({
                           onChange={e => field.handleChange(e.target.value)}
                         />
                         {field.state.meta.errors.length > 0 && (
-                          <p className="text-xs text-destructive">{field.state.meta.errors[0]}</p>
+                          <p className="text-xs text-destructive">{String(field.state.meta.errors[0])}</p>
                         )}
                       </div>
                     )}
                   </form.Field>
                   <form.Field
                     name="description"
-                    validators={{ onChange: agendaSchema.shape.description }}
+                    validators={{
+                      onChange: ({ value }) => value.length === 0 ? '请填写描述' : undefined,
+                    }}
                   >
                     {field => (
                       <div className="flex flex-col gap-1.5">
@@ -111,7 +110,7 @@ export function AgendaSubmitDialogView({
                           onChange={e => field.handleChange(e.target.value)}
                         />
                         {field.state.meta.errors.length > 0 && (
-                          <p className="text-xs text-destructive">{field.state.meta.errors[0]}</p>
+                          <p className="text-xs text-destructive">{String(field.state.meta.errors[0])}</p>
                         )}
                       </div>
                     )}

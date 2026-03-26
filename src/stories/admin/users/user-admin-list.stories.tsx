@@ -38,5 +38,6 @@ export const Lv50View: Story = {
 };
 
 export const Loading: Story = {
+  args: {} as NonNullable<Story['args']>,
   render: () => <UserAdminListSkeleton />,
 };

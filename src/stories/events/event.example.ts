@@ -12,6 +12,7 @@ export const exampleEvent: EventInfo = {
   startTime: new Date('2026-06-13T04:00:00.000Z'),
   endTime: new Date('2026-06-14T04:00:00.000Z'),
   isCheckedIn: false,
+  isAgendaPublished: false,
 };
 
 export const exampleMultiEvents: EventInfo[] = [
@@ -27,6 +28,7 @@ export const exampleMultiEvents: EventInfo[] = [
     startTime: new Date('2026-06-13T04:00:00.000Z'),
     endTime: new Date('2026-06-14T04:00:00.000Z'),
     isCheckedIn: false,
+    isAgendaPublished: false,
   },
   {
     eventId: '2',
@@ -40,6 +42,7 @@ export const exampleMultiEvents: EventInfo[] = [
     startTime: new Date('2026-06-13T04:00:00.000Z'),
     endTime: new Date('2026-06-14T04:00:00.000Z'),
     isCheckedIn: false,
+    isAgendaPublished: false,
   },
   {
     eventId: '3',
@@ -53,6 +56,7 @@ export const exampleMultiEvents: EventInfo[] = [
     startTime: new Date('2026-06-13T04:00:00.000Z'),
     endTime: new Date('2026-06-14T04:00:00.000Z'),
     isCheckedIn: false,
+    isAgendaPublished: false,
   },
   {
     eventId: '4',
@@ -66,5 +70,6 @@ export const exampleMultiEvents: EventInfo[] = [
     startTime: new Date('2026-06-13T04:00:00.000Z'),
     endTime: new Date('2026-06-14T04:00:00.000Z'),
     isCheckedIn: false,
+    isAgendaPublished: false,
   },
 ];

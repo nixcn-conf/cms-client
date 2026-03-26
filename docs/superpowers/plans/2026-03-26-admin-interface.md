@@ -216,9 +216,12 @@ export function canEditPermission(
   targetUserId: string,
   lv50Count: number,
 ): boolean {
-  if (editorUserId === targetUserId) return false;
-  if (targetLevel >= PERMISSION_LEVELS.SYSTEM_ADMIN && lv50Count <= 1) return false;
-  if (editorLevel >= PERMISSION_LEVELS.SYSTEM_ADMIN) return true;
+  if (editorUserId === targetUserId)
+    return false;
+  if (targetLevel >= PERMISSION_LEVELS.SYSTEM_ADMIN && lv50Count <= 1)
+    return false;
+  if (editorLevel >= PERMISSION_LEVELS.SYSTEM_ADMIN)
+    return true;
   if (editorLevel >= PERMISSION_LEVELS.OFFICIAL_ADMIN) {
     return targetLevel < PERMISSION_LEVELS.OFFICIAL_ADMIN;
   }
@@ -415,7 +418,7 @@ Render `adminNav` between `NavMain` and `NavSecondary` in `SidebarContent`:
   <NavSecondary items={navData.navSecondary} className="mt-auto">
     {secondaryNavExtra}
   </NavSecondary>
-</SidebarContent>
+</SidebarContent>;
 ```
 
 - [ ] **Step 5: Integrate into `_workbenchLayout.tsx`**
@@ -443,7 +446,7 @@ Add `adminNav` prop to `AppSidebar`:
   footerWidget={/* ... existing */}
   secondaryNavExtra={/* ... existing */}
   variant="inset"
-/>
+/>;
 ```
 
 - [ ] **Step 6: Update sidebar stories**

@@ -54,5 +54,6 @@ export const BlockedLimit: Story = {
 };
 
 export const Loading: Story = {
+  args: {} as NonNullable<Story['args']>,
   render: () => <AgendaSubmitDialogSkeleton />,
 };

@@ -68,5 +68,6 @@ export const PendingAgendas: Story = {
 };
 
 export const Loading: Story = {
+  args: {} as NonNullable<Story['args']>,
   render: () => <AgendaListSkeleton />,
 };

@@ -89,7 +89,7 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
 
   async function handleSubmit(values: EventFormValues) {
     if (mode === 'create') {
-      const created = await createEvent({ body: values }) as { data?: { event_id?: string } };
+      const created = await createEvent({ body: values }) as unknown as { data?: { event_id?: string } };
       const newEventId = created?.data?.event_id;
       if (newEventId === undefined || newEventId === '') {
         throw new Error('创建失败：未获取到活动 ID');

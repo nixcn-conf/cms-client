@@ -29,5 +29,6 @@ export const Primary: Story = {
 };
 
 export const Loading: Story = {
+  args: {} as NonNullable<Story['args']>,
   render: () => <AttendanceListSkeleton />,
 };

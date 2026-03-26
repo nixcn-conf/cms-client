@@ -45,7 +45,7 @@ export function EventAdminFormView({
   isAgendaPublishBlocked,
   onSubmit,
 }: EventAdminFormViewProps) {
-  const form = useForm<EventFormValues>({
+  const form = useForm({
     defaultValues: {
       name: defaultValues?.name ?? '',
       subtitle: defaultValues?.subtitle ?? '',

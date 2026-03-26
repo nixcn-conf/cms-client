@@ -34,6 +34,7 @@ export const Loading: Story = {
       startTime: new Date(0),
       endTime: new Date(0),
       isCheckedIn: false,
+      isAgendaPublished: false,
     },
     actionFooter: <Button className="w-full">加入活动（示例）</Button>,
   },

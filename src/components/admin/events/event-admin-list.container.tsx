@@ -1,3 +1,4 @@
+import type { AdminEventRow } from './event-admin-list.view';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
@@ -73,7 +74,7 @@ export function EventAdminListContainer() {
   // TODO: remove casts when real hook is wired after pnpm gen; data will be typed
   return (
     <EventAdminListView
-      events={(data as { events?: unknown[] } | undefined)?.events ?? []}
+      events={((data as { events?: AdminEventRow[] } | undefined)?.events ?? [])}
       total={(data as { total?: number } | undefined)?.total ?? 0}
       page={page}
       pageSize={20}

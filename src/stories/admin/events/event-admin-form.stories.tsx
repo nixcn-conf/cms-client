@@ -49,5 +49,6 @@ export const Edit: Story = {
 };
 
 export const Loading: Story = {
+  args: {} as NonNullable<Story['args']>,
   render: () => <EventAdminFormSkeleton />,
 };

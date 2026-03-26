@@ -14,7 +14,7 @@
     "**/.DS_Store",
     "**/Thumbs.db",
     "**/.classpath",
-    "**/.settings",
+    "**/.settings"
   ],
   "format_on_save": "on",
   "languages": {
@@ -23,52 +23,52 @@
         "source.addMissingImports.ts": true,
         "source.fixAll.eslint": true,
         "source.fixAll.ts": true,
-        "source.removeUnusedImports.ts": true,
+        "source.removeUnusedImports.ts": true
       },
       "language_servers": [
         "typescript-language-server",
         "!vtsls",
         "!deno",
-        "...",
+        "..."
       ],
       "prettier": {
-        "allowed": false,
-      },
+        "allowed": false
+      }
     },
     "TSX": {
       "code_actions_on_format": {
         "source.addMissingImports.ts": true,
         "source.fixAll.eslint": true,
         "source.fixAll.ts": true,
-        "source.removeUnusedImports.ts": true,
+        "source.removeUnusedImports.ts": true
       },
       "language_servers": [
         "typescript-language-server",
         "!vtsls",
         "!deno",
-        "...",
+        "..."
       ],
       "prettier": {
-        "allowed": false,
-      },
+        "allowed": false
+      }
     },
     "JavaScript": {
       "code_actions_on_format": {
         "source.addMissingImports.ts": true,
         "source.fixAll.eslint": true,
         "source.fixAll.ts": true,
-        "source.removeUnusedImports.ts": true,
+        "source.removeUnusedImports.ts": true
       },
       "language_servers": [
         "typescript-language-server",
         "!vtsls",
         "!deno",
-        "...",
+        "..."
       ],
       "prettier": {
-        "allowed": false,
-      },
-    },
+        "allowed": false
+      }
+    }
   },
   "lsp": {
     "eslint": {
@@ -77,55 +77,55 @@
           {
             "fixable": true,
             "rule": "style/*",
-            "severity": "off",
+            "severity": "off"
           },
           {
             "fixable": true,
             "rule": "format/*",
-            "severity": "off",
+            "severity": "off"
           },
           {
             "fixable": true,
             "rule": "*-indent",
-            "severity": "off",
+            "severity": "off"
           },
           {
             "fixable": true,
             "rule": "*-spacing",
-            "severity": "off",
+            "severity": "off"
           },
           {
             "fixable": true,
             "rule": "*-spaces",
-            "severity": "off",
+            "severity": "off"
           },
           {
             "fixable": true,
             "rule": "*-order",
-            "severity": "off",
+            "severity": "off"
           },
           {
             "fixable": true,
             "rule": "*-dangle",
-            "severity": "off",
+            "severity": "off"
           },
           {
             "fixable": true,
             "rule": "*-newline",
-            "severity": "off",
+            "severity": "off"
           },
           {
             "fixable": true,
             "rule": "*quotes",
-            "severity": "off",
+            "severity": "off"
           },
           {
             "fixable": true,
             "rule": "*semi",
-            "severity": "off",
-          },
-        ],
-      },
-    },
-  },
+            "severity": "off"
+          }
+        ]
+      }
+    }
+  }
 }

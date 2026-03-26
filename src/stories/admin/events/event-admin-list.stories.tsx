@@ -40,5 +40,6 @@ export const Lv30: Story = {
 };
 
 export const Loading: Story = {
+  args: {} as NonNullable<Story['args']>,
   render: () => <EventAdminListSkeleton />,
 };

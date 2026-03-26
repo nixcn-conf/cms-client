@@ -14,7 +14,6 @@ export const Lv40Editor: Story = {
   args: {
     open: true,
     onOpenChange: () => {},
-    targetUserId: '3',
     targetUsername: 'alice',
     targetCurrentLevel: 10,
     assignableLevels: getAssignableLevels(40),
