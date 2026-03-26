@@ -26,3 +26,6 @@ export const navData = {
   ],
 };
 export type NavData = typeof navData;
+
+export { navAdmin } from '@/lib/permissions';
+export type { AdminNavItem } from '@/lib/permissions';

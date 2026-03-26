@@ -3,11 +3,12 @@ import { Suspense } from 'react';
 import { CheckinScannerNavContainer } from '@/components/checkin/checkin-scanner-nav.container';
 import { CheckinScannerNavSkeleton } from '@/components/checkin/checkin-scanner-nav.skeleton';
 import { AppSidebar } from '@/components/sidebar/app-sidebar.view';
+import { NavAdminContainer } from '@/components/sidebar/nav-admin.container';
 import { NavUserContainer } from '@/components/sidebar/nav-user.container';
 import { NavUserSkeleton } from '@/components/sidebar/nav-user.skeletion';
 import { SiteHeader } from '@/components/site-header';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
-import { navData } from '@/lib/navData';
+import { navAdmin, navData } from '@/lib/navData';
 
 export const Route = createFileRoute('/_workbenchLayout')({
   component: RouteComponent,
@@ -15,7 +16,7 @@ export const Route = createFileRoute('/_workbenchLayout')({
 
 function RouteComponent() {
   const pathname = useRouterState({ select: state => state.location.pathname });
-  const allNavItems = [...navData.navMain, ...navData.navSecondary];
+  const allNavItems = [...navData.navMain, ...navData.navSecondary, ...navAdmin];
   const title
     = allNavItems.find(item =>
       item.url === '/'
@@ -34,6 +35,11 @@ function RouteComponent() {
     >
       <AppSidebar
         navData={navData}
+        adminNav={(
+          <Suspense fallback={null}>
+            <NavAdminContainer />
+          </Suspense>
+        )}
         footerWidget={(
           <Suspense fallback={<NavUserSkeleton />}>
             <NavUserContainer />
