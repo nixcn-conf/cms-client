@@ -1,3 +1,4 @@
+import type { ServiceUserUserInfoUpdateData } from '@/client';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useUpdateUser } from '@/hooks/data/useUpdateUser';
@@ -10,7 +11,6 @@ interface UserPermissionEditDialogContainerProps {
   targetUserId: string;
   targetUsername: string;
   targetCurrentLevel: number;
-  currentUserId: string;
   currentUserLevel: number;
 }
 
@@ -28,7 +28,7 @@ export function UserPermissionEditDialogContainer({
 
   async function handleSubmit(newLevel: number) {
     try {
-      await updateUser.mutateAsync({ body: { user_id: targetUserId, permission_level: newLevel } } as unknown as Parameters<typeof updateUser.mutateAsync>[0]);
+      await updateUser.mutateAsync({ body: { user_id: targetUserId, permission_level: newLevel } as ServiceUserUserInfoUpdateData });
       await queryClient.invalidateQueries({ queryKey: ['admin-users'] });
       toast.success('权限已更新');
       onOpenChange(false);
@@ -42,7 +42,6 @@ export function UserPermissionEditDialogContainer({
     <UserPermissionEditDialogView
       open={open}
       onOpenChange={onOpenChange}
-      targetUserId={targetUserId}
       targetUsername={targetUsername}
       targetCurrentLevel={targetCurrentLevel}
       assignableLevels={assignableLevels}

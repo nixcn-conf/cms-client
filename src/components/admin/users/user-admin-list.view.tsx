@@ -171,7 +171,10 @@ export function UserAdminListView({
                   variant="outline"
                   size="sm"
                   disabled={!canEditPermission(currentUserLevel, currentUserId, row.permission_level, row.user_id, lv50Count)}
-                  onClick={() => onEditUser(row.user_id, row.permission_level)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onEditUser(row.user_id, row.permission_level);
+                  }}
                 >
                   编辑权限
                 </Button>

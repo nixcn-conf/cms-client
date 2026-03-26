@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -20,7 +20,6 @@ import { getRoleLabel } from '@/lib/permissions';
 interface UserPermissionEditDialogViewProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  targetUserId: string;
   targetUsername: string;
   targetCurrentLevel: number;
   assignableLevels: number[];
@@ -37,6 +36,10 @@ export function UserPermissionEditDialogView({
 }: UserPermissionEditDialogViewProps) {
   const [selectedLevel, setSelectedLevel] = useState(targetCurrentLevel);
   const [isPending, setIsPending] = useState(false);
+
+  useEffect(() => {
+    setSelectedLevel(targetCurrentLevel);
+  }, [targetCurrentLevel]);
 
   async function handleSubmit() {
     setIsPending(true);

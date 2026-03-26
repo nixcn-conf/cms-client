@@ -19,8 +19,7 @@ export function UserAdminListContainer() {
   const [sortBy, setSortBy] = useState('permission_level');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [levelFilter, setLevelFilter] = useState<number | undefined>(undefined);
-  const [editingUserId, setEditingUserId] = useState<string | null>(null);
-  const [editingUserLevel, setEditingUserLevel] = useState<number>(0);
+  const [editingUser, setEditingUser] = useState<{ userId: string; username: string; level: number } | null>(null);
 
   const { data, isPending } = useAdminUsers({
     permission_level: levelFilter,
@@ -52,8 +51,10 @@ export function UserAdminListContainer() {
   }
 
   function handleEditUser(userId: string, currentLevel: number) {
-    setEditingUserId(userId);
-    setEditingUserLevel(currentLevel);
+    // Find username from the current users list
+    const typedUsers = (data as unknown as { users?: { user_id: string; username: string; permission_level: number }[] } | undefined)?.users ?? [];
+    const user = typedUsers.find(u => u.user_id === userId);
+    setEditingUser({ userId, username: user?.username ?? userId, level: currentLevel });
   }
 
   if (!isOfficialAdmin(currentUserLevel)) {
@@ -65,10 +66,6 @@ export function UserAdminListContainer() {
   if (isPending || typedData === undefined) {
     return <UserAdminListSkeleton />;
   }
-
-  const editingUser = editingUserId !== null
-    ? (typedData.users ?? []).find(u => u.user_id === editingUserId)
-    : undefined;
 
   return (
     <>
@@ -87,17 +84,16 @@ export function UserAdminListContainer() {
         onLevelFilterChange={handleLevelFilterChange}
         onEditUser={handleEditUser}
       />
-      {editingUserId !== null && editingUser !== undefined && (
+      {editingUser !== null && (
         <UserPermissionEditDialogContainer
-          open={editingUserId !== null}
+          open={true}
           onOpenChange={(open) => {
             if (!open)
-              setEditingUserId(null);
+              setEditingUser(null);
           }}
-          targetUserId={editingUserId}
+          targetUserId={editingUser.userId}
           targetUsername={editingUser.username}
-          targetCurrentLevel={editingUserLevel}
-          currentUserId={currentUserId}
+          targetCurrentLevel={editingUser.level}
           currentUserLevel={currentUserLevel}
         />
       )}
