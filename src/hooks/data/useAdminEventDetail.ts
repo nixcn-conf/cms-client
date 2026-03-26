@@ -1,4 +1,8 @@
-export function useAdminEventDetail(_eventId: string) {
-  // TODO: replace with generated hook after pnpm gen
-  return { data: undefined, isPending: true, isError: false } as const;
+import { useQuery } from '@tanstack/react-query';
+import { getEventInfoOptions } from '@/client/@tanstack/react-query.gen';
+
+export function useAdminEventDetail(eventId: string) {
+  return useQuery(getEventInfoOptions({
+    query: { event_id: eventId },
+  }));
 }

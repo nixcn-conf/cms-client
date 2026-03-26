@@ -4,6 +4,67 @@ export type ClientOptions = {
     baseUrl: 'http://localhost:8000/app/api/v1' | 'https://localhost:8000/app/api/v1' | (string & {});
 };
 
+export type DataAgenda = {
+    agenda_id?: string;
+    attendance_id?: string;
+    /**
+     * base64 encoded markdown
+     */
+    description?: string;
+    end_time?: string;
+    id?: number;
+    name?: string;
+    start_time?: string;
+    /**
+     * pending | approved | rejected
+     */
+    status?: string;
+    uuid?: string;
+};
+
+export type DataAgendaDoc = {
+    agenda_id?: string;
+    attendance_id?: string;
+    description?: string;
+    end_time?: string;
+    name?: string;
+    start_time?: string;
+    status?: string;
+};
+
+export type DataEventStatDoc = {
+    checkin_count?: number;
+    event_id?: string;
+    join_count?: number;
+    name?: string;
+};
+
+export type DataPermissionLevelCount = {
+    count?: number;
+    permission_level?: number;
+};
+
+export type ServiceAgendaAgendaReviewData = {
+    agenda_id?: string;
+    event_id?: string;
+    /**
+     * approved | rejected
+     */
+    status?: string;
+};
+
+export type ServiceAgendaAgendaScheduleData = {
+    agenda_id?: string;
+    end_time?: string;
+    start_time?: string;
+};
+
+export type ServiceAgendaAgendaUpdateData = {
+    agenda_id?: string;
+    description?: string;
+    name?: string;
+};
+
 export type ServiceAgendaSubmitData = {
     description?: string;
     event_id?: string;
@@ -73,16 +134,40 @@ export type ServiceEventCheckinSubmitData = {
     checkin_code?: string;
 };
 
+export type ServiceEventEventCreateData = {
+    attendance_guide?: string;
+    description?: string;
+    enable_kyc?: boolean;
+    end_time?: string;
+    limit?: number;
+    name?: string;
+    quota?: number;
+    start_time?: string;
+    subtitle?: string;
+    thumbnail?: string;
+    type?: string;
+};
+
+export type ServiceEventEventCreateResponse = {
+    event_id: string;
+};
+
+export type ServiceEventEventDeleteData = {
+    event_id?: string;
+};
+
 export type ServiceEventEventInfoResponse = {
     checkin_count?: number;
     description?: string;
     enable_kyc: boolean;
     end_time: string;
     event_id: string;
+    is_agenda_published?: boolean;
     is_checked_in?: boolean;
     is_joined?: boolean;
     join_count?: number;
     name: string;
+    owner?: string;
     start_time: string;
     subtitle: string;
     thumbnail?: string;
@@ -103,13 +188,34 @@ export type ServiceEventEventListResponse = {
     enable_kyc: boolean;
     end_time: string;
     event_id: string;
+    is_agenda_published?: boolean;
     is_checked_in?: boolean;
     is_joined?: boolean;
     name: string;
+    owner?: string;
     start_time: string;
     subtitle: string;
     thumbnail?: string;
     type: string;
+};
+
+export type ServiceEventEventStatsResponse = {
+    agenda_submission_count?: number;
+    checkin_count?: number;
+    join_count?: number;
+    kyc_pass_rate?: number;
+};
+
+export type ServiceEventEventUpdateData = {
+    attendance_guide?: string;
+    description?: string;
+    end_time?: string;
+    event_id?: string;
+    is_agenda_published?: boolean;
+    name?: string;
+    start_time?: string;
+    subtitle?: string;
+    thumbnail?: string;
 };
 
 export type ServiceKycKycQueryData = {
@@ -143,6 +249,12 @@ export type ServiceKycKycSessionResponse = {
     status: string;
 };
 
+export type ServiceStatsGlobalStatsResponse = {
+    event_join_checkin?: Array<DataEventStatDoc>;
+    total_users?: number;
+    users_per_level?: Array<DataPermissionLevelCount>;
+};
+
 export type ServiceUserUserInfoData = {
     allow_public: boolean;
     avatar?: string;
@@ -162,16 +274,18 @@ export type ServiceUserUserInfoUpdateData = {
     nickname?: string;
     permission_level?: number;
     subtitle?: string;
+    user_id?: string;
     username?: string;
 };
 
 export type ServiceUserUserListResponse = {
     avatar?: string;
-    email: string;
+    email?: string;
     nickname?: string;
+    permission_level?: number;
     subtitle?: string;
-    user_id: string;
-    username: string;
+    user_id?: string;
+    username?: string;
 };
 
 export type UtilsRespStatus = {
@@ -180,6 +294,290 @@ export type UtilsRespStatus = {
     error_id: string;
     status: string;
 };
+
+export type GetAgendaListData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Event ID
+         */
+        event_id: string;
+    };
+    url: '/agenda/list';
+};
+
+export type GetAgendaListErrors = {
+    /**
+     * Invalid Input
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Unauthorized
+     */
+    403: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Event Not Found
+     */
+    404: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type GetAgendaListError = GetAgendaListErrors[keyof GetAgendaListErrors];
+
+export type GetAgendaListResponses = {
+    /**
+     * OK
+     */
+    200: UtilsRespStatus & {
+        data?: Array<DataAgendaDoc>;
+    };
+};
+
+export type GetAgendaListResponse = GetAgendaListResponses[keyof GetAgendaListResponses];
+
+export type GetAgendaMyListData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Event ID
+         */
+        event_id: string;
+    };
+    url: '/agenda/my-list';
+};
+
+export type GetAgendaMyListErrors = {
+    /**
+     * Invalid Input
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Not an Attendee
+     */
+    403: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type GetAgendaMyListError = GetAgendaMyListErrors[keyof GetAgendaMyListErrors];
+
+export type GetAgendaMyListResponses = {
+    /**
+     * OK
+     */
+    200: UtilsRespStatus & {
+        data?: Array<DataAgenda>;
+    };
+};
+
+export type GetAgendaMyListResponse = GetAgendaMyListResponses[keyof GetAgendaMyListResponses];
+
+export type PatchAgendaReviewData = {
+    /**
+     * Review Data
+     */
+    body: ServiceAgendaAgendaReviewData;
+    path?: never;
+    query?: never;
+    url: '/agenda/review';
+};
+
+export type PatchAgendaReviewErrors = {
+    /**
+     * Invalid Input / Already Published
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Unauthorized
+     */
+    403: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Event or Agenda Not Found
+     */
+    404: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type PatchAgendaReviewError = PatchAgendaReviewErrors[keyof PatchAgendaReviewErrors];
+
+export type PatchAgendaReviewResponses = {
+    /**
+     * OK
+     */
+    200: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type PatchAgendaReviewResponse = PatchAgendaReviewResponses[keyof PatchAgendaReviewResponses];
+
+export type GetAgendaScheduleData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Event ID
+         */
+        event_id: string;
+    };
+    url: '/agenda/schedule';
+};
+
+export type GetAgendaScheduleErrors = {
+    /**
+     * Invalid Input
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Agenda Not Published
+     */
+    403: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Event Not Found
+     */
+    404: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type GetAgendaScheduleError = GetAgendaScheduleErrors[keyof GetAgendaScheduleErrors];
+
+export type GetAgendaScheduleResponses = {
+    /**
+     * OK
+     */
+    200: UtilsRespStatus & {
+        data?: Array<DataAgendaDoc>;
+    };
+};
+
+export type GetAgendaScheduleResponse = GetAgendaScheduleResponses[keyof GetAgendaScheduleResponses];
+
+export type PatchAgendaScheduleData = {
+    /**
+     * Schedule Data
+     */
+    body: ServiceAgendaAgendaScheduleData;
+    path?: never;
+    query?: never;
+    url: '/agenda/schedule';
+};
+
+export type PatchAgendaScheduleErrors = {
+    /**
+     * Invalid Input / Not Approved
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Agenda Not Found
+     */
+    404: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type PatchAgendaScheduleError = PatchAgendaScheduleErrors[keyof PatchAgendaScheduleErrors];
+
+export type PatchAgendaScheduleResponses = {
+    /**
+     * OK
+     */
+    200: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type PatchAgendaScheduleResponse = PatchAgendaScheduleResponses[keyof PatchAgendaScheduleResponses];
 
 export type PostAgendaSubmitData = {
     /**
@@ -222,6 +620,66 @@ export type PostAgendaSubmitResponses = {
 };
 
 export type PostAgendaSubmitResponse = PostAgendaSubmitResponses[keyof PostAgendaSubmitResponses];
+
+export type PatchAgendaUpdateData = {
+    /**
+     * Agenda Update Data
+     */
+    body: ServiceAgendaAgendaUpdateData;
+    path?: never;
+    query?: never;
+    url: '/agenda/update';
+};
+
+export type PatchAgendaUpdateErrors = {
+    /**
+     * Invalid Input / Not Pending / Deadline Passed
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Not Submitter
+     */
+    403: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Agenda Not Found
+     */
+    404: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type PatchAgendaUpdateError = PatchAgendaUpdateErrors[keyof PatchAgendaUpdateErrors];
+
+export type PatchAgendaUpdateResponses = {
+    /**
+     * OK
+     */
+    200: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type PatchAgendaUpdateResponse = PatchAgendaUpdateResponses[keyof PatchAgendaUpdateResponses];
 
 export type PostAuthExchangeData = {
     /**
@@ -484,6 +942,30 @@ export type GetEventAttendanceData = {
          * Event UUID
          */
         event_id: string;
+        /**
+         * Substring filter on attendee nickname
+         */
+        name?: string;
+        /**
+         * KYC filter: 'with_kyc' or 'without_kyc'
+         */
+        kyc_status?: string;
+        /**
+         * Maximum number of results to return (default 20)
+         */
+        limit?: number;
+        /**
+         * Number of results to skip (default 0)
+         */
+        offset?: number;
+        /**
+         * Sort field: 'checkin_at' (default) or 'id'
+         */
+        sort_by?: string;
+        /**
+         * Sort direction: 'asc' or 'desc' (default)
+         */
+        sort_order?: string;
     };
     url: '/event/attendance';
 };
@@ -501,6 +983,22 @@ export type GetEventAttendanceErrors = {
      * Unauthorized
      */
     401: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Not Event Owner
+     */
+    403: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Event Not Found
+     */
+    404: UtilsRespStatus & {
         data?: {
             [key: string]: unknown;
         };
@@ -659,6 +1157,124 @@ export type PostEventCheckinSubmitResponses = {
 };
 
 export type PostEventCheckinSubmitResponse = PostEventCheckinSubmitResponses[keyof PostEventCheckinSubmitResponses];
+
+export type PostEventCreateData = {
+    /**
+     * Event Creation Details
+     */
+    body: ServiceEventEventCreateData;
+    path?: never;
+    query?: never;
+    url: '/event/create';
+};
+
+export type PostEventCreateErrors = {
+    /**
+     * Invalid Input
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Missing User ID / Unauthorized
+     */
+    401: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Permission Denied / Type Not Allowed for this level
+     */
+    403: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error / Database Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type PostEventCreateError = PostEventCreateErrors[keyof PostEventCreateErrors];
+
+export type PostEventCreateResponses = {
+    /**
+     * Successfully created the event
+     */
+    200: UtilsRespStatus & {
+        data?: ServiceEventEventCreateResponse;
+    };
+};
+
+export type PostEventCreateResponse = PostEventCreateResponses[keyof PostEventCreateResponses];
+
+export type DeleteEventDeleteData = {
+    /**
+     * Event to delete
+     */
+    body: ServiceEventEventDeleteData;
+    path?: never;
+    query?: never;
+    url: '/event/delete';
+};
+
+export type DeleteEventDeleteErrors = {
+    /**
+     * Invalid Input
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Unauthorized
+     */
+    401: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Event Not Found
+     */
+    404: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type DeleteEventDeleteError = DeleteEventDeleteErrors[keyof DeleteEventDeleteErrors];
+
+export type DeleteEventDeleteResponses = {
+    /**
+     * Successfully deleted
+     */
+    200: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type DeleteEventDeleteResponse = DeleteEventDeleteResponses[keyof DeleteEventDeleteResponses];
 
 export type GetEventGuideData = {
     body?: never;
@@ -841,7 +1457,7 @@ export type PostEventJoinResponse = PostEventJoinResponses[keyof PostEventJoinRe
 export type GetEventListData = {
     body?: never;
     path?: never;
-    query?: {
+    query: {
         /**
          * Maximum number of events to return (default 20)
          */
@@ -849,14 +1465,26 @@ export type GetEventListData = {
         /**
          * Number of events to skip
          */
-        offset?: number;
+        offset: number;
+        /**
+         * Filter by event type: 'official' or 'party'
+         */
+        type?: string;
+        /**
+         * Sort field: 'start_time' (default), 'end_time', 'name'
+         */
+        sort_by?: string;
+        /**
+         * Sort direction: 'asc' or 'desc' (default)
+         */
+        sort_order?: string;
     };
     url: '/event/list';
 };
 
 export type GetEventListErrors = {
     /**
-     * Invalid Input (Missing offset or malformed parameters)
+     * Invalid Input
      */
     400: UtilsRespStatus & {
         data?: {
@@ -864,7 +1492,7 @@ export type GetEventListErrors = {
         };
     };
     /**
-     * Missing User ID / Unauthorized
+     * Unauthorized
      */
     401: UtilsRespStatus & {
         data?: {
@@ -872,7 +1500,7 @@ export type GetEventListErrors = {
         };
     };
     /**
-     * Internal Server Error (Database query failed)
+     * Internal Server Error
      */
     500: UtilsRespStatus & {
         data?: {
@@ -888,11 +1516,150 @@ export type GetEventListResponses = {
      * Successful paginated list retrieval
      */
     200: UtilsRespStatus & {
-        data?: Array<ServiceEventEventListResponse>;
+        data?: {
+            items: Array<ServiceEventEventListResponse>;
+            total: number;
+        };
     };
 };
 
 export type GetEventListResponse = GetEventListResponses[keyof GetEventListResponses];
+
+export type GetEventStatsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Event UUID
+         */
+        event_id: string;
+    };
+    url: '/event/stats';
+};
+
+export type GetEventStatsErrors = {
+    /**
+     * Invalid Input
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Unauthorized
+     */
+    401: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Not Event Owner
+     */
+    403: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Event Not Found
+     */
+    404: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type GetEventStatsError = GetEventStatsErrors[keyof GetEventStatsErrors];
+
+export type GetEventStatsResponses = {
+    /**
+     * Statistics retrieved successfully
+     */
+    200: UtilsRespStatus & {
+        data?: ServiceEventEventStatsResponse;
+    };
+};
+
+export type GetEventStatsResponse = GetEventStatsResponses[keyof GetEventStatsResponses];
+
+export type PatchEventUpdateData = {
+    /**
+     * Fields to update (all optional except event_id)
+     */
+    body: ServiceEventEventUpdateData;
+    path?: never;
+    query?: never;
+    url: '/event/update';
+};
+
+export type PatchEventUpdateErrors = {
+    /**
+     * Invalid Input / Immutable Field / Agenda Pre-flight Failed
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Unauthorized
+     */
+    401: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Not Event Owner
+     */
+    403: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Event Not Found
+     */
+    404: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type PatchEventUpdateError = PatchEventUpdateErrors[keyof PatchEventUpdateErrors];
+
+export type PatchEventUpdateResponses = {
+    /**
+     * Successfully updated
+     */
+    200: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type PatchEventUpdateResponse = PatchEventUpdateResponses[keyof PatchEventUpdateResponses];
 
 export type PostKycQueryData = {
     /**
@@ -993,6 +1760,45 @@ export type PostKycSessionResponses = {
 };
 
 export type PostKycSessionResponse = PostKycSessionResponses[keyof PostKycSessionResponses];
+
+export type GetStatsGlobalData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/stats/global';
+};
+
+export type GetStatsGlobalErrors = {
+    /**
+     * Unauthorized
+     */
+    401: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type GetStatsGlobalError = GetStatsGlobalErrors[keyof GetStatsGlobalErrors];
+
+export type GetStatsGlobalResponses = {
+    /**
+     * OK
+     */
+    200: UtilsRespStatus & {
+        data?: ServiceStatsGlobalStatsResponse;
+    };
+};
+
+export type GetStatsGlobalResponse = GetStatsGlobalResponses[keyof GetStatsGlobalResponses];
 
 export type GetUserInfoData = {
     body?: never;
@@ -1106,20 +1912,32 @@ export type GetUserListData = {
     path?: never;
     query: {
         /**
-         * Maximum number of users to return (default 0)
+         * Maximum number of users to return (default 20)
          */
         limit?: string;
         /**
          * Number of users to skip
          */
         offset: string;
+        /**
+         * Sort field: 'id' (default) | 'permission_level'
+         */
+        sort_by?: string;
+        /**
+         * Sort direction: 'asc' (default) | 'desc'
+         */
+        sort_order?: string;
+        /**
+         * Filter by exact permission level
+         */
+        permission_level?: number;
     };
     url: '/user/list';
 };
 
 export type GetUserListErrors = {
     /**
-     * Invalid Input (Format Error)
+     * Invalid Input
      */
     400: UtilsRespStatus & {
         data?: {
@@ -1127,7 +1945,7 @@ export type GetUserListErrors = {
         };
     };
     /**
-     * Missing User ID / Unauthorized
+     * Unauthorized
      */
     401: UtilsRespStatus & {
         data?: {
@@ -1135,7 +1953,7 @@ export type GetUserListErrors = {
         };
     };
     /**
-     * Internal Server Error (Search Engine or Missing Offset)
+     * Internal Server Error
      */
     500: UtilsRespStatus & {
         data?: {
@@ -1169,7 +1987,7 @@ export type PatchUserUpdateData = {
 
 export type PatchUserUpdateErrors = {
     /**
-     * Invalid Input (Validation Failed)
+     * Invalid Input
      */
     400: UtilsRespStatus & {
         data?: {
@@ -1177,7 +1995,7 @@ export type PatchUserUpdateErrors = {
         };
     };
     /**
-     * Missing User ID / Unauthorized
+     * Unauthorized
      */
     401: UtilsRespStatus & {
         data?: {
@@ -1185,7 +2003,7 @@ export type PatchUserUpdateErrors = {
         };
     };
     /**
-     * Internal Server Error (Database Error / UUID Parse Failed)
+     * Internal Server Error
      */
     500: UtilsRespStatus & {
         data?: {
@@ -1208,3 +2026,68 @@ export type PatchUserUpdateResponses = {
 };
 
 export type PatchUserUpdateResponse = PatchUserUpdateResponses[keyof PatchUserUpdateResponses];
+
+export type PatchUserUpdateByUserIdData = {
+    /**
+     * Fields to update
+     */
+    body: ServiceUserUserInfoUpdateData;
+    path: {
+        /**
+         * Target User ID
+         */
+        user_id: string;
+    };
+    query?: never;
+    url: '/user/update/{user_id}';
+};
+
+export type PatchUserUpdateByUserIdErrors = {
+    /**
+     * Invalid Input
+     */
+    400: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Permission Matrix Violation
+     */
+    403: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Target User Not Found
+     */
+    404: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+    /**
+     * Internal Server Error
+     */
+    500: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type PatchUserUpdateByUserIdError = PatchUserUpdateByUserIdErrors[keyof PatchUserUpdateByUserIdErrors];
+
+export type PatchUserUpdateByUserIdResponses = {
+    /**
+     * OK
+     */
+    200: UtilsRespStatus & {
+        data?: {
+            [key: string]: unknown;
+        };
+    };
+};
+
+export type PatchUserUpdateByUserIdResponse = PatchUserUpdateByUserIdResponses[keyof PatchUserUpdateByUserIdResponses];

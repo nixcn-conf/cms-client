@@ -1,3 +1,6 @@
+import { useQuery } from '@tanstack/react-query';
+import { getEventListOptions } from '@/client/@tanstack/react-query.gen';
+
 export interface AdminEventsParams {
   type?: string;
   page?: number;
@@ -6,7 +9,16 @@ export interface AdminEventsParams {
   sort_dir?: 'asc' | 'desc';
 }
 
-export function useAdminEvents(_params?: AdminEventsParams) {
-  // TODO: replace with generated hook after pnpm gen
-  return { data: undefined, isPending: true, isError: false } as const;
+export function useAdminEvents(params?: AdminEventsParams) {
+  const page = params?.page ?? 1;
+  const pageSize = params?.page_size ?? 20;
+  return useQuery(getEventListOptions({
+    query: {
+      offset: (page - 1) * pageSize,
+      limit: pageSize,
+      type: params?.type,
+      sort_by: params?.sort_by,
+      sort_order: params?.sort_dir,
+    },
+  }));
 }

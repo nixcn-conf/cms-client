@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { GetAuthRedirectData, GetAuthRedirectErrors, GetEventAttendanceData, GetEventAttendanceErrors, GetEventAttendanceResponses, GetEventCheckinData, GetEventCheckinErrors, GetEventCheckinQueryData, GetEventCheckinQueryErrors, GetEventCheckinQueryResponses, GetEventCheckinResponses, GetEventGuideData, GetEventGuideErrors, GetEventGuideResponses, GetEventInfoData, GetEventInfoErrors, GetEventInfoResponses, GetEventListData, GetEventListErrors, GetEventListResponses, GetUserInfoByUserIdData, GetUserInfoByUserIdErrors, GetUserInfoByUserIdResponses, GetUserInfoData, GetUserInfoErrors, GetUserInfoResponses, GetUserListData, GetUserListErrors, GetUserListResponses, PatchUserUpdateData, PatchUserUpdateErrors, PatchUserUpdateResponses, PostAgendaSubmitData, PostAgendaSubmitErrors, PostAgendaSubmitResponses, PostAuthExchangeData, PostAuthExchangeErrors, PostAuthExchangeResponses, PostAuthMagicData, PostAuthMagicErrors, PostAuthMagicResponses, PostAuthRefreshData, PostAuthRefreshErrors, PostAuthRefreshResponses, PostAuthTokenData, PostAuthTokenErrors, PostAuthTokenResponses, PostEventCheckinSubmitData, PostEventCheckinSubmitErrors, PostEventCheckinSubmitResponses, PostEventJoinData, PostEventJoinErrors, PostEventJoinResponses, PostKycQueryData, PostKycQueryErrors, PostKycQueryResponses, PostKycSessionData, PostKycSessionErrors, PostKycSessionResponses } from './types.gen';
+import type { DeleteEventDeleteData, DeleteEventDeleteErrors, DeleteEventDeleteResponses, GetAgendaListData, GetAgendaListErrors, GetAgendaListResponses, GetAgendaMyListData, GetAgendaMyListErrors, GetAgendaMyListResponses, GetAgendaScheduleData, GetAgendaScheduleErrors, GetAgendaScheduleResponses, GetAuthRedirectData, GetAuthRedirectErrors, GetEventAttendanceData, GetEventAttendanceErrors, GetEventAttendanceResponses, GetEventCheckinData, GetEventCheckinErrors, GetEventCheckinQueryData, GetEventCheckinQueryErrors, GetEventCheckinQueryResponses, GetEventCheckinResponses, GetEventGuideData, GetEventGuideErrors, GetEventGuideResponses, GetEventInfoData, GetEventInfoErrors, GetEventInfoResponses, GetEventListData, GetEventListErrors, GetEventListResponses, GetEventStatsData, GetEventStatsErrors, GetEventStatsResponses, GetStatsGlobalData, GetStatsGlobalErrors, GetStatsGlobalResponses, GetUserInfoByUserIdData, GetUserInfoByUserIdErrors, GetUserInfoByUserIdResponses, GetUserInfoData, GetUserInfoErrors, GetUserInfoResponses, GetUserListData, GetUserListErrors, GetUserListResponses, PatchAgendaReviewData, PatchAgendaReviewErrors, PatchAgendaReviewResponses, PatchAgendaScheduleData, PatchAgendaScheduleErrors, PatchAgendaScheduleResponses, PatchAgendaUpdateData, PatchAgendaUpdateErrors, PatchAgendaUpdateResponses, PatchEventUpdateData, PatchEventUpdateErrors, PatchEventUpdateResponses, PatchUserUpdateByUserIdData, PatchUserUpdateByUserIdErrors, PatchUserUpdateByUserIdResponses, PatchUserUpdateData, PatchUserUpdateErrors, PatchUserUpdateResponses, PostAgendaSubmitData, PostAgendaSubmitErrors, PostAgendaSubmitResponses, PostAuthExchangeData, PostAuthExchangeErrors, PostAuthExchangeResponses, PostAuthMagicData, PostAuthMagicErrors, PostAuthMagicResponses, PostAuthRefreshData, PostAuthRefreshErrors, PostAuthRefreshResponses, PostAuthTokenData, PostAuthTokenErrors, PostAuthTokenResponses, PostEventCheckinSubmitData, PostEventCheckinSubmitErrors, PostEventCheckinSubmitResponses, PostEventCreateData, PostEventCreateErrors, PostEventCreateResponses, PostEventJoinData, PostEventJoinErrors, PostEventJoinResponses, PostKycQueryData, PostKycQueryErrors, PostKycQueryResponses, PostKycSessionData, PostKycSessionErrors, PostKycSessionResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -19,6 +19,69 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 };
 
 /**
+ * List All Agendas
+ *
+ * Returns all agendas for the specified event, regardless of status. Manager only.
+ */
+export const getAgendaList = <ThrowOnError extends boolean = false>(options: Options<GetAgendaListData, ThrowOnError>) => (options.client ?? client).get<GetAgendaListResponses, GetAgendaListErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/agenda/list',
+    ...options
+});
+
+/**
+ * My Agenda List
+ *
+ * Returns the calling user's agenda submissions for the specified event. User must be a joined attendee (Lv10+).
+ */
+export const getAgendaMyList = <ThrowOnError extends boolean = false>(options: Options<GetAgendaMyListData, ThrowOnError>) => (options.client ?? client).get<GetAgendaMyListResponses, GetAgendaMyListErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/agenda/my-list',
+    ...options
+});
+
+/**
+ * Review Agenda
+ *
+ * Manager sets the status of an agenda to approved or rejected. Not allowed after agenda is published.
+ */
+export const patchAgendaReview = <ThrowOnError extends boolean = false>(options: Options<PatchAgendaReviewData, ThrowOnError>) => (options.client ?? client).patch<PatchAgendaReviewResponses, PatchAgendaReviewErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/agenda/review',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Agenda Schedule
+ *
+ * Returns all approved and scheduled agenda items, sorted by start_time ascending. Returns 403 if the agenda has not been published.
+ */
+export const getAgendaSchedule = <ThrowOnError extends boolean = false>(options: Options<GetAgendaScheduleData, ThrowOnError>) => (options.client ?? client).get<GetAgendaScheduleResponses, GetAgendaScheduleErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/agenda/schedule',
+    ...options
+});
+
+/**
+ * Schedule Agenda
+ *
+ * Manager sets start_time and end_time on an approved agenda item. Available even after publish.
+ */
+export const patchAgendaSchedule = <ThrowOnError extends boolean = false>(options: Options<PatchAgendaScheduleData, ThrowOnError>) => (options.client ?? client).patch<PatchAgendaScheduleResponses, PatchAgendaScheduleErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/agenda/schedule',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
  * Submit Agenda
  *
  * Creates a new agenda item for a specific attendance record.
@@ -26,6 +89,21 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 export const postAgendaSubmit = <ThrowOnError extends boolean = false>(options: Options<PostAgendaSubmitData, ThrowOnError>) => (options.client ?? client).post<PostAgendaSubmitResponses, PostAgendaSubmitErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
     url: '/agenda/submit',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Update Agenda
+ *
+ * Submitter may edit their own pending agendas before the event deadline. Managers may edit any agenda with no restrictions.
+ */
+export const patchAgendaUpdate = <ThrowOnError extends boolean = false>(options: Options<PatchAgendaUpdateData, ThrowOnError>) => (options.client ?? client).patch<PatchAgendaUpdateResponses, PatchAgendaUpdateErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/agenda/update',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -100,7 +178,7 @@ export const postAuthToken = <ThrowOnError extends boolean = false>(options: Opt
 /**
  * Get Attendance List
  *
- * Retrieves the list of attendees, including user info and decrypted KYC data for a specified event.
+ * Retrieves the paginated list of attendees with optional filters. Only accessible by the event owner (Manager). Supports name substring search and KYC status filtering.
  */
 export const getEventAttendance = <ThrowOnError extends boolean = false>(options: Options<GetEventAttendanceData, ThrowOnError>) => (options.client ?? client).get<GetEventAttendanceResponses, GetEventAttendanceErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
@@ -134,6 +212,36 @@ export const getEventCheckinQuery = <ThrowOnError extends boolean = false>(optio
 export const postEventCheckinSubmit = <ThrowOnError extends boolean = false>(options: Options<PostEventCheckinSubmitData, ThrowOnError>) => (options.client ?? client).post<PostEventCheckinSubmitResponses, PostEventCheckinSubmitErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
     url: '/event/checkin/submit',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Create an Event
+ *
+ * Allows a Lv30+ user to create a new event. Users at exactly Lv30 may only create events with type 'party'. Sets type and enable_kyc, which are immutable after creation.
+ */
+export const postEventCreate = <ThrowOnError extends boolean = false>(options: Options<PostEventCreateData, ThrowOnError>) => (options.client ?? client).post<PostEventCreateResponses, PostEventCreateErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/event/create',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete an Event
+ *
+ * Permanently deletes an event. Requires Lv40+.
+ */
+export const deleteEventDelete = <ThrowOnError extends boolean = false>(options: Options<DeleteEventDeleteData, ThrowOnError>) => (options.client ?? client).delete<DeleteEventDeleteResponses, DeleteEventDeleteErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/event/delete',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -181,12 +289,38 @@ export const postEventJoin = <ThrowOnError extends boolean = false>(options: Opt
 /**
  * List Events
  *
- * Fetches a list of events with support for pagination via limit and offset. Data is retrieved directly from the database for consistency.
+ * Returns a paginated list of events. Supports filtering by type and sorting. Lv30 users are automatically scoped to events they own.
  */
-export const getEventList = <ThrowOnError extends boolean = false>(options?: Options<GetEventListData, ThrowOnError>) => (options?.client ?? client).get<GetEventListResponses, GetEventListErrors, ThrowOnError>({
+export const getEventList = <ThrowOnError extends boolean = false>(options: Options<GetEventListData, ThrowOnError>) => (options.client ?? client).get<GetEventListResponses, GetEventListErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
     url: '/event/list',
     ...options
+});
+
+/**
+ * Get Event Statistics
+ *
+ * Returns join count, checkin count, KYC pass rate, and agenda submission count. Only accessible by the event owner (Manager).
+ */
+export const getEventStats = <ThrowOnError extends boolean = false>(options: Options<GetEventStatsData, ThrowOnError>) => (options.client ?? client).get<GetEventStatsResponses, GetEventStatsErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/event/stats',
+    ...options
+});
+
+/**
+ * Update an Event
+ *
+ * Allows the event owner (Manager) to update name, subtitle, description, start_time, end_time, thumbnail, and is_agenda_published. Changes to type or enable_kyc are rejected. is_agenda_published is write-once: it can only be set to true (requires at least one agenda submission) and cannot be reverted.
+ */
+export const patchEventUpdate = <ThrowOnError extends boolean = false>(options: Options<PatchEventUpdateData, ThrowOnError>) => (options.client ?? client).patch<PatchEventUpdateResponses, PatchEventUpdateErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/event/update',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 /**
@@ -220,6 +354,17 @@ export const postKycSession = <ThrowOnError extends boolean = false>(options: Op
 });
 
 /**
+ * Global Stats
+ *
+ * Returns total users, user counts per permission_level, and per-event join/checkin counts.
+ */
+export const getStatsGlobal = <ThrowOnError extends boolean = false>(options?: Options<GetStatsGlobalData, ThrowOnError>) => (options?.client ?? client).get<GetStatsGlobalResponses, GetStatsGlobalErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/stats/global',
+    ...options
+});
+
+/**
  * Get My User Information
  *
  * Fetches the complete profile data for the user associated with the provided session/token.
@@ -242,9 +387,9 @@ export const getUserInfoByUserId = <ThrowOnError extends boolean = false>(option
 });
 
 /**
- * List Users
+ * List Users (Admin)
  *
- * Fetches a list of users with support for pagination via limit and offset. Data is sourced from the search engine for high performance.
+ * Returns a paginated list of users with permission_level included. Supports filtering by permission_level and sorting.
  */
 export const getUserList = <ThrowOnError extends boolean = false>(options: Options<GetUserListData, ThrowOnError>) => (options.client ?? client).get<GetUserListResponses, GetUserListErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
@@ -261,6 +406,21 @@ export const getUserList = <ThrowOnError extends boolean = false>(options: Optio
 export const patchUserUpdate = <ThrowOnError extends boolean = false>(options: Options<PatchUserUpdateData, ThrowOnError>) => (options.client ?? client).patch<PatchUserUpdateResponses, PatchUserUpdateErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
     url: '/user/update',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Admin Update User
+ *
+ * Lv40+ operators may update any user with a strictly lower permission_level. Editable fields: all profile fields plus permission_level (new value must be below operator's own level).
+ */
+export const patchUserUpdateByUserId = <ThrowOnError extends boolean = false>(options: Options<PatchUserUpdateByUserIdData, ThrowOnError>) => (options.client ?? client).patch<PatchUserUpdateByUserIdResponses, PatchUserUpdateByUserIdErrors, ThrowOnError>({
+    security: [{ name: 'Authorization', type: 'apiKey' }],
+    url: '/user/update/{user_id}',
     ...options,
     headers: {
         'Content-Type': 'application/json',

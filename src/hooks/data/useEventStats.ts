@@ -1,4 +1,8 @@
-export function useEventStats(_eventId: string) {
-  // TODO: replace with generated hook after pnpm gen
-  return { data: undefined, isPending: true, isError: false } as const;
+import { useQuery } from '@tanstack/react-query';
+import { getEventStatsOptions } from '@/client/@tanstack/react-query.gen';
+
+export function useEventStats(eventId: string) {
+  return useQuery(getEventStatsOptions({
+    query: { event_id: eventId },
+  }));
 }

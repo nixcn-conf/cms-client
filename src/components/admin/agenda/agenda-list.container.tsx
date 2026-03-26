@@ -40,7 +40,7 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
 
   async function handleApprove(agendaId: string) {
     try {
-      await reviewMutation.mutateAsync({ agenda_id: agendaId, action: 'approve' });
+      await reviewMutation.mutateAsync({ body: { agenda_id: agendaId, status: 'approved' } });
       await queryClient.invalidateQueries({ queryKey: ['admin-agenda', eventId] });
       toast.success('已通过');
     }
@@ -51,7 +51,7 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
 
   async function handleReject(agendaId: string) {
     try {
-      await reviewMutation.mutateAsync({ agenda_id: agendaId, action: 'reject' });
+      await reviewMutation.mutateAsync({ body: { agenda_id: agendaId, status: 'rejected' } });
       await queryClient.invalidateQueries({ queryKey: ['admin-agenda', eventId] });
       toast.success('已驳回');
     }
@@ -62,7 +62,7 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
 
   async function handleSchedule(agendaId: string, startTime: string, endTime: string) {
     try {
-      await scheduleMutation.mutateAsync({ agenda_id: agendaId, start_time: startTime, end_time: endTime });
+      await scheduleMutation.mutateAsync({ body: { agenda_id: agendaId, start_time: startTime, end_time: endTime } });
       await queryClient.invalidateQueries({ queryKey: ['admin-agenda', eventId] });
       toast.success('排期已保存');
     }
@@ -73,7 +73,7 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
 
   async function handleEdit(agendaId: string, name: string, description: string) {
     try {
-      await editMutation.mutateAsync({ agenda_id: agendaId, name, description: utf8ToBase64(description) });
+      await editMutation.mutateAsync({ body: { agenda_id: agendaId, name, description: utf8ToBase64(description) } });
       await queryClient.invalidateQueries({ queryKey: ['admin-agenda', eventId] });
       toast.success('已保存');
     }

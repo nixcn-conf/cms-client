@@ -53,10 +53,10 @@ export function AgendaSubmitDialogContainer({
     };
     try {
       if (mode === 'edit' && agendaId !== undefined) {
-        await editMutation.mutateAsync({ ...body, agenda_id: agendaId });
+        await editMutation.mutateAsync({ body: { ...body, agenda_id: agendaId } });
       }
       else {
-        await submitMutation.mutateAsync({ ...body, event_id: eventId });
+        await submitMutation.mutateAsync({ body: { ...body, event_id: eventId } });
       }
       toast.success(mode === 'edit' ? '议程已更新' : '议程已提交');
     }

@@ -2,6 +2,58 @@
 
 import { z } from 'zod';
 
+export const zDataAgenda = z.object({
+    agenda_id: z.string().optional(),
+    attendance_id: z.string().optional(),
+    description: z.string().optional(),
+    end_time: z.string().optional(),
+    id: z.number().int().optional(),
+    name: z.string().optional(),
+    start_time: z.string().optional(),
+    status: z.string().optional(),
+    uuid: z.string().optional()
+});
+
+export const zDataAgendaDoc = z.object({
+    agenda_id: z.string().optional(),
+    attendance_id: z.string().optional(),
+    description: z.string().optional(),
+    end_time: z.string().optional(),
+    name: z.string().optional(),
+    start_time: z.string().optional(),
+    status: z.string().optional()
+});
+
+export const zDataEventStatDoc = z.object({
+    checkin_count: z.number().int().optional(),
+    event_id: z.string().optional(),
+    join_count: z.number().int().optional(),
+    name: z.string().optional()
+});
+
+export const zDataPermissionLevelCount = z.object({
+    count: z.number().int().optional(),
+    permission_level: z.number().int().optional()
+});
+
+export const zServiceAgendaAgendaReviewData = z.object({
+    agenda_id: z.string().optional(),
+    event_id: z.string().optional(),
+    status: z.string().optional()
+});
+
+export const zServiceAgendaAgendaScheduleData = z.object({
+    agenda_id: z.string().optional(),
+    end_time: z.string().optional(),
+    start_time: z.string().optional()
+});
+
+export const zServiceAgendaAgendaUpdateData = z.object({
+    agenda_id: z.string().optional(),
+    description: z.string().optional(),
+    name: z.string().optional()
+});
+
 export const zServiceAgendaSubmitData = z.object({
     description: z.string().optional(),
     event_id: z.string().optional(),
@@ -64,16 +116,40 @@ export const zServiceEventCheckinSubmitData = z.object({
     checkin_code: z.string().optional()
 });
 
+export const zServiceEventEventCreateData = z.object({
+    attendance_guide: z.string().optional(),
+    description: z.string().optional(),
+    enable_kyc: z.boolean().optional(),
+    end_time: z.string().optional(),
+    limit: z.number().int().optional(),
+    name: z.string().optional(),
+    quota: z.number().int().optional(),
+    start_time: z.string().optional(),
+    subtitle: z.string().optional(),
+    thumbnail: z.string().optional(),
+    type: z.string().optional()
+});
+
+export const zServiceEventEventCreateResponse = z.object({
+    event_id: z.string()
+});
+
+export const zServiceEventEventDeleteData = z.object({
+    event_id: z.string().optional()
+});
+
 export const zServiceEventEventInfoResponse = z.object({
     checkin_count: z.number().int().optional(),
     description: z.string().optional(),
     enable_kyc: z.boolean(),
     end_time: z.string(),
     event_id: z.string(),
+    is_agenda_published: z.boolean().optional(),
     is_checked_in: z.boolean().optional(),
     is_joined: z.boolean().optional(),
     join_count: z.number().int().optional(),
     name: z.string(),
+    owner: z.string().optional(),
     start_time: z.string(),
     subtitle: z.string(),
     thumbnail: z.string().optional(),
@@ -94,13 +170,34 @@ export const zServiceEventEventListResponse = z.object({
     enable_kyc: z.boolean(),
     end_time: z.string(),
     event_id: z.string(),
+    is_agenda_published: z.boolean().optional(),
     is_checked_in: z.boolean().optional(),
     is_joined: z.boolean().optional(),
     name: z.string(),
+    owner: z.string().optional(),
     start_time: z.string(),
     subtitle: z.string(),
     thumbnail: z.string().optional(),
     type: z.string()
+});
+
+export const zServiceEventEventStatsResponse = z.object({
+    agenda_submission_count: z.number().int().optional(),
+    checkin_count: z.number().int().optional(),
+    join_count: z.number().int().optional(),
+    kyc_pass_rate: z.number().optional()
+});
+
+export const zServiceEventEventUpdateData = z.object({
+    attendance_guide: z.string().optional(),
+    description: z.string().optional(),
+    end_time: z.string().optional(),
+    event_id: z.string().optional(),
+    is_agenda_published: z.boolean().optional(),
+    name: z.string().optional(),
+    start_time: z.string().optional(),
+    subtitle: z.string().optional(),
+    thumbnail: z.string().optional()
 });
 
 export const zServiceKycKycQueryData = z.object({
@@ -120,6 +217,12 @@ export const zServiceKycKycSessionResponse = z.object({
     kyc_id: z.string().optional(),
     redirect_uri: z.string().optional(),
     status: z.string()
+});
+
+export const zServiceStatsGlobalStatsResponse = z.object({
+    event_join_checkin: z.array(zDataEventStatDoc).optional(),
+    total_users: z.number().int().optional(),
+    users_per_level: z.array(zDataPermissionLevelCount).optional()
 });
 
 export const zServiceUserUserInfoData = z.object({
@@ -148,16 +251,18 @@ export const zServiceUserUserInfoUpdateData = z.object({
     nickname: z.string().optional(),
     permission_level: z.number().int().optional(),
     subtitle: z.string().optional(),
+    user_id: z.string().optional(),
     username: z.string().optional()
 });
 
 export const zServiceUserUserListResponse = z.object({
     avatar: z.string().optional(),
-    email: z.string(),
+    email: z.string().optional(),
     nickname: z.string().optional(),
+    permission_level: z.number().int().optional(),
     subtitle: z.string().optional(),
-    user_id: z.string(),
-    username: z.string()
+    user_id: z.string().optional(),
+    username: z.string().optional()
 });
 
 export const zUtilsRespStatus = z.object({
@@ -166,6 +271,77 @@ export const zUtilsRespStatus = z.object({
     error_id: z.string(),
     status: z.string()
 });
+
+export const zGetAgendaListData = z.object({
+    body: z.never().optional(),
+    path: z.never().optional(),
+    query: z.object({
+        event_id: z.string()
+    })
+});
+
+/**
+ * OK
+ */
+export const zGetAgendaListResponse = zUtilsRespStatus.and(z.object({
+    data: z.array(zDataAgendaDoc).optional()
+}));
+
+export const zGetAgendaMyListData = z.object({
+    body: z.never().optional(),
+    path: z.never().optional(),
+    query: z.object({
+        event_id: z.string()
+    })
+});
+
+/**
+ * OK
+ */
+export const zGetAgendaMyListResponse = zUtilsRespStatus.and(z.object({
+    data: z.array(zDataAgenda).optional()
+}));
+
+export const zPatchAgendaReviewData = z.object({
+    body: zServiceAgendaAgendaReviewData,
+    path: z.never().optional(),
+    query: z.never().optional()
+});
+
+/**
+ * OK
+ */
+export const zPatchAgendaReviewResponse = zUtilsRespStatus.and(z.object({
+    data: z.record(z.unknown()).optional()
+}));
+
+export const zGetAgendaScheduleData = z.object({
+    body: z.never().optional(),
+    path: z.never().optional(),
+    query: z.object({
+        event_id: z.string()
+    })
+});
+
+/**
+ * OK
+ */
+export const zGetAgendaScheduleResponse = zUtilsRespStatus.and(z.object({
+    data: z.array(zDataAgendaDoc).optional()
+}));
+
+export const zPatchAgendaScheduleData = z.object({
+    body: zServiceAgendaAgendaScheduleData,
+    path: z.never().optional(),
+    query: z.never().optional()
+});
+
+/**
+ * OK
+ */
+export const zPatchAgendaScheduleResponse = zUtilsRespStatus.and(z.object({
+    data: z.record(z.unknown()).optional()
+}));
 
 export const zPostAgendaSubmitData = z.object({
     body: zServiceAgendaSubmitData,
@@ -178,6 +354,19 @@ export const zPostAgendaSubmitData = z.object({
  */
 export const zPostAgendaSubmitResponse = zUtilsRespStatus.and(z.object({
     data: zServiceAgendaSubmitResponse.optional()
+}));
+
+export const zPatchAgendaUpdateData = z.object({
+    body: zServiceAgendaAgendaUpdateData,
+    path: z.never().optional(),
+    query: z.never().optional()
+});
+
+/**
+ * OK
+ */
+export const zPatchAgendaUpdateResponse = zUtilsRespStatus.and(z.object({
+    data: z.record(z.unknown()).optional()
 }));
 
 export const zPostAuthExchangeData = z.object({
@@ -247,7 +436,13 @@ export const zGetEventAttendanceData = z.object({
     body: z.never().optional(),
     path: z.never().optional(),
     query: z.object({
-        event_id: z.string()
+        event_id: z.string(),
+        name: z.string().optional(),
+        kyc_status: z.string().optional(),
+        limit: z.number().int().optional(),
+        offset: z.number().int().optional(),
+        sort_by: z.string().optional(),
+        sort_order: z.string().optional()
     })
 });
 
@@ -301,6 +496,32 @@ export const zPostEventCheckinSubmitResponse = zUtilsRespStatus.and(z.object({
     data: z.record(z.unknown()).optional()
 }));
 
+export const zPostEventCreateData = z.object({
+    body: zServiceEventEventCreateData,
+    path: z.never().optional(),
+    query: z.never().optional()
+});
+
+/**
+ * Successfully created the event
+ */
+export const zPostEventCreateResponse = zUtilsRespStatus.and(z.object({
+    data: zServiceEventEventCreateResponse.optional()
+}));
+
+export const zDeleteEventDeleteData = z.object({
+    body: zServiceEventEventDeleteData,
+    path: z.never().optional(),
+    query: z.never().optional()
+});
+
+/**
+ * Successfully deleted
+ */
+export const zDeleteEventDeleteResponse = zUtilsRespStatus.and(z.object({
+    data: z.record(z.unknown()).optional()
+}));
+
 export const zGetEventGuideData = z.object({
     body: z.never().optional(),
     path: z.never().optional(),
@@ -349,8 +570,11 @@ export const zGetEventListData = z.object({
     path: z.never().optional(),
     query: z.object({
         limit: z.number().int().optional(),
-        offset: z.number().int().optional()
-    }).optional()
+        offset: z.number().int(),
+        type: z.string().optional(),
+        sort_by: z.string().optional(),
+        sort_order: z.string().optional()
+    })
 });
 
 /**
@@ -358,6 +582,34 @@ export const zGetEventListData = z.object({
  */
 export const zGetEventListResponse = zUtilsRespStatus.and(z.object({
     data: z.array(zServiceEventEventListResponse).optional()
+}));
+
+export const zGetEventStatsData = z.object({
+    body: z.never().optional(),
+    path: z.never().optional(),
+    query: z.object({
+        event_id: z.string()
+    })
+});
+
+/**
+ * Statistics retrieved successfully
+ */
+export const zGetEventStatsResponse = zUtilsRespStatus.and(z.object({
+    data: zServiceEventEventStatsResponse.optional()
+}));
+
+export const zPatchEventUpdateData = z.object({
+    body: zServiceEventEventUpdateData,
+    path: z.never().optional(),
+    query: z.never().optional()
+});
+
+/**
+ * Successfully updated
+ */
+export const zPatchEventUpdateResponse = zUtilsRespStatus.and(z.object({
+    data: z.record(z.unknown()).optional()
 }));
 
 export const zPostKycQueryData = z.object({
@@ -384,6 +636,19 @@ export const zPostKycSessionData = z.object({
  */
 export const zPostKycSessionResponse = zUtilsRespStatus.and(z.object({
     data: zServiceKycKycSessionResponse.optional()
+}));
+
+export const zGetStatsGlobalData = z.object({
+    body: z.never().optional(),
+    path: z.never().optional(),
+    query: z.never().optional()
+});
+
+/**
+ * OK
+ */
+export const zGetStatsGlobalResponse = zUtilsRespStatus.and(z.object({
+    data: zServiceStatsGlobalStatsResponse.optional()
 }));
 
 export const zGetUserInfoData = z.object({
@@ -419,7 +684,10 @@ export const zGetUserListData = z.object({
     path: z.never().optional(),
     query: z.object({
         limit: z.string().optional(),
-        offset: z.string()
+        offset: z.string(),
+        sort_by: z.string().optional(),
+        sort_order: z.string().optional(),
+        permission_level: z.number().int().optional()
     })
 });
 
@@ -440,5 +708,20 @@ export const zPatchUserUpdateData = z.object({
  * Successful profile update
  */
 export const zPatchUserUpdateResponse = zUtilsRespStatus.and(z.object({
+    data: z.record(z.unknown()).optional()
+}));
+
+export const zPatchUserUpdateByUserIdData = z.object({
+    body: zServiceUserUserInfoUpdateData,
+    path: z.object({
+        user_id: z.string()
+    }),
+    query: z.never().optional()
+});
+
+/**
+ * OK
+ */
+export const zPatchUserUpdateByUserIdResponse = zUtilsRespStatus.and(z.object({
     data: z.record(z.unknown()).optional()
 }));

@@ -3,8 +3,139 @@
 import { type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { getAuthRedirect, getEventAttendance, getEventCheckin, getEventCheckinQuery, getEventGuide, getEventInfo, getEventList, getUserInfo, getUserInfoByUserId, getUserList, type Options, patchUserUpdate, postAgendaSubmit, postAuthExchange, postAuthMagic, postAuthRefresh, postAuthToken, postEventCheckinSubmit, postEventJoin, postKycQuery, postKycSession } from '../sdk.gen';
-import type { GetAuthRedirectData, GetAuthRedirectError, GetEventAttendanceData, GetEventAttendanceError, GetEventAttendanceResponse, GetEventCheckinData, GetEventCheckinError, GetEventCheckinQueryData, GetEventCheckinQueryError, GetEventCheckinQueryResponse, GetEventCheckinResponse, GetEventGuideData, GetEventGuideError, GetEventGuideResponse, GetEventInfoData, GetEventInfoError, GetEventInfoResponse, GetEventListData, GetEventListError, GetEventListResponse, GetUserInfoByUserIdData, GetUserInfoByUserIdError, GetUserInfoByUserIdResponse, GetUserInfoData, GetUserInfoError, GetUserInfoResponse, GetUserListData, GetUserListError, GetUserListResponse, PatchUserUpdateData, PatchUserUpdateError, PatchUserUpdateResponse, PostAgendaSubmitData, PostAgendaSubmitError, PostAgendaSubmitResponse, PostAuthExchangeData, PostAuthExchangeError, PostAuthExchangeResponse, PostAuthMagicData, PostAuthMagicError, PostAuthMagicResponse, PostAuthRefreshData, PostAuthRefreshError, PostAuthRefreshResponse, PostAuthTokenData, PostAuthTokenError, PostAuthTokenResponse, PostEventCheckinSubmitData, PostEventCheckinSubmitError, PostEventCheckinSubmitResponse, PostEventJoinData, PostEventJoinError, PostEventJoinResponse, PostKycQueryData, PostKycQueryError, PostKycQueryResponse, PostKycSessionData, PostKycSessionError, PostKycSessionResponse } from '../types.gen';
+import { deleteEventDelete, getAgendaList, getAgendaMyList, getAgendaSchedule, getAuthRedirect, getEventAttendance, getEventCheckin, getEventCheckinQuery, getEventGuide, getEventInfo, getEventList, getEventStats, getStatsGlobal, getUserInfo, getUserInfoByUserId, getUserList, type Options, patchAgendaReview, patchAgendaSchedule, patchAgendaUpdate, patchEventUpdate, patchUserUpdate, patchUserUpdateByUserId, postAgendaSubmit, postAuthExchange, postAuthMagic, postAuthRefresh, postAuthToken, postEventCheckinSubmit, postEventCreate, postEventJoin, postKycQuery, postKycSession } from '../sdk.gen';
+import type { DeleteEventDeleteData, DeleteEventDeleteError, DeleteEventDeleteResponse, GetAgendaListData, GetAgendaListError, GetAgendaListResponse, GetAgendaMyListData, GetAgendaMyListError, GetAgendaMyListResponse, GetAgendaScheduleData, GetAgendaScheduleError, GetAgendaScheduleResponse, GetAuthRedirectData, GetAuthRedirectError, GetEventAttendanceData, GetEventAttendanceError, GetEventAttendanceResponse, GetEventCheckinData, GetEventCheckinError, GetEventCheckinQueryData, GetEventCheckinQueryError, GetEventCheckinQueryResponse, GetEventCheckinResponse, GetEventGuideData, GetEventGuideError, GetEventGuideResponse, GetEventInfoData, GetEventInfoError, GetEventInfoResponse, GetEventListData, GetEventListError, GetEventListResponse, GetEventStatsData, GetEventStatsError, GetEventStatsResponse, GetStatsGlobalData, GetStatsGlobalError, GetStatsGlobalResponse, GetUserInfoByUserIdData, GetUserInfoByUserIdError, GetUserInfoByUserIdResponse, GetUserInfoData, GetUserInfoError, GetUserInfoResponse, GetUserListData, GetUserListError, GetUserListResponse, PatchAgendaReviewData, PatchAgendaReviewError, PatchAgendaReviewResponse, PatchAgendaScheduleData, PatchAgendaScheduleError, PatchAgendaScheduleResponse, PatchAgendaUpdateData, PatchAgendaUpdateError, PatchAgendaUpdateResponse, PatchEventUpdateData, PatchEventUpdateError, PatchEventUpdateResponse, PatchUserUpdateByUserIdData, PatchUserUpdateByUserIdError, PatchUserUpdateByUserIdResponse, PatchUserUpdateData, PatchUserUpdateError, PatchUserUpdateResponse, PostAgendaSubmitData, PostAgendaSubmitError, PostAgendaSubmitResponse, PostAuthExchangeData, PostAuthExchangeError, PostAuthExchangeResponse, PostAuthMagicData, PostAuthMagicError, PostAuthMagicResponse, PostAuthRefreshData, PostAuthRefreshError, PostAuthRefreshResponse, PostAuthTokenData, PostAuthTokenError, PostAuthTokenResponse, PostEventCheckinSubmitData, PostEventCheckinSubmitError, PostEventCheckinSubmitResponse, PostEventCreateData, PostEventCreateError, PostEventCreateResponse, PostEventJoinData, PostEventJoinError, PostEventJoinResponse, PostKycQueryData, PostKycQueryError, PostKycQueryResponse, PostKycSessionData, PostKycSessionError, PostKycSessionResponse } from '../types.gen';
+
+export type QueryKey<TOptions extends Options> = [
+    Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
+        _id: string;
+        _infinite?: boolean;
+        tags?: ReadonlyArray<string>;
+    }
+];
+
+const createQueryKey = <TOptions extends Options>(id: string, options?: TOptions, infinite?: boolean, tags?: ReadonlyArray<string>): [
+    QueryKey<TOptions>[0]
+] => {
+    const params: QueryKey<TOptions>[0] = { _id: id, baseUrl: options?.baseUrl || (options?.client ?? client).getConfig().baseUrl } as QueryKey<TOptions>[0];
+    if (infinite) {
+        params._infinite = infinite;
+    }
+    if (tags) {
+        params.tags = tags;
+    }
+    if (options?.body) {
+        params.body = options.body;
+    }
+    if (options?.headers) {
+        params.headers = options.headers;
+    }
+    if (options?.path) {
+        params.path = options.path;
+    }
+    if (options?.query) {
+        params.query = options.query;
+    }
+    return [params];
+};
+
+export const getAgendaListQueryKey = (options: Options<GetAgendaListData>) => createQueryKey('getAgendaList', options);
+
+/**
+ * List All Agendas
+ *
+ * Returns all agendas for the specified event, regardless of status. Manager only.
+ */
+export const getAgendaListOptions = (options: Options<GetAgendaListData>) => queryOptions<GetAgendaListResponse, GetAgendaListError, GetAgendaListResponse, ReturnType<typeof getAgendaListQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getAgendaList({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getAgendaListQueryKey(options)
+});
+
+export const getAgendaMyListQueryKey = (options: Options<GetAgendaMyListData>) => createQueryKey('getAgendaMyList', options);
+
+/**
+ * My Agenda List
+ *
+ * Returns the calling user's agenda submissions for the specified event. User must be a joined attendee (Lv10+).
+ */
+export const getAgendaMyListOptions = (options: Options<GetAgendaMyListData>) => queryOptions<GetAgendaMyListResponse, GetAgendaMyListError, GetAgendaMyListResponse, ReturnType<typeof getAgendaMyListQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getAgendaMyList({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getAgendaMyListQueryKey(options)
+});
+
+/**
+ * Review Agenda
+ *
+ * Manager sets the status of an agenda to approved or rejected. Not allowed after agenda is published.
+ */
+export const patchAgendaReviewMutation = (options?: Partial<Options<PatchAgendaReviewData>>): UseMutationOptions<PatchAgendaReviewResponse, PatchAgendaReviewError, Options<PatchAgendaReviewData>> => {
+    const mutationOptions: UseMutationOptions<PatchAgendaReviewResponse, PatchAgendaReviewError, Options<PatchAgendaReviewData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await patchAgendaReview({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getAgendaScheduleQueryKey = (options: Options<GetAgendaScheduleData>) => createQueryKey('getAgendaSchedule', options);
+
+/**
+ * Get Agenda Schedule
+ *
+ * Returns all approved and scheduled agenda items, sorted by start_time ascending. Returns 403 if the agenda has not been published.
+ */
+export const getAgendaScheduleOptions = (options: Options<GetAgendaScheduleData>) => queryOptions<GetAgendaScheduleResponse, GetAgendaScheduleError, GetAgendaScheduleResponse, ReturnType<typeof getAgendaScheduleQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getAgendaSchedule({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getAgendaScheduleQueryKey(options)
+});
+
+/**
+ * Schedule Agenda
+ *
+ * Manager sets start_time and end_time on an approved agenda item. Available even after publish.
+ */
+export const patchAgendaScheduleMutation = (options?: Partial<Options<PatchAgendaScheduleData>>): UseMutationOptions<PatchAgendaScheduleResponse, PatchAgendaScheduleError, Options<PatchAgendaScheduleData>> => {
+    const mutationOptions: UseMutationOptions<PatchAgendaScheduleResponse, PatchAgendaScheduleError, Options<PatchAgendaScheduleData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await patchAgendaSchedule({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
 
 /**
  * Submit Agenda
@@ -15,6 +146,25 @@ export const postAgendaSubmitMutation = (options?: Partial<Options<PostAgendaSub
     const mutationOptions: UseMutationOptions<PostAgendaSubmitResponse, PostAgendaSubmitError, Options<PostAgendaSubmitData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await postAgendaSubmit({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Update Agenda
+ *
+ * Submitter may edit their own pending agendas before the event deadline. Managers may edit any agenda with no restrictions.
+ */
+export const patchAgendaUpdateMutation = (options?: Partial<Options<PatchAgendaUpdateData>>): UseMutationOptions<PatchAgendaUpdateResponse, PatchAgendaUpdateError, Options<PatchAgendaUpdateData>> => {
+    const mutationOptions: UseMutationOptions<PatchAgendaUpdateResponse, PatchAgendaUpdateError, Options<PatchAgendaUpdateData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await patchAgendaUpdate({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -61,39 +211,6 @@ export const postAuthMagicMutation = (options?: Partial<Options<PostAuthMagicDat
         }
     };
     return mutationOptions;
-};
-
-export type QueryKey<TOptions extends Options> = [
-    Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
-        _id: string;
-        _infinite?: boolean;
-        tags?: ReadonlyArray<string>;
-    }
-];
-
-const createQueryKey = <TOptions extends Options>(id: string, options?: TOptions, infinite?: boolean, tags?: ReadonlyArray<string>): [
-    QueryKey<TOptions>[0]
-] => {
-    const params: QueryKey<TOptions>[0] = { _id: id, baseUrl: options?.baseUrl || (options?.client ?? client).getConfig().baseUrl } as QueryKey<TOptions>[0];
-    if (infinite) {
-        params._infinite = infinite;
-    }
-    if (tags) {
-        params.tags = tags;
-    }
-    if (options?.body) {
-        params.body = options.body;
-    }
-    if (options?.headers) {
-        params.headers = options.headers;
-    }
-    if (options?.path) {
-        params.path = options.path;
-    }
-    if (options?.query) {
-        params.query = options.query;
-    }
-    return [params];
 };
 
 export const getAuthRedirectQueryKey = (options: Options<GetAuthRedirectData>) => createQueryKey('getAuthRedirect', options);
@@ -159,7 +276,7 @@ export const getEventAttendanceQueryKey = (options: Options<GetEventAttendanceDa
 /**
  * Get Attendance List
  *
- * Retrieves the list of attendees, including user info and decrypted KYC data for a specified event.
+ * Retrieves the paginated list of attendees with optional filters. Only accessible by the event owner (Manager). Supports name substring search and KYC status filtering.
  */
 export const getEventAttendanceOptions = (options: Options<GetEventAttendanceData>) => queryOptions<GetEventAttendanceResponse, GetEventAttendanceError, GetEventAttendanceResponse, ReturnType<typeof getEventAttendanceQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -172,6 +289,64 @@ export const getEventAttendanceOptions = (options: Options<GetEventAttendanceDat
         return data;
     },
     queryKey: getEventAttendanceQueryKey(options)
+});
+
+const createInfiniteParams = <K extends Pick<QueryKey<Options>[0], 'body' | 'headers' | 'path' | 'query'>>(queryKey: QueryKey<Options>, page: K) => {
+    const params = { ...queryKey[0] };
+    if (page.body) {
+        params.body = {
+            ...queryKey[0].body as any,
+            ...page.body as any
+        };
+    }
+    if (page.headers) {
+        params.headers = {
+            ...queryKey[0].headers,
+            ...page.headers
+        };
+    }
+    if (page.path) {
+        params.path = {
+            ...queryKey[0].path as any,
+            ...page.path as any
+        };
+    }
+    if (page.query) {
+        params.query = {
+            ...queryKey[0].query as any,
+            ...page.query as any
+        };
+    }
+    return params as unknown as typeof page;
+};
+
+export const getEventAttendanceInfiniteQueryKey = (options: Options<GetEventAttendanceData>): QueryKey<Options<GetEventAttendanceData>> => createQueryKey('getEventAttendance', options, true);
+
+/**
+ * Get Attendance List
+ *
+ * Retrieves the paginated list of attendees with optional filters. Only accessible by the event owner (Manager). Supports name substring search and KYC status filtering.
+ */
+export const getEventAttendanceInfiniteOptions = (options: Options<GetEventAttendanceData>) => infiniteQueryOptions<GetEventAttendanceResponse, GetEventAttendanceError, InfiniteData<GetEventAttendanceResponse>, QueryKey<Options<GetEventAttendanceData>>, number | Pick<QueryKey<Options<GetEventAttendanceData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+// @ts-ignore
+{
+    queryFn: async ({ pageParam, queryKey, signal }) => {
+        // @ts-ignore
+        const page: Pick<QueryKey<Options<GetEventAttendanceData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+            query: {
+                offset: pageParam
+            }
+        };
+        const params = createInfiniteParams(queryKey, page);
+        const { data } = await getEventAttendance({
+            ...options,
+            ...params,
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getEventAttendanceInfiniteQueryKey(options)
 });
 
 export const getEventCheckinQueryKey = (options: Options<GetEventCheckinData>) => createQueryKey('getEventCheckin', options);
@@ -223,6 +398,44 @@ export const postEventCheckinSubmitMutation = (options?: Partial<Options<PostEve
     const mutationOptions: UseMutationOptions<PostEventCheckinSubmitResponse, PostEventCheckinSubmitError, Options<PostEventCheckinSubmitData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await postEventCheckinSubmit({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Create an Event
+ *
+ * Allows a Lv30+ user to create a new event. Users at exactly Lv30 may only create events with type 'party'. Sets type and enable_kyc, which are immutable after creation.
+ */
+export const postEventCreateMutation = (options?: Partial<Options<PostEventCreateData>>): UseMutationOptions<PostEventCreateResponse, PostEventCreateError, Options<PostEventCreateData>> => {
+    const mutationOptions: UseMutationOptions<PostEventCreateResponse, PostEventCreateError, Options<PostEventCreateData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await postEventCreate({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete an Event
+ *
+ * Permanently deletes an event. Requires Lv40+.
+ */
+export const deleteEventDeleteMutation = (options?: Partial<Options<DeleteEventDeleteData>>): UseMutationOptions<DeleteEventDeleteResponse, DeleteEventDeleteError, Options<DeleteEventDeleteData>> => {
+    const mutationOptions: UseMutationOptions<DeleteEventDeleteResponse, DeleteEventDeleteError, Options<DeleteEventDeleteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteEventDelete({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -292,14 +505,14 @@ export const postEventJoinMutation = (options?: Partial<Options<PostEventJoinDat
     return mutationOptions;
 };
 
-export const getEventListQueryKey = (options?: Options<GetEventListData>) => createQueryKey('getEventList', options);
+export const getEventListQueryKey = (options: Options<GetEventListData>) => createQueryKey('getEventList', options);
 
 /**
  * List Events
  *
- * Fetches a list of events with support for pagination via limit and offset. Data is retrieved directly from the database for consistency.
+ * Returns a paginated list of events. Supports filtering by type and sorting. Lv30 users are automatically scoped to events they own.
  */
-export const getEventListOptions = (options?: Options<GetEventListData>) => queryOptions<GetEventListResponse, GetEventListError, GetEventListResponse, ReturnType<typeof getEventListQueryKey>>({
+export const getEventListOptions = (options: Options<GetEventListData>) => queryOptions<GetEventListResponse, GetEventListError, GetEventListResponse, ReturnType<typeof getEventListQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
         const { data } = await getEventList({
             ...options,
@@ -312,43 +525,14 @@ export const getEventListOptions = (options?: Options<GetEventListData>) => quer
     queryKey: getEventListQueryKey(options)
 });
 
-const createInfiniteParams = <K extends Pick<QueryKey<Options>[0], 'body' | 'headers' | 'path' | 'query'>>(queryKey: QueryKey<Options>, page: K) => {
-    const params = { ...queryKey[0] };
-    if (page.body) {
-        params.body = {
-            ...queryKey[0].body as any,
-            ...page.body as any
-        };
-    }
-    if (page.headers) {
-        params.headers = {
-            ...queryKey[0].headers,
-            ...page.headers
-        };
-    }
-    if (page.path) {
-        params.path = {
-            ...queryKey[0].path as any,
-            ...page.path as any
-        };
-    }
-    if (page.query) {
-        params.query = {
-            ...queryKey[0].query as any,
-            ...page.query as any
-        };
-    }
-    return params as unknown as typeof page;
-};
-
-export const getEventListInfiniteQueryKey = (options?: Options<GetEventListData>): QueryKey<Options<GetEventListData>> => createQueryKey('getEventList', options, true);
+export const getEventListInfiniteQueryKey = (options: Options<GetEventListData>): QueryKey<Options<GetEventListData>> => createQueryKey('getEventList', options, true);
 
 /**
  * List Events
  *
- * Fetches a list of events with support for pagination via limit and offset. Data is retrieved directly from the database for consistency.
+ * Returns a paginated list of events. Supports filtering by type and sorting. Lv30 users are automatically scoped to events they own.
  */
-export const getEventListInfiniteOptions = (options?: Options<GetEventListData>) => infiniteQueryOptions<GetEventListResponse, GetEventListError, InfiniteData<GetEventListResponse>, QueryKey<Options<GetEventListData>>, number | Pick<QueryKey<Options<GetEventListData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+export const getEventListInfiniteOptions = (options: Options<GetEventListData>) => infiniteQueryOptions<GetEventListResponse, GetEventListError, InfiniteData<GetEventListResponse>, QueryKey<Options<GetEventListData>>, number | Pick<QueryKey<Options<GetEventListData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
 // @ts-ignore
 {
     queryFn: async ({ pageParam, queryKey, signal }) => {
@@ -369,6 +553,45 @@ export const getEventListInfiniteOptions = (options?: Options<GetEventListData>)
     },
     queryKey: getEventListInfiniteQueryKey(options)
 });
+
+export const getEventStatsQueryKey = (options: Options<GetEventStatsData>) => createQueryKey('getEventStats', options);
+
+/**
+ * Get Event Statistics
+ *
+ * Returns join count, checkin count, KYC pass rate, and agenda submission count. Only accessible by the event owner (Manager).
+ */
+export const getEventStatsOptions = (options: Options<GetEventStatsData>) => queryOptions<GetEventStatsResponse, GetEventStatsError, GetEventStatsResponse, ReturnType<typeof getEventStatsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getEventStats({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getEventStatsQueryKey(options)
+});
+
+/**
+ * Update an Event
+ *
+ * Allows the event owner (Manager) to update name, subtitle, description, start_time, end_time, thumbnail, and is_agenda_published. Changes to type or enable_kyc are rejected. is_agenda_published is write-once: it can only be set to true (requires at least one agenda submission) and cannot be reverted.
+ */
+export const patchEventUpdateMutation = (options?: Partial<Options<PatchEventUpdateData>>): UseMutationOptions<PatchEventUpdateResponse, PatchEventUpdateError, Options<PatchEventUpdateData>> => {
+    const mutationOptions: UseMutationOptions<PatchEventUpdateResponse, PatchEventUpdateError, Options<PatchEventUpdateData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await patchEventUpdate({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
 
 /**
  * Query KYC Status
@@ -407,6 +630,26 @@ export const postKycSessionMutation = (options?: Partial<Options<PostKycSessionD
     };
     return mutationOptions;
 };
+
+export const getStatsGlobalQueryKey = (options?: Options<GetStatsGlobalData>) => createQueryKey('getStatsGlobal', options);
+
+/**
+ * Global Stats
+ *
+ * Returns total users, user counts per permission_level, and per-event join/checkin counts.
+ */
+export const getStatsGlobalOptions = (options?: Options<GetStatsGlobalData>) => queryOptions<GetStatsGlobalResponse, GetStatsGlobalError, GetStatsGlobalResponse, ReturnType<typeof getStatsGlobalQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getStatsGlobal({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getStatsGlobalQueryKey(options)
+});
 
 export const getUserInfoQueryKey = (options?: Options<GetUserInfoData>) => createQueryKey('getUserInfo', options);
 
@@ -451,9 +694,9 @@ export const getUserInfoByUserIdOptions = (options: Options<GetUserInfoByUserIdD
 export const getUserListQueryKey = (options: Options<GetUserListData>) => createQueryKey('getUserList', options);
 
 /**
- * List Users
+ * List Users (Admin)
  *
- * Fetches a list of users with support for pagination via limit and offset. Data is sourced from the search engine for high performance.
+ * Returns a paginated list of users with permission_level included. Supports filtering by permission_level and sorting.
  */
 export const getUserListOptions = (options: Options<GetUserListData>) => queryOptions<GetUserListResponse, GetUserListError, GetUserListResponse, ReturnType<typeof getUserListQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -471,9 +714,9 @@ export const getUserListOptions = (options: Options<GetUserListData>) => queryOp
 export const getUserListInfiniteQueryKey = (options: Options<GetUserListData>): QueryKey<Options<GetUserListData>> => createQueryKey('getUserList', options, true);
 
 /**
- * List Users
+ * List Users (Admin)
  *
- * Fetches a list of users with support for pagination via limit and offset. Data is sourced from the search engine for high performance.
+ * Returns a paginated list of users with permission_level included. Supports filtering by permission_level and sorting.
  */
 export const getUserListInfiniteOptions = (options: Options<GetUserListData>) => infiniteQueryOptions<GetUserListResponse, GetUserListError, InfiniteData<GetUserListResponse>, QueryKey<Options<GetUserListData>>, string | Pick<QueryKey<Options<GetUserListData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
 // @ts-ignore
@@ -507,6 +750,25 @@ export const patchUserUpdateMutation = (options?: Partial<Options<PatchUserUpdat
     const mutationOptions: UseMutationOptions<PatchUserUpdateResponse, PatchUserUpdateError, Options<PatchUserUpdateData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await patchUserUpdate({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Admin Update User
+ *
+ * Lv40+ operators may update any user with a strictly lower permission_level. Editable fields: all profile fields plus permission_level (new value must be below operator's own level).
+ */
+export const patchUserUpdateByUserIdMutation = (options?: Partial<Options<PatchUserUpdateByUserIdData>>): UseMutationOptions<PatchUserUpdateByUserIdResponse, PatchUserUpdateByUserIdError, Options<PatchUserUpdateByUserIdData>> => {
+    const mutationOptions: UseMutationOptions<PatchUserUpdateByUserIdResponse, PatchUserUpdateByUserIdError, Options<PatchUserUpdateByUserIdData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await patchUserUpdateByUserId({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

@@ -1,4 +1,8 @@
-export function useAgendaMyList(_eventId: string) {
-  // TODO: replace with generated hook after pnpm gen
-  return { data: undefined, isPending: true, isError: false } as const;
+import { useQuery } from '@tanstack/react-query';
+import { getAgendaMyListOptions } from '@/client/@tanstack/react-query.gen';
+
+export function useAgendaMyList(eventId: string) {
+  return useQuery(getAgendaMyListOptions({
+    query: { event_id: eventId },
+  }));
 }

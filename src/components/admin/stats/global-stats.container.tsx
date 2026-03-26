@@ -12,7 +12,7 @@ export function GlobalStatsContainer() {
   const { data: userData } = useUserInfo();
   const permissionLevel = userData.data?.permission_level ?? 0;
   const navigate = useNavigate();
-  const { data, isPending } = useGlobalStats();
+  const { data, isPending, isError } = useGlobalStats();
 
   useEffect(() => {
     if (!isOfficialAdmin(permissionLevel)) {
@@ -24,21 +24,27 @@ export function GlobalStatsContainer() {
     return null;
   }
 
-  const typedData = data as unknown as {
-    total_users?: number;
-    permission_distribution?: { level: number; count: number }[];
-    event_comparison?: { name: string; join_count: number; checkin_count: number }[];
-  } | undefined;
+  const typedData = (data as unknown as {
+    data?: {
+      total_users?: number;
+      users_per_level?: { permission_level: number; count: number }[];
+      event_join_checkin?: { name: string; join_count: number; checkin_count: number }[];
+    };
+  } | undefined)?.data;
 
-  if (isPending || typedData === undefined) {
+  if (isPending) {
     return <GlobalStatsSkeleton />;
+  }
+
+  if (isError || typedData === undefined) {
+    return <div className="p-6 text-muted-foreground">统计数据加载失败，请稍后重试。</div>;
   }
 
   return (
     <GlobalStatsView
       totalUsers={typedData.total_users ?? 0}
-      permissionDistribution={typedData.permission_distribution ?? []}
-      eventComparison={typedData.event_comparison ?? []}
+      permissionDistribution={(typedData.users_per_level ?? []).map(item => ({ level: item.permission_level, count: item.count }))}
+      eventComparison={typedData.event_join_checkin ?? []}
     />
   );
 }

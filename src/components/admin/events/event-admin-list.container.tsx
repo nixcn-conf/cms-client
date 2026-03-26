@@ -47,7 +47,7 @@ export function EventAdminListContainer() {
 
   async function handleDelete(eventId: string) {
     try {
-      await deleteEvent({ event_id: eventId });
+      await deleteEvent({ body: { event_id: eventId } });
       toast.success('活动已删除');
       // TODO: invalidate admin events query after pnpm gen
     }
@@ -74,8 +74,8 @@ export function EventAdminListContainer() {
   // TODO: remove casts when real hook is wired after pnpm gen; data will be typed
   return (
     <EventAdminListView
-      events={((data as { events?: AdminEventRow[] } | undefined)?.events ?? [])}
-      total={(data as { total?: number } | undefined)?.total ?? 0}
+      events={((data as { data?: { items?: AdminEventRow[] } } | undefined)?.data?.items ?? [])}
+      total={(data as { data?: { total?: number } } | undefined)?.data?.total ?? 0}
       page={page}
       pageSize={20}
       sortBy={sortBy}

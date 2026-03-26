@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   getEventInfoQueryKey,
-  getEventListInfiniteQueryKey,
   postEventJoinMutation,
 } from '@/client/@tanstack/react-query.gen';
 import { getAttendanceGuideQueryKey } from './useAttendanceGuide';
@@ -9,7 +8,7 @@ import { getAttendanceGuideQueryKey } from './useAttendanceGuide';
 export async function invalidateJoinEventQueries(queryClient: ReturnType<typeof useQueryClient>, eventId: string) {
   await Promise.all([
     queryClient.invalidateQueries({
-      queryKey: getEventListInfiniteQueryKey(),
+      queryKey: [{ _id: 'getEventList' }],
     }),
     queryClient.invalidateQueries({
       queryKey: getEventInfoQueryKey({

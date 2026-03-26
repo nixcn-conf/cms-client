@@ -52,7 +52,7 @@ export function UserAdminListContainer() {
 
   function handleEditUser(userId: string, currentLevel: number) {
     // Find username from the current users list
-    const typedUsers = (data as unknown as { users?: { user_id: string; username: string; permission_level: number }[] } | undefined)?.users ?? [];
+    const typedUsers = (data as unknown as { data?: { items?: { user_id: string; username: string; permission_level: number }[] } } | undefined)?.data?.items ?? [];
     const user = typedUsers.find(u => u.user_id === userId);
     setEditingUser({ userId, username: user?.username ?? userId, level: currentLevel });
   }
@@ -61,7 +61,7 @@ export function UserAdminListContainer() {
     return null;
   }
 
-  const typedData = data as unknown as { users?: UserRow[]; total?: number } | undefined;
+  const typedData = (data as unknown as { data?: { items?: UserRow[]; total?: number } } | undefined)?.data;
 
   if (isPending || typedData === undefined) {
     return <UserAdminListSkeleton />;
@@ -70,7 +70,7 @@ export function UserAdminListContainer() {
   return (
     <>
       <UserAdminListView
-        users={typedData.users ?? []}
+        users={typedData.items ?? []}
         total={typedData.total ?? 0}
         page={page}
         pageSize={50}

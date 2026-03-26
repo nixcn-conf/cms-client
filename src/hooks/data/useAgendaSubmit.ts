@@ -1,9 +1,13 @@
+import { useMutation } from '@tanstack/react-query';
+import {
+  patchAgendaUpdateMutation,
+  postAgendaSubmitMutation,
+} from '@/client/@tanstack/react-query.gen';
+
 export function useSubmitAgenda() {
-  // TODO: replace with generated hook after pnpm gen
-  return { mutateAsync: async (_body: unknown) => {}, isPending: false };
+  return useMutation(postAgendaSubmitMutation());
 }
 
 export function useEditAgenda() {
-  // TODO: replace with generated hook after pnpm gen
-  return { mutateAsync: async (_body: unknown) => {}, isPending: false };
+  return useMutation(patchAgendaUpdateMutation());
 }

@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { isNil } from 'lodash-es';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { getEventInfoQueryKey, getEventListInfiniteQueryKey } from '@/client/@tanstack/react-query.gen';
+import { getEventInfoQueryKey } from '@/client/@tanstack/react-query.gen';
 import { useCheckinCode } from '@/hooks/data/useCheckinCode';
 import { useCheckinStatus } from '@/hooks/data/useCheckinStatus';
 import { Dialog } from '../ui/dialog';
@@ -34,7 +34,7 @@ export function CheckinQrDialogContainer({ event, children }: { event: EventInfo
       }),
     });
     void queryClient.invalidateQueries({
-      queryKey: getEventListInfiniteQueryKey(),
+      queryKey: [{ _id: 'getEventList' }],
     });
     toast.success('签到成功');
 

@@ -1,3 +1,4 @@
+import type { GetEventInfoResponse } from '@/client';
 import type { EventFormValues } from './event-admin-form.view';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
@@ -59,18 +60,7 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
     : null;
 
   // Map raw API data to form default values (decode base64 fields)
-  const rawEvent = eventData as {
-    name?: string;
-    subtitle?: string;
-    description?: string;
-    thumbnail?: string;
-    start_time?: string;
-    end_time?: string;
-    attendance_guide?: string;
-    type?: 'official' | 'party';
-    enable_kyc?: boolean;
-    is_agenda_published?: boolean;
-  } | undefined;
+  const rawEvent = (eventData as GetEventInfoResponse | undefined)?.data;
 
   const defaultValues = rawEvent !== undefined
     ? {
@@ -80,8 +70,8 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
         thumbnail: rawEvent.thumbnail ?? '',
         start_time: rawEvent.start_time !== undefined ? rawEvent.start_time.slice(0, 16) : '',
         end_time: rawEvent.end_time !== undefined ? rawEvent.end_time.slice(0, 16) : '',
-        attendance_guide: base64ToUtf8(rawEvent.attendance_guide ?? ''),
-        type: rawEvent.type ?? 'party',
+        attendance_guide: '',
+        type: (rawEvent.type ?? 'party') as 'official' | 'party',
         enable_kyc: rawEvent.enable_kyc ?? false,
         is_agenda_published: rawEvent.is_agenda_published ?? false,
       }
@@ -106,7 +96,7 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
       // parallel update: event + guide
       const results = await Promise.allSettled([
         updateEvent({ body: { ...values, event_id: eventId } }),
-        updateGuide({ body: { event_id: eventId, attendance_guide: values.attendance_guide } }),
+        updateGuide({ body: { event_id: eventId!, attendance_guide: values.attendance_guide } }),
       ]);
       results.forEach((result) => {
         if (result.status === 'rejected') {

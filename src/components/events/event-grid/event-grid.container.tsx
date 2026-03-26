@@ -59,7 +59,7 @@ export function EventGridContainer() {
   const showJoinedOnly = filter === 'joined';
 
   const events = useMemo(() => {
-    return data?.pages.flatMap(page => page.data ?? []).map(toEventInfo) ?? [];
+    return data?.pages.flatMap(page => page.data?.items ?? []).map(toEventInfo) ?? [];
   }, [data]);
 
   const filteredEvents = useMemo(
