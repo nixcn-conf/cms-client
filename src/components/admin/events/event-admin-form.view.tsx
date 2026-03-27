@@ -23,6 +23,8 @@ const formSchema = z.object({
   type: z.enum(['official', 'party']),
   enable_kyc: z.boolean(),
   is_agenda_published: z.boolean(),
+  quota: z.number({ required_error: '外显上限不能为空' }).int().positive('外显上限必须为正整数'),
+  limit: z.number({ required_error: '实际上限不能为空' }).int().positive('实际上限必须为正整数'),
 }).refine(data => !data.start_time || !data.end_time || data.start_time < data.end_time, {
   message: '结束时间必须晚于开始时间',
   path: ['end_time'],
@@ -57,6 +59,8 @@ export function EventAdminFormView({
       type: defaultValues?.type ?? 'party',
       enable_kyc: defaultValues?.enable_kyc ?? false,
       is_agenda_published: defaultValues?.is_agenda_published ?? false,
+      quota: defaultValues?.quota ?? 0,
+      limit: defaultValues?.limit ?? 0,
     },
     validators: {
       onBlur: formSchema,
@@ -219,6 +223,40 @@ export function EventAdminFormView({
                 value={field.state.value}
                 onBlur={field.handleBlur}
                 onChange={e => field.handleChange(e.target.value)}
+              />
+              <FieldError errors={field.state.meta.errors} />
+            </Field>
+          )}
+        </form.Field>
+
+        <form.Field name="quota">
+          {field => (
+            <Field>
+              <FieldLabel htmlFor="quota">外显上限 *</FieldLabel>
+              <Input
+                id="quota"
+                type="number"
+                min={1}
+                value={field.state.value || ''}
+                onBlur={field.handleBlur}
+                onChange={e => field.handleChange(Number(e.target.value))}
+              />
+              <FieldError errors={field.state.meta.errors} />
+            </Field>
+          )}
+        </form.Field>
+
+        <form.Field name="limit">
+          {field => (
+            <Field>
+              <FieldLabel htmlFor="limit">实际上限 *</FieldLabel>
+              <Input
+                id="limit"
+                type="number"
+                min={1}
+                value={field.state.value || ''}
+                onBlur={field.handleBlur}
+                onChange={e => field.handleChange(Number(e.target.value))}
               />
               <FieldError errors={field.state.meta.errors} />
             </Field>

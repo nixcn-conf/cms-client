@@ -148,8 +148,10 @@ export const zServiceEventEventInfoResponse = z.object({
     is_checked_in: z.boolean().optional(),
     is_joined: z.boolean().optional(),
     join_count: z.number().int().optional(),
+    limit: z.number().int().optional(),
     name: z.string(),
     owner: z.string().optional(),
+    quota: z.number().int().optional(),
     start_time: z.string(),
     subtitle: z.string(),
     thumbnail: z.string().optional(),
@@ -165,7 +167,7 @@ export const zServiceEventEventJoinResponse = z.object({
     attendance_id: z.string()
 });
 
-export const zServiceEventEventListResponse = z.object({
+export const zServiceEventEventListItems = z.object({
     description: z.string().optional(),
     enable_kyc: z.boolean(),
     end_time: z.string(),
@@ -181,6 +183,11 @@ export const zServiceEventEventListResponse = z.object({
     type: z.string()
 });
 
+export const zServiceEventEventListResponse = z.object({
+    items: z.array(zServiceEventEventListItems).optional(),
+    total: z.number().int().optional()
+});
+
 export const zServiceEventEventStatsResponse = z.object({
     agenda_submission_count: z.number().int().optional(),
     checkin_count: z.number().int().optional(),
@@ -194,7 +201,9 @@ export const zServiceEventEventUpdateData = z.object({
     end_time: z.string().optional(),
     event_id: z.string().optional(),
     is_agenda_published: z.boolean().optional(),
+    limit: z.number().int().optional(),
     name: z.string().optional(),
+    quota: z.number().int().optional(),
     start_time: z.string().optional(),
     subtitle: z.string().optional(),
     thumbnail: z.string().optional()
@@ -239,7 +248,10 @@ export const zServiceUserUserInfoData = z.object({
 
 export const zServiceEventAttendanceListResponse = z.object({
     attendance_id: z.string(),
+    checked_in_at: z.string().optional(),
+    joined_at: z.string().optional(),
     kyc_info: z.unknown().optional(),
+    kyc_status: z.string().optional(),
     kyc_type: z.string().optional(),
     user_info: zServiceUserUserInfoData
 });
@@ -581,7 +593,7 @@ export const zGetEventListData = z.object({
  * Successful paginated list retrieval
  */
 export const zGetEventListResponse = zUtilsRespStatus.and(z.object({
-    data: z.array(zServiceEventEventListResponse).optional()
+    data: zServiceEventEventListResponse.optional()
 }));
 
 export const zGetEventStatsData = z.object({

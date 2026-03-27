@@ -117,7 +117,10 @@ export type ServiceEventAttendanceGuideResponse = {
 
 export type ServiceEventAttendanceListResponse = {
     attendance_id: string;
+    checked_in_at?: string;
+    joined_at?: string;
     kyc_info?: unknown;
+    kyc_status?: string;
     kyc_type?: string;
     user_info: ServiceUserUserInfoData;
 };
@@ -166,8 +169,10 @@ export type ServiceEventEventInfoResponse = {
     is_checked_in?: boolean;
     is_joined?: boolean;
     join_count?: number;
+    limit?: number;
     name: string;
     owner?: string;
+    quota?: number;
     start_time: string;
     subtitle: string;
     thumbnail?: string;
@@ -183,7 +188,7 @@ export type ServiceEventEventJoinResponse = {
     attendance_id: string;
 };
 
-export type ServiceEventEventListResponse = {
+export type ServiceEventEventListItems = {
     description?: string;
     enable_kyc: boolean;
     end_time: string;
@@ -199,6 +204,11 @@ export type ServiceEventEventListResponse = {
     type: string;
 };
 
+export type ServiceEventEventListResponse = {
+    items?: Array<ServiceEventEventListItems>;
+    total?: number;
+};
+
 export type ServiceEventEventStatsResponse = {
     agenda_submission_count?: number;
     checkin_count?: number;
@@ -212,7 +222,9 @@ export type ServiceEventEventUpdateData = {
     end_time?: string;
     event_id?: string;
     is_agenda_published?: boolean;
+    limit?: number;
     name?: string;
+    quota?: number;
     start_time?: string;
     subtitle?: string;
     thumbnail?: string;
@@ -1516,10 +1528,7 @@ export type GetEventListResponses = {
      * Successful paginated list retrieval
      */
     200: UtilsRespStatus & {
-        data?: {
-            items: Array<ServiceEventEventListResponse>;
-            total: number;
-        };
+        data?: ServiceEventEventListResponse;
     };
 };
 

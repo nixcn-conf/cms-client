@@ -73,6 +73,8 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
         type: (rawEvent.type ?? 'party') as 'official' | 'party',
         enable_kyc: rawEvent.enable_kyc ?? false,
         is_agenda_published: rawEvent.is_agenda_published ?? false,
+        quota: rawEvent.quota ?? 0,
+        limit: rawEvent.limit ?? 0,
       }
     : undefined;
 
