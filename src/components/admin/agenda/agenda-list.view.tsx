@@ -94,7 +94,6 @@ function toDatetimeLocalValue(isoString: string): string {
 
 export function AgendaListView({
   agendas,
-  isPublished,
   eventStartTime,
   eventEndTime,
   onApprove,
@@ -160,7 +159,7 @@ export function AgendaListView({
   function renderActionButtons(row: AgendaRow) {
     const buttons: React.ReactNode[] = [];
 
-    if (row.status === 'pending' && !isPublished) {
+    if (row.status === 'pending') {
       buttons.push(
         <Button
           key="approve"

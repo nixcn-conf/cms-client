@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
+import { useAdminEventDetail } from '@/hooks/data/useAdminEventDetail';
 import { useAdminAgendaList } from '@/hooks/data/useAdminAgendaList';
 import {
   useAdminEditAgenda,
@@ -27,6 +28,7 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
   const queryClient = useQueryClient();
 
   const { data, isPending } = useAdminAgendaList(eventId, true);
+  const { data: eventData, isPending: isEventPending } = useAdminEventDetail(eventId, true);
 
   const reviewMutation = useReviewAgenda();
   const scheduleMutation = useScheduleAgenda();
@@ -86,28 +88,28 @@ export function AgendaListContainer({ eventId }: AgendaListContainerProps) {
     return null;
   }
 
-  const typedData = data as unknown as {
-    agendas?: AgendaRow[];
-    is_published?: boolean;
-    event_start_time?: string;
-    event_end_time?: string;
-  } | undefined;
-
-  if (isPending || typedData === undefined) {
+  if (isPending || isEventPending) {
     return <AgendaListSkeleton />;
   }
 
-  const agendas: AgendaRow[] = (typedData.agendas ?? []).map(a => ({
+  const rawAgendas = (data?.data ?? []) as unknown as AgendaRow[];
+  const agendas: AgendaRow[] = rawAgendas.map(a => ({
     ...a,
     description: a.description ? base64ToUtf8(a.description) : '',
   }));
 
+  const eventInfo = eventData?.data as unknown as {
+    is_agenda_published?: boolean;
+    start_time?: string;
+    end_time?: string;
+  } | undefined;
+
   return (
     <AgendaListView
       agendas={agendas}
-      isPublished={typedData.is_published ?? false}
-      eventStartTime={typedData.event_start_time ?? ''}
-      eventEndTime={typedData.event_end_time ?? ''}
+      isPublished={eventInfo?.is_agenda_published ?? false}
+      eventStartTime={eventInfo?.start_time ?? ''}
+      eventEndTime={eventInfo?.end_time ?? ''}
       onApprove={agendaId => void handleApprove(agendaId)}
       onReject={agendaId => void handleReject(agendaId)}
       onSchedule={(agendaId, start, end) => void handleSchedule(agendaId, start, end)}
