@@ -9,7 +9,7 @@ const tabs = [
 
 export function EventAdminTabs({ eventId }: { eventId: string }) {
   return (
-    <div className="border-b">
+    <div className="sticky top-(--header-height) z-10 border-b bg-background">
       <nav className="flex gap-4 px-4 lg:px-6">
         {tabs.map(tab => (
           <Link

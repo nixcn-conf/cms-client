@@ -20,7 +20,7 @@ export function EventAdminListContainer() {
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [typeFilter, setTypeFilter] = useState<string | undefined>(undefined);
 
-  const { data, isPending } = useAdminEvents({
+  const { data, isLoading } = useAdminEvents({
     type: typeFilter,
     page,
     page_size: 20,
@@ -67,7 +67,7 @@ export function EventAdminListContainer() {
     return null;
   }
 
-  if (isPending) {
+  if (isLoading) {
     return <EventAdminListSkeleton />;
   }
 

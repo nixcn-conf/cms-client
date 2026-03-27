@@ -17,6 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { isOfficialAdmin } from '@/lib/permissions';
 
 export interface AdminEventRow {
@@ -96,22 +97,13 @@ export function EventAdminListView({
       </div>
 
       {showTypeFilter && (
-        <div className="flex gap-2">
-          {[
-            { label: '全部', value: undefined },
-            { label: 'Official', value: 'official' },
-            { label: 'Party', value: 'party' },
-          ].map(opt => (
-            <Button
-              key={opt.label}
-              variant={typeFilter === opt.value ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => onTypeFilterChange(opt.value)}
-            >
-              {opt.label}
-            </Button>
-          ))}
-        </div>
+        <Tabs value={typeFilter ?? 'all'} onValueChange={v => onTypeFilterChange(v === 'all' ? undefined : v)} className="gap-0">
+          <TabsList className="w-full sm:w-auto">
+            <TabsTrigger className="flex-1 sm:min-w-24" value="all">全部</TabsTrigger>
+            <TabsTrigger className="flex-1 sm:min-w-24" value="official">Official</TabsTrigger>
+            <TabsTrigger className="flex-1 sm:min-w-24" value="party">Party</TabsTrigger>
+          </TabsList>
+        </Tabs>
       )}
 
       <Table>

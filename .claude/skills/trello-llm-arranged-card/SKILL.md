@@ -50,9 +50,37 @@ If the user provides structured fields, map them as:
 - `start:` -> start date in `YYYY-MM-DD`
 - `labels:` -> labels, only if explicitly provided
 
-If labels are provided by name, first call `mcp__trello__get_board_labels` with `boardId: 69b25ef1ed862e287ff0b657`, require exact name matches, then pass the matched label IDs. If any label cannot be matched exactly, ask the user instead of guessing.
+Always call `mcp__trello__get_board_labels` with `boardId: 69b25ef1ed862e287ff0b657` to get label IDs before creating any card.
 
-Do not infer labels, due dates, assignees, or checklists unless the user explicitly asks.
+**If labels are provided by name**, resolve each using this priority:
+1. **Exact match** — use it directly.
+2. **Case-insensitive match** — use it silently.
+3. **Semantic/alias match** — apply well-known mappings without asking:
+   - "Backend" → "Server"
+   - "Frontend" → "Client"
+   - "Fix" / "Issue" → "Bug"
+   - "Enhancement" / "New" → "Feature"
+   - "Cleanup" / "Restructure" → "Refactor"
+   - "Won't fix" / "Skip" → "Wontfix"
+   - "Documentation" / "Guide" → "Docs"
+4. **No match and no alias** — ask the user instead of guessing.
+
+When an alias is applied, note the substitution in the final output (e.g., "Backend → Server").
+
+**If no labels are provided**, infer and auto-apply exactly two labels from the card title and description:
+- **One domain label** (pick the best fit):
+  - `Server` — backend API, database, server-side logic, auth, data processing
+  - `Client` — frontend UI, components, pages, user-facing interactions
+  - `Docs` — documentation, guides, README, comments
+- **One category label** (pick the best fit):
+  - `Bug` — something broken, error, wrong behavior, returns unexpected status code
+  - `Feature` — new capability, new endpoint, new UI element
+  - `Refactor` — code cleanup, restructuring, no behavior change
+  - `Report` — analytics, statistics, missing data, metrics, counts
+
+Always note the inferred labels in the final output (e.g., "Labels inferred: Server + Bug").
+
+Do not infer due dates, assignees, or checklists unless the user explicitly asks.
 If the user provides unsupported details, preserve them in the card description instead of dropping them silently.
 If a natural-language date cannot be resolved confidently, ask a follow-up question.
 
@@ -106,7 +134,7 @@ After creation, always report:
 - Never fuzzy-match a board or list name.
 - Never create in `Backlog`, `To Do`, or any other list as a fallback.
 - Never silently drop user-provided details.
-- Never guess labels or due dates.
+- Never guess labels beyond the defined alias table or auto-inference rules; always note applied/inferred labels in output.
 - If the request is ambiguous, ask instead of writing.
 
 ## Quick Reference
