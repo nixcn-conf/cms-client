@@ -1,14 +1,13 @@
 import type React from 'react';
-import { Badge } from '@/components/ui/badge';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -24,8 +23,8 @@ export interface AttendanceRow {
   nickname: string;
   avatar: string;
   kyc_type: string | null;
-  kyc_status: string | null;
-  joined_at: string;
+  kyc_info: Record<string, unknown> | null;
+  joined_at: string | null;
   checked_in_at: string | null;
 }
 
@@ -37,11 +36,10 @@ interface AttendanceListViewProps {
   sortBy: string;
   sortDir: 'asc' | 'desc';
   nameFilter: string;
-  kycStatusFilter: string | undefined;
+  enableKyc: boolean;
   onPageChange: (page: number) => void;
   onSortChange: (column: string) => void;
   onNameFilterChange: (name: string) => void;
-  onKycStatusFilterChange: (status: string | undefined) => void;
 }
 
 interface SortableHeaderProps {
@@ -67,26 +65,16 @@ function SortableHeader({ column, sortBy, sortDir, onSortChange, children }: Sor
   );
 }
 
-function kycStatusBadge(status: string | null) {
-  if (status === null)
-    return <span className="text-muted-foreground">—</span>;
-  const map: Record<string, { variant: 'secondary' | 'default' | 'destructive'; label: string }> = {
-    pending: { variant: 'secondary', label: '待审核' },
-    approved: { variant: 'default', label: '已通过' },
-    rejected: { variant: 'destructive', label: '已驳回' },
-  };
-  const entry = map[status];
-  if (entry === undefined)
-    return <span className="text-muted-foreground">{status}</span>;
-  return <Badge variant={entry.variant}>{entry.label}</Badge>;
-}
+const KYC_TYPE_MAP: Record<string, string> = {
+  cnrid: '身份证',
+  passport: '护照',
+};
 
-const KYC_STATUS_OPTIONS = [
-  { label: '全部', value: '__all__' },
-  { label: '待审核', value: 'pending' },
-  { label: '已通过', value: 'approved' },
-  { label: '已驳回', value: 'rejected' },
-] as const;
+function kycTypeLabel(type: string | null) {
+  if (type === null)
+    return <span className="text-muted-foreground">—</span>;
+  return <span>{KYC_TYPE_MAP[type] ?? type}</span>;
+}
 
 export function AttendanceListView({
   attendees,
@@ -96,13 +84,13 @@ export function AttendanceListView({
   sortBy,
   sortDir,
   nameFilter,
-  kycStatusFilter,
+  enableKyc,
   onPageChange,
   onSortChange,
   onNameFilterChange,
-  onKycStatusFilterChange,
 }: AttendanceListViewProps) {
   const totalPages = Math.ceil(total / pageSize);
+  const [kycInfoTarget, setKycInfoTarget] = useState<AttendanceRow | null>(null);
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4 lg:p-6">
@@ -115,21 +103,6 @@ export function AttendanceListView({
           value={nameFilter}
           onChange={e => onNameFilterChange(e.target.value)}
         />
-        <Select
-          value={kycStatusFilter ?? '__all__'}
-          onValueChange={val => onKycStatusFilterChange(val === '__all__' ? undefined : val)}
-        >
-          <SelectTrigger className="w-40">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {KYC_STATUS_OPTIONS.map(opt => (
-              <SelectItem key={opt.value} value={opt.value}>
-                {opt.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
       </div>
 
       <Table>
@@ -137,10 +110,10 @@ export function AttendanceListView({
           <TableRow>
             <TableHead className="w-10" />
             <SortableHeader column="username" sortBy={sortBy} sortDir={sortDir} onSortChange={onSortChange}>用户名</SortableHeader>
-            <TableHead>KYC 类型</TableHead>
-            <TableHead>KYC 状态</TableHead>
+            {enableKyc && <TableHead>KYC 类型</TableHead>}
             <SortableHeader column="joined_at" sortBy={sortBy} sortDir={sortDir} onSortChange={onSortChange}>报名时间</SortableHeader>
             <SortableHeader column="checked_in_at" sortBy={sortBy} sortDir={sortDir} onSortChange={onSortChange}>签到时间</SortableHeader>
+            {enableKyc && <TableHead>操作</TableHead>}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -155,20 +128,31 @@ export function AttendanceListView({
                 <div className="font-medium">{row.username}</div>
                 <div className="text-xs text-muted-foreground">{row.nickname}</div>
               </TableCell>
+              {enableKyc && (
+                <TableCell className="text-muted-foreground">
+                  {kycTypeLabel(row.kyc_type)}
+                </TableCell>
+              )}
               <TableCell className="text-muted-foreground">
-                {row.kyc_type ?? '—'}
-              </TableCell>
-              <TableCell>
-                {kycStatusBadge(row.kyc_status)}
-              </TableCell>
-              <TableCell className="text-muted-foreground">
-                {new Date(row.joined_at).toLocaleDateString('zh-CN')}
+                {row.joined_at ? new Date(row.joined_at).toLocaleDateString('zh-CN') : '—'}
               </TableCell>
               <TableCell className="text-muted-foreground">
                 {row.checked_in_at !== null
                   ? new Date(row.checked_in_at).toLocaleDateString('zh-CN')
                   : '未签到'}
               </TableCell>
+              {enableKyc && (
+                <TableCell>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={row.kyc_info === null}
+                    onClick={() => setKycInfoTarget(row)}
+                  >
+                    展示 KYC 信息
+                  </Button>
+                </TableCell>
+              )}
             </TableRow>
           ))}
         </TableBody>
@@ -201,6 +185,23 @@ export function AttendanceListView({
           </Button>
         </div>
       )}
+
+      <Dialog open={kycInfoTarget !== null} onOpenChange={open => !open && setKycInfoTarget(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              KYC 信息 —
+              {' '}
+              {kycInfoTarget?.username}
+            </DialogTitle>
+          </DialogHeader>
+          <pre className="overflow-auto rounded-md bg-muted p-4 text-sm">
+            {kycInfoTarget?.kyc_info !== null && kycInfoTarget?.kyc_info !== undefined
+              ? JSON.stringify(kycInfoTarget.kyc_info, null, 2)
+              : '无 KYC 信息'}
+          </pre>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
