@@ -44,6 +44,18 @@ export type DataPermissionLevelCount = {
     permission_level?: number;
 };
 
+export type ServiceAgendaAgendaListItem = {
+    agenda_id?: string;
+    attendance_id?: string;
+    description?: string;
+    end_time?: string;
+    name?: string;
+    nickname?: string;
+    start_time?: string;
+    status?: string;
+    username?: string;
+};
+
 export type ServiceAgendaAgendaReviewData = {
     agenda_id: string;
     event_id: string;
@@ -363,7 +375,7 @@ export type GetAgendaListResponses = {
      * OK
      */
     200: UtilsRespStatus & {
-        data?: Array<DataAgendaDoc>;
+        data?: Array<ServiceAgendaAgendaListItem>;
     };
 };
 

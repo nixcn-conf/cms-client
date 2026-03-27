@@ -36,6 +36,18 @@ export const zDataPermissionLevelCount = z.object({
     permission_level: z.number().int().optional()
 });
 
+export const zServiceAgendaAgendaListItem = z.object({
+    agenda_id: z.string().optional(),
+    attendance_id: z.string().optional(),
+    description: z.string().optional(),
+    end_time: z.string().optional(),
+    name: z.string().optional(),
+    nickname: z.string().optional(),
+    start_time: z.string().optional(),
+    status: z.string().optional(),
+    username: z.string().optional()
+});
+
 export const zServiceAgendaAgendaReviewData = z.object({
     agenda_id: z.string(),
     event_id: z.string(),
@@ -298,7 +310,7 @@ export const zGetAgendaListData = z.object({
  * OK
  */
 export const zGetAgendaListResponse = zUtilsRespStatus.and(z.object({
-    data: z.array(zDataAgendaDoc).optional()
+    data: z.array(zServiceAgendaAgendaListItem).optional()
 }));
 
 export const zGetAgendaMyListData = z.object({
