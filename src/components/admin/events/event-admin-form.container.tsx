@@ -76,9 +76,17 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
       }
     : undefined;
 
+  function toRFC3339(dt: string): string {
+    return dt ? new Date(dt).toISOString() : dt;
+  }
+
   async function handleSubmit(values: EventFormValues) {
+    const timeValues = {
+      start_time: toRFC3339(values.start_time),
+      end_time: toRFC3339(values.end_time),
+    };
     if (mode === 'create') {
-      const created = await createEvent({ body: values }) as unknown as { data?: { event_id?: string } };
+      const created = await createEvent({ body: { ...values, ...timeValues } }) as unknown as { data?: { event_id?: string } };
       const newEventId = created?.data?.event_id;
       if (newEventId === undefined || newEventId === '') {
         throw new Error('创建失败：未获取到活动 ID');
@@ -94,7 +102,7 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
     else {
       const { type: _type, enable_kyc: _enableKyc, ...eventValues } = values;
       try {
-        await updateEvent({ body: { ...eventValues, event_id: eventId } });
+        await updateEvent({ body: { ...eventValues, ...timeValues, event_id: eventId } });
       }
       catch {
         toast.error('部分更新失败，请重试');
