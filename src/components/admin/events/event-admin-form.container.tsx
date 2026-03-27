@@ -1,10 +1,12 @@
 import type { EventFormValues } from './event-admin-form.view';
 import { useNavigate } from '@tanstack/react-router';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 import { useAdminAgendaList } from '@/hooks/data/useAdminAgendaList';
 import { useAdminEventDetail } from '@/hooks/data/useAdminEventDetail';
 import { useCreateEvent, useCreateGuide, useUpdateEvent } from '@/hooks/data/useAdminEventMutations';
+import { useAttendanceGuide } from '@/hooks/data/useAttendanceGuide';
 import { useUserInfo } from '@/hooks/data/useUserInfo';
 import { canManageEvents } from '@/lib/permissions';
 import { base64ToUtf8 } from '@/lib/utils';
@@ -29,6 +31,10 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
   // Fetch agenda list for pre-flight validation (edit mode only)
   const { data: agendaData } = useAdminAgendaList(eventId ?? '', isEditMode);
 
+  // Fetch attendance guide (edit mode only)
+  const { data: guideData, isPending: isGuidePending } = useAttendanceGuide(eventId ?? '', isEditMode);
+
+  const queryClient = useQueryClient();
   const { mutateAsync: createEvent } = useCreateEvent();
   const { mutateAsync: updateEvent } = useUpdateEvent();
   const { mutateAsync: createGuide } = useCreateGuide();
@@ -43,8 +49,8 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
     return null;
   }
 
-  // In edit mode, wait for event data
-  if (mode === 'edit' && (isEventPending || eventData === undefined)) {
+  // In edit mode, wait for event data and guide
+  if (mode === 'edit' && (isEventPending || eventData === undefined || isGuidePending)) {
     return <EventAdminFormSkeleton />;
   }
 
@@ -69,7 +75,7 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
         thumbnail: rawEvent.thumbnail ?? '',
         start_time: rawEvent.start_time !== undefined ? rawEvent.start_time.slice(0, 16) : '',
         end_time: rawEvent.end_time !== undefined ? rawEvent.end_time.slice(0, 16) : '',
-        attendance_guide: '',
+        attendance_guide: guideData?.data?.attendance_guide ? base64ToUtf8(guideData.data.attendance_guide) : '',
         type: (rawEvent.type ?? 'party') as 'official' | 'party',
         enable_kyc: rawEvent.enable_kyc ?? false,
         is_agenda_published: rawEvent.is_agenda_published ?? false,
@@ -99,16 +105,14 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
       catch {
         toast('参会指南保存失败，活动已创建', { description: '请在编辑页面重新保存参会指南' });
       }
-      void navigate({ to: '/admin/events/$eventId', params: { eventId: newEventId } });
+      await queryClient.invalidateQueries({ queryKey: [{ _id: 'getEventList' }] });
+      void navigate({ to: '/admin/events' });
     }
     else {
       const { type: _type, enable_kyc: _enableKyc, ...eventValues } = values;
-      try {
-        await updateEvent({ body: { ...eventValues, ...timeValues, event_id: eventId } });
-      }
-      catch {
-        toast.error('部分更新失败，请重试');
-      }
+      await updateEvent({ body: { ...eventValues, ...timeValues, event_id: eventId } });
+      await queryClient.invalidateQueries({ queryKey: [{ _id: 'getEventList' }] });
+      void navigate({ to: '/admin/events' });
     }
   }
 

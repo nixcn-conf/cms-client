@@ -315,7 +315,6 @@ export function EventAdminFormView({
                     <Switch
                       id="is_agenda_published"
                       checked={field.state.value}
-                      disabled={isAlreadyPublished}
                       onCheckedChange={(val) => {
                         if (val && isAgendaPublishBlocked && (isAgendaPublishBlocked.pendingCount > 0 || isAgendaPublishBlocked.unscheduledCount > 0)) {
                           return;
@@ -325,9 +324,6 @@ export function EventAdminFormView({
                     />
                     {blockError !== null && (
                       <span className="text-destructive text-sm">{blockError}</span>
-                    )}
-                    {isAlreadyPublished && (
-                      <span className="text-muted-foreground text-sm">已发布，不可撤销</span>
                     )}
                   </div>
                 </Field>

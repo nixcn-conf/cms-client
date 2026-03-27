@@ -178,7 +178,7 @@ export function EventDetailView({
             <CardContent className="space-y-4 px-4 md:px-6">
               {hasDescription
                 ? (
-                    <div className="prose prose-sm max-w-none break-words text-foreground/90">
+                    <div className="prose prose-sm dark:prose-invert max-w-none break-words text-foreground/90">
                       <ReactMarkdown>{event.description}</ReactMarkdown>
                     </div>
                   )
@@ -200,7 +200,7 @@ export function EventDetailView({
                     )
                   : hasAttendanceGuide
                     ? (
-                        <div className="prose prose-sm max-w-none break-words text-foreground/90">
+                        <div className="prose prose-sm dark:prose-invert max-w-none break-words text-foreground/90">
                           <ReactMarkdown>{event.attendanceGuide}</ReactMarkdown>
                         </div>
                       )

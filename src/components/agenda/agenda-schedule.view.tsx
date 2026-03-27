@@ -57,7 +57,7 @@ export function AgendaScheduleView({ scheduleItems }: AgendaScheduleViewProps) {
           </div>
           <div className="text-xs text-muted-foreground">{item.submitter_username}</div>
           {expandedIds.has(item.agenda_id) && item.description !== '' && (
-            <div className="prose prose-sm mt-2 max-w-none text-sm">
+            <div className="prose prose-sm dark:prose-invert mt-2 max-w-none text-sm">
               <Markdown>{item.description}</Markdown>
             </div>
           )}
