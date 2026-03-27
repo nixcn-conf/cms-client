@@ -45,30 +45,30 @@ export type DataPermissionLevelCount = {
 };
 
 export type ServiceAgendaAgendaReviewData = {
-    agenda_id?: string;
-    event_id?: string;
+    agenda_id: string;
+    event_id: string;
     /**
      * approved | rejected
      */
-    status?: string;
+    status: string;
 };
 
 export type ServiceAgendaAgendaScheduleData = {
-    agenda_id?: string;
-    end_time?: string;
-    start_time?: string;
+    agenda_id: string;
+    end_time: string;
+    start_time: string;
 };
 
 export type ServiceAgendaAgendaUpdateData = {
-    agenda_id?: string;
+    agenda_id: string;
     description?: string;
     name?: string;
 };
 
 export type ServiceAgendaSubmitData = {
-    description?: string;
-    event_id?: string;
-    name?: string;
+    description: string;
+    event_id: string;
+    name: string;
 };
 
 export type ServiceAgendaSubmitResponse = {
@@ -76,8 +76,8 @@ export type ServiceAgendaSubmitResponse = {
 };
 
 export type ServiceAuthExchangeData = {
-    client_id?: string;
-    redirect_uri?: string;
+    client_id: string;
+    redirect_uri: string;
     state?: string;
 };
 
@@ -86,12 +86,12 @@ export type ServiceAuthExchangeResponse = {
 };
 
 export type ServiceAuthMagicData = {
-    client_id?: string;
+    client_id: string;
     client_ip?: string;
-    email?: string;
-    redirect_uri?: string;
+    email: string;
+    redirect_uri: string;
     state?: string;
-    turnstile_token?: string;
+    turnstile_token: string;
 };
 
 export type ServiceAuthMagicResponse = {
@@ -99,11 +99,11 @@ export type ServiceAuthMagicResponse = {
 };
 
 export type ServiceAuthRefreshData = {
-    refresh_token?: string;
+    refresh_token: string;
 };
 
 export type ServiceAuthTokenData = {
-    code?: string;
+    code: string;
 };
 
 export type ServiceAuthTokenResponse = {
@@ -134,7 +134,7 @@ export type ServiceEventCheckinResponse = {
 };
 
 export type ServiceEventCheckinSubmitData = {
-    checkin_code?: string;
+    checkin_code: string;
 };
 
 export type ServiceEventEventCreateData = {
@@ -143,12 +143,12 @@ export type ServiceEventEventCreateData = {
     enable_kyc?: boolean;
     end_time?: string;
     limit?: number;
-    name?: string;
+    name: string;
     quota?: number;
     start_time?: string;
     subtitle?: string;
     thumbnail?: string;
-    type?: string;
+    type: string;
 };
 
 export type ServiceEventEventCreateResponse = {
@@ -156,7 +156,7 @@ export type ServiceEventEventCreateResponse = {
 };
 
 export type ServiceEventEventDeleteData = {
-    event_id?: string;
+    event_id: string;
 };
 
 export type ServiceEventEventInfoResponse = {
@@ -180,7 +180,7 @@ export type ServiceEventEventInfoResponse = {
 };
 
 export type ServiceEventEventJoinData = {
-    event_id?: string;
+    event_id: string;
     kyc_id?: string;
 };
 
@@ -189,6 +189,7 @@ export type ServiceEventEventJoinResponse = {
 };
 
 export type ServiceEventEventListItems = {
+    checkin_count?: number;
     description?: string;
     enable_kyc: boolean;
     end_time: string;
@@ -196,6 +197,7 @@ export type ServiceEventEventListItems = {
     is_agenda_published?: boolean;
     is_checked_in?: boolean;
     is_joined?: boolean;
+    join_count?: number;
     name: string;
     owner?: string;
     start_time: string;
@@ -220,7 +222,7 @@ export type ServiceEventEventUpdateData = {
     attendance_guide?: string;
     description?: string;
     end_time?: string;
-    event_id?: string;
+    event_id: string;
     is_agenda_published?: boolean;
     limit?: number;
     name?: string;
@@ -231,7 +233,7 @@ export type ServiceEventEventUpdateData = {
 };
 
 export type ServiceKycKycQueryData = {
-    kyc_id?: string;
+    kyc_id: string;
 };
 
 export type ServiceKycKycQueryResponse = {
@@ -245,11 +247,11 @@ export type ServiceKycKycSessionData = {
     /**
      * base64 json
      */
-    identity?: string;
+    identity: string;
     /**
      * cnrid | passport
      */
-    type?: string;
+    type: string;
 };
 
 export type ServiceKycKycSessionResponse = {

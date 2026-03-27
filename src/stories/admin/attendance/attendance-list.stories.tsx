@@ -20,11 +20,10 @@ export const Primary: Story = {
     sortBy: 'joined_at',
     sortDir: 'desc',
     nameFilter: '',
-    kycStatusFilter: undefined,
+    enableKyc: true,
     onPageChange: () => {},
     onSortChange: () => {},
     onNameFilterChange: () => {},
-    onKycStatusFilterChange: () => {},
   },
 };
 

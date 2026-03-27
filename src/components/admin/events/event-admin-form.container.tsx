@@ -110,7 +110,7 @@ export function EventAdminFormContainer({ eventId }: EventAdminFormContainerProp
     }
     else {
       const { type: _type, enable_kyc: _enableKyc, ...eventValues } = values;
-      await updateEvent({ body: { ...eventValues, ...timeValues, event_id: eventId } });
+      await updateEvent({ body: { ...eventValues, ...timeValues, event_id: eventId! } });
       await queryClient.invalidateQueries({ queryKey: [{ _id: 'getEventList' }] });
       void navigate({ to: '/admin/events' });
     }
