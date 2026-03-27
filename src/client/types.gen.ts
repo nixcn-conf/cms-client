@@ -50,10 +50,9 @@ export type ServiceAgendaAgendaListItem = {
     description?: string;
     end_time?: string;
     name?: string;
-    nickname?: string;
     start_time?: string;
     status?: string;
-    username?: string;
+    user_profile?: ServiceAgendaAgendaUserProfile;
 };
 
 export type ServiceAgendaAgendaReviewData = {
@@ -75,6 +74,12 @@ export type ServiceAgendaAgendaUpdateData = {
     agenda_id: string;
     description?: string;
     name?: string;
+};
+
+export type ServiceAgendaAgendaUserProfile = {
+    nickname?: string;
+    user_id?: string;
+    username?: string;
 };
 
 export type ServiceAgendaSubmitData = {

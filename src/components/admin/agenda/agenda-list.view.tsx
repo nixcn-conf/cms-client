@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from '@tanstack/react-router';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,7 +21,11 @@ export interface AgendaRow {
   status: 'pending' | 'approved' | 'rejected';
   start_time: string;
   end_time: string;
-  submitter_username: string;
+  user_profile?: {
+    nickname?: string;
+    username?: string;
+    user_id?: string;
+  };
 }
 
 interface AgendaListViewProps {
@@ -338,7 +343,19 @@ export function AgendaListView({
           {agendas.map(row => (
             <React.Fragment key={row.agenda_id}>
               <TableRow>
-                <TableCell>{row.submitter_username}</TableCell>
+                <TableCell>
+                  {row.user_profile?.user_id
+                    ? (
+                        <Link
+                          to="/profile/$userId"
+                          params={{ userId: row.user_profile.user_id }}
+                          className="text-primary underline-offset-4 hover:underline"
+                        >
+                          {row.user_profile.nickname || row.user_profile.username || '—'}
+                        </Link>
+                      )
+                    : (row.user_profile?.nickname || row.user_profile?.username || '—')}
+                </TableCell>
                 <TableCell>
                   <div className="font-medium">{row.name}</div>
                 </TableCell>

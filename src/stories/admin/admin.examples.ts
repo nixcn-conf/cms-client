@@ -55,7 +55,11 @@ export const exampleAgendas = [
     status: 'approved',
     start_time: '2026-04-15T10:00:00Z',
     end_time: '2026-04-15T10:30:00Z',
-    submitter_username: 'alice',
+    user_profile: {
+      nickname: 'Alice',
+      username: 'alice',
+      user_id: '1',
+    },
   },
   {
     agenda_id: '2',
@@ -65,7 +69,11 @@ export const exampleAgendas = [
     status: 'pending',
     start_time: '',
     end_time: '',
-    submitter_username: 'bob',
+    user_profile: {
+      nickname: 'Bob',
+      username: 'bob',
+      user_id: '2',
+    },
   },
   {
     agenda_id: '3',
@@ -75,7 +83,11 @@ export const exampleAgendas = [
     status: 'rejected',
     start_time: '',
     end_time: '',
-    submitter_username: 'charlie',
+    user_profile: {
+      nickname: 'Charlie',
+      username: 'charlie',
+      user_id: '3',
+    },
   },
 ];
 

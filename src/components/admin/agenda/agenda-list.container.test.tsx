@@ -93,7 +93,11 @@ describe('AgendaListContainer', () => {
           status: 'pending',
           start_time: '',
           end_time: '',
-          submitter_username: 'noa',
+          user_profile: {
+            nickname: '小诺',
+            username: 'noa',
+            user_id: 'user-1',
+          },
         }] as any,
       },
     });
