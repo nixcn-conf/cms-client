@@ -65,6 +65,67 @@ function SortableHeader({ column, sortBy, sortDir, onSortChange, children }: Sor
   );
 }
 
+interface PassportInfo {
+  state: string;
+  given_names: string;
+  surname: string;
+  nationality: string;
+  date_of_birth: string;
+  document_type: string;
+  document_number: string;
+  expiry_date: string;
+}
+
+interface CnridInfo {
+  legal_name: string;
+  resident_id: string;
+}
+
+function KycInfoRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="grid grid-cols-2 gap-2 py-1.5 text-sm">
+      <span className="text-muted-foreground">{label}</span>
+      <span className="font-medium">{value || '—'}</span>
+    </div>
+  );
+}
+
+function KycInfoDetail({ kycType, kycInfo }: { kycType: string | null; kycInfo: Record<string, unknown> | null }) {
+  if (kycInfo === null)
+    return <p className="text-sm text-muted-foreground">无 KYC 信息</p>;
+
+  if (kycType === 'passport') {
+    const info = kycInfo as unknown as PassportInfo;
+    return (
+      <div className="divide-y rounded-md border px-3">
+        <KycInfoRow label="名" value={info.given_names} />
+        <KycInfoRow label="姓" value={info.surname} />
+        <KycInfoRow label="国籍" value={info.nationality} />
+        <KycInfoRow label="出生日期" value={info.date_of_birth} />
+        <KycInfoRow label="证件类型" value={info.document_type} />
+        <KycInfoRow label="证件号码" value={info.document_number} />
+        <KycInfoRow label="到期日期" value={info.expiry_date} />
+      </div>
+    );
+  }
+
+  if (kycType === 'cnrid') {
+    const info = kycInfo as unknown as CnridInfo;
+    return (
+      <div className="divide-y rounded-md border px-3">
+        <KycInfoRow label="姓名" value={info.legal_name} />
+        <KycInfoRow label="身份证号" value={info.resident_id} />
+      </div>
+    );
+  }
+
+  return (
+    <pre className="overflow-auto rounded-md bg-muted p-4 text-sm">
+      {JSON.stringify(kycInfo, null, 2)}
+    </pre>
+  );
+}
+
 const KYC_TYPE_MAP: Record<string, string> = {
   cnrid: '身份证',
   passport: '护照',
@@ -195,11 +256,7 @@ export function AttendanceListView({
               {kycInfoTarget?.username}
             </DialogTitle>
           </DialogHeader>
-          <pre className="overflow-auto rounded-md bg-muted p-4 text-sm">
-            {kycInfoTarget?.kyc_info !== null && kycInfoTarget?.kyc_info !== undefined
-              ? JSON.stringify(kycInfoTarget.kyc_info, null, 2)
-              : '无 KYC 信息'}
-          </pre>
+          <KycInfoDetail kycType={kycInfoTarget?.kyc_type ?? null} kycInfo={kycInfoTarget?.kyc_info ?? null} />
         </DialogContent>
       </Dialog>
     </div>

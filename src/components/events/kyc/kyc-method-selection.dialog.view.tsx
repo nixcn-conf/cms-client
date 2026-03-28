@@ -1,6 +1,7 @@
 import type { KycSubmission } from './kyc.types';
 import { useForm } from '@tanstack/react-form';
 import { useState } from 'react';
+import { BookOpen, CreditCard } from 'lucide-react';
 import { toast } from 'sonner';
 import z from 'zod';
 import {
@@ -9,8 +10,6 @@ import {
   FieldLabel,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '../../ui/button';
 import { DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../../ui/dialog';
@@ -138,7 +137,7 @@ function PassportForm({ onSubmit }: { onSubmit: OnSubmit }) {
         <form.Subscribe
           selector={state => [state.canSubmit, state.isPristine, state.isSubmitting]}
           children={([canSubmit, isPristine, isSubmitting]) => (
-            <Button type="submit" disabled={!canSubmit || isPristine || isSubmitting}>{isSubmitting ? '...' : '开始认证'}</Button>
+            <Button type="submit" disabled={!canSubmit || isPristine || isSubmitting}>{isSubmitting ? <Spinner /> : '开始认证'}</Button>
           )}
         />
       </DialogFooter>
@@ -159,18 +158,24 @@ export function KycMethodSelectionDialogView({ onSubmit }: { onSubmit: OnSubmit 
           <p>我们支持身份证和护照认证。</p>
         </DialogDescription>
       </DialogHeader>
-      <Label htmlFor="selection">身份认证模式</Label>
-      <Select onValueChange={setKycMethod}>
-        <SelectTrigger className="w-[180px]">
-          <SelectValue placeholder="请选择..." />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup id="selection">
-            <SelectItem value="cnrid">身份证</SelectItem>
-            <SelectItem value="passport">护照</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>
+      <div className="grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          onClick={() => setKycMethod('cnrid')}
+          className={`flex flex-col items-center justify-center gap-2 rounded-lg border-2 p-6 transition-colors hover:bg-muted ${kycMethod === 'cnrid' ? 'border-primary bg-primary/5' : 'border-border'}`}
+        >
+          <CreditCard className={`size-8 ${kycMethod === 'cnrid' ? 'text-primary' : 'text-muted-foreground'}`} />
+          <span className={`text-sm font-medium ${kycMethod === 'cnrid' ? 'text-primary' : ''}`}>身份证</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setKycMethod('passport')}
+          className={`flex flex-col items-center justify-center gap-2 rounded-lg border-2 p-6 transition-colors hover:bg-muted ${kycMethod === 'passport' ? 'border-primary bg-primary/5' : 'border-border'}`}
+        >
+          <BookOpen className={`size-8 ${kycMethod === 'passport' ? 'text-primary' : 'text-muted-foreground'}`} />
+          <span className={`text-sm font-medium ${kycMethod === 'passport' ? 'text-primary' : ''}`}>护照</span>
+        </button>
+      </div>
       {kycMethod === 'cnrid' && <CnridForm onSubmit={onSubmit} />}
       {kycMethod === 'passport' && <PassportForm onSubmit={onSubmit} />}
     </DialogContent>
