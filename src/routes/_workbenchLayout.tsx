@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, useRouterState } from '@tanstack/react-router';
+import { createFileRoute, Outlet, redirect, useRouterState } from '@tanstack/react-router';
 import { Suspense } from 'react';
 import { CheckinScannerNavContainer } from '@/components/checkin/checkin-scanner-nav.container';
 import { CheckinScannerNavSkeleton } from '@/components/checkin/checkin-scanner-nav.skeleton';
@@ -8,9 +8,16 @@ import { NavUserContainer } from '@/components/sidebar/nav-user.container';
 import { NavUserSkeleton } from '@/components/sidebar/nav-user.skeletion';
 import { SiteHeader } from '@/components/site-header';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import { getAccessToken, getRefreshToken } from '@/lib/token';
 import { navAdmin, navData } from '@/lib/navData';
 
 export const Route = createFileRoute('/_workbenchLayout')({
+  beforeLoad: () => {
+    const hasToken = getAccessToken() || getRefreshToken();
+    if (!hasToken) {
+      throw redirect({ to: '/authorize' });
+    }
+  },
   component: RouteComponent,
 });
 
