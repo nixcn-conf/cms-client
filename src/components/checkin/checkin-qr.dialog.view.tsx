@@ -17,7 +17,9 @@ export function CheckinQrDialogView({
         </DialogDescription>
       </DialogHeader>
       <div className="flex flex-col items-center justify-center rounded-xl border-2 border-muted px-3 py-5 sm:px-4 sm:py-8">
-        <QRCode data={checkinCode ?? 'welcome to join the conference'} className={`size-52 sm:size-60 ${isLoading ? 'blur-sm' : ''}`} />
+        <div className="rounded-lg bg-white p-3">
+          <QRCode data={checkinCode ?? 'welcome to join the conference'} background="#ffffff" foreground="#000000" className={`size-52 sm:size-60 ${isLoading ? 'blur-sm' : ''}`} />
+        </div>
       </div>
       <DialogFooter className="sm:justify-center">
         <div className="flex w-full items-center justify-center break-all px-2 text-center font-mono text-lg tracking-[0.25em] text-primary/80 sm:text-2xl">
