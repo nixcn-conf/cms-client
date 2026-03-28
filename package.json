@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "gen": "openapi-ts",
+    "gen:errors": "node scripts/gen-error-dict.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
