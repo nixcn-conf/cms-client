@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { getUserListQueryKey } from '@/client/@tanstack/react-query.gen';
 import { useUpdateUserById } from '@/hooks/data/useUpdateUserById';
 import { getAssignableLevels } from '@/lib/permissions';
 import { UserPermissionEditDialogView } from './user-permission-edit.dialog.view';
@@ -28,7 +29,7 @@ export function UserPermissionEditDialogContainer({
   async function handleSubmit(newLevel: number) {
     try {
       await updateUser.mutateAsync({ body: { permission_level: newLevel }, path: { user_id: targetUserId } });
-      await queryClient.invalidateQueries({ queryKey: ['admin-users'] });
+      await queryClient.invalidateQueries({ queryKey: getUserListQueryKey({ query: {} } as Parameters<typeof getUserListQueryKey>[0]) });
       toast.success('权限已更新');
       onOpenChange(false);
     }
