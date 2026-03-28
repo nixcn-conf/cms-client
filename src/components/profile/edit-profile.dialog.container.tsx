@@ -7,8 +7,8 @@ export function EditProfileDialogContainer({ data }: { data: ServiceUserUserInfo
   return (
     <EditProfileDialogView
       user={data}
-      updateProfile={async (data) => {
-        await mutateAsync({ body: data });
+      updateProfile={async (updateData) => {
+        await mutateAsync({ body: updateData });
       }}
     />
   );
