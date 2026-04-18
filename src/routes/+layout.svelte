@@ -9,6 +9,7 @@
 	import '@fontsource/noto-sans-sc/600.css';
 	import './layout.css';
 	import { base } from '$app/paths';
+	import NavigationProgress from '$lib/components/NavigationProgress.svelte';
 
 	let { children } = $props();
 </script>
@@ -18,4 +19,5 @@
 	<link rel="icon" type="image/svg+xml" href="{base}/nixos.svg" />
 </svelte:head>
 
+<NavigationProgress />
 {@render children()}

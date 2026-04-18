@@ -75,3 +75,20 @@
 	--depth: 0;
 	--noise: 0;
 }
+
+/* nprogress navigation bar */
+#nprogress .bar {
+	background: var(--color-primary);
+	height: 2px;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 9999;
+}
+
+#nprogress .peg {
+	box-shadow:
+		0 0 10px var(--color-primary),
+		0 0 5px var(--color-primary);
+}
