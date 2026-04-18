@@ -14,7 +14,7 @@
 | 5   | Admin users & stats | ✅ shipped | [2026-04-15-admin-users-stats-design.md](specs/2026-04-15-admin-users-stats-design.md)     | [2026-04-15-admin-users-stats.md](plans/2026-04-15-admin-users-stats.md)     | `main`       |
 | 6   | Check-in / QR       | ✅ shipped | [2026-04-16-checkin-qr-design.md](specs/2026-04-16-checkin-qr-design.md)                   | [2026-04-16-checkin-qr.md](plans/2026-04-16-checkin-qr.md)                   | `main`       |
 | 7   | User agenda submit  | ✅ shipped | [2026-04-16-user-agenda-design.md](specs/2026-04-16-user-agenda-design.md)                 | [2026-04-16-user-agenda.md](plans/2026-04-16-user-agenda.md)                 | `main`       |
-| 8   | Workbench           | ⏳ pending | —                                                                                          | —                                                                            | —            |
+| 8   | Workbench           | ✅ shipped | [2026-04-16-workbench-design.md](specs/2026-04-16-workbench-design.md)                     | [2026-04-16-workbench.md](plans/2026-04-16-workbench.md)                     | `main`       |
 | 9   | Polish              | ⏳ pending | —                                                                                          | —                                                                            | —            |
 
 Each milestone: **brainstorm → spec (`specs/YYYY-MM-DD-<topic>-design.md`) → plan (`plans/YYYY-MM-DD-<topic>.md`) → subagent-driven execution → merge**. See "Milestone workflow" at the bottom.
@@ -39,7 +39,7 @@ Each milestone: **brainstorm → spec (`specs/YYYY-MM-DD-<topic>-design.md`) →
 
 **M8 — Workbench (工作台) (shipped).** Replace the Foundation placeholder at `/` with the full four-card dashboard. Also adds bio editing to the profile form (missed in M2). Data comes from two server `load` calls: `GET /user/info` (already available via `event.locals.user`) and `GET /event/list` (paginated, offset 0, same SDK as M3). Four cards: (a) **Welcome** — personalised greeting (`nickname ?? username`), joined-event count, quick links to `/events` and `/profile`; (b) **Current event** — finds the ongoing or nearest upcoming joined event, shows name/times/check-in status, "立即签到" shortcut for staff-eligible users; (c) **Upcoming schedule** — next 3 joined future events sorted by `start_time`, status badges (待开始 / 进行中 / 已签到), each links to `/events/[eventId]`; (d) **Profile completeness** — progress bar + checklist of 4 fields (nickname, subtitle, avatar, bio), CTA to `/profile`. All event derivation (ongoing detection, upcoming slice, completion %) happens in `+page.server.ts` `load`; no client-side fetch. E2E tests cover empty states and data-populated paths. NixOS snowflake watermark (bottom-right, low opacity) matching reference design. Out of scope: infinite-scroll pagination on the events feed, real-time check-in status updates.
 
-**M9 — Polish.** Light theme + toggle (DaisyUI `data-theme` via cookie). Container + Caddy updates for the Node adapter. Storybook (or Histoire) if component volume justifies it. Performance audits. Revisit `API_BASE_URL` env if deploy shape changes.
+**M9 — Polish.** Light theme + toggle (DaisyUI `data-theme` via cookie). Container + Caddy updates for the Node adapter. Make all unit and E2E tests pass. Performance audits. Revisit `API_BASE_URL` env if deploy shape changes.
 
 ## Cross-cutting architecture (invariants)
 
