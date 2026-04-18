@@ -4,11 +4,11 @@
 
 ## Scope
 
-| Deliverable | In scope | Out of scope |
-|---|---|---|
-| Light theme + toggle | DaisyUI light theme, SSR cookie, navbar button | Per-user persistence on backend, animate transitions |
-| Container + Caddy | `Dockerfile` (multi-stage), `Caddyfile` (reverse proxy) | TLS cert management, docker-compose, CI/CD pipeline |
-| E2E test fixes | Fix 6 failing tests to match existing code | Adding missing page features (permission label, admin-create-agenda), Storybook, Lighthouse |
+| Deliverable          | In scope                                                | Out of scope                                                                                |
+| -------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Light theme + toggle | DaisyUI light theme, SSR cookie, navbar button          | Per-user persistence on backend, animate transitions                                        |
+| Container + Caddy    | `Dockerfile` (multi-stage), `Caddyfile` (reverse proxy) | TLS cert management, docker-compose, CI/CD pipeline                                         |
+| E2E test fixes       | Fix 6 failing tests to match existing code              | Adding missing page features (permission label, admin-create-agenda), Storybook, Lighthouse |
 
 ---
 
@@ -31,19 +31,20 @@ The toggle is a plain `<form method="POST">` pointing at a dedicated endpoint. N
 
 ### Files changed
 
-| File | Change |
-|---|---|
-| `src/app.html` | Fix `lang="en"` → `lang="zh-CN"` (polish). `data-theme="dark"` already present — used as replacement target by `transformPageChunk`. |
-| `src/routes/layout.css` | Add `light` DaisyUI theme block (see palette below). |
-| `src/hooks.server.ts` | After session bootstrap, read `theme` cookie and pass `transformPageChunk` option to `resolve()`. |
-| `src/routes/+layout.server.ts` | Read `theme` cookie, include in returned data: `{ user: locals.user, theme }`. |
-| `src/routes/+layout.svelte` | Remove hardcoded `<meta name="color-scheme" content="dark" />`. DaisyUI theme CSS sets `color-scheme` per active theme — the meta tag is redundant and would be wrong for light mode. |
-| `src/routes/theme/+server.ts` | New file. POST handler: read `next_theme` from body, set `theme` cookie, redirect to `Referer \|\| '/app/'`. |
-| `src/routes/(app)/+layout.svelte` | Add sun/moon toggle button in `navbar-end` before avatar dropdown. Reads `data.theme`. |
+| File                              | Change                                                                                                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app.html`                    | Fix `lang="en"` → `lang="zh-CN"` (polish). `data-theme="dark"` already present — used as replacement target by `transformPageChunk`.                                                  |
+| `src/routes/layout.css`           | Add `light` DaisyUI theme block (see palette below).                                                                                                                                  |
+| `src/hooks.server.ts`             | After session bootstrap, read `theme` cookie and pass `transformPageChunk` option to `resolve()`.                                                                                     |
+| `src/routes/+layout.server.ts`    | Read `theme` cookie, include in returned data: `{ user: locals.user, theme }`.                                                                                                        |
+| `src/routes/+layout.svelte`       | Remove hardcoded `<meta name="color-scheme" content="dark" />`. DaisyUI theme CSS sets `color-scheme` per active theme — the meta tag is redundant and would be wrong for light mode. |
+| `src/routes/theme/+server.ts`     | New file. POST handler: read `next_theme` from body, set `theme` cookie, redirect to `Referer \|\| '/app/'`.                                                                          |
+| `src/routes/(app)/+layout.svelte` | Add sun/moon toggle button in `navbar-end` before avatar dropdown. Reads `data.theme`.                                                                                                |
 
 ### Theme toggle endpoint
 
 `src/routes/theme/+server.ts`:
+
 - Method: `POST`
 - Body field: `next_theme` (`'dark' | 'light'`)
 - Cookie: `name: 'theme'`, `path: '/app'`, `sameSite: 'lax'`, `secure` only in production (`!dev`), `maxAge: 60 * 60 * 24 * 365`
@@ -72,36 +73,36 @@ Added as a second `@plugin 'daisyui/theme'` block in `layout.css`. Hue family ma
 
 ```css
 @plugin 'daisyui/theme' {
-  name: 'light';
-  color-scheme: 'light';
-  --color-base-100: oklch(97% 0.008 252);
-  --color-base-200: oklch(93% 0.012 253);
-  --color-base-300: oklch(88% 0.015 253);
-  --color-base-content: oklch(14% 0.020 252);
-  --color-primary: oklch(0.5502 0.1193 263.8209);
-  --color-primary-content: oklch(0.9816 0.0017 247.839);
-  --color-secondary: oklch(0.7499 0.0898 239.3977);
-  --color-secondary-content: oklch(0.2621 0.0095 248.1897);
-  --color-accent: oklch(0.9417 0.0052 247.879);
-  --color-accent-content: oklch(0.2621 0.0095 248.1897);
-  --color-neutral: oklch(88% 0.010 264);
-  --color-neutral-content: oklch(20% 0.020 264);
-  --color-info: oklch(74% 0.16 232.661);
-  --color-info-content: oklch(29% 0.066 243.157);
-  --color-success: oklch(76% 0.177 163.223);
-  --color-success-content: oklch(37% 0.077 168.94);
-  --color-warning: oklch(82% 0.189 84.429);
-  --color-warning-content: oklch(41% 0.112 45.904);
-  --color-error: oklch(71% 0.194 13.428);
-  --color-error-content: oklch(27% 0.105 12.094);
-  --radius-selector: 1rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
+	name: 'light';
+	color-scheme: 'light';
+	--color-base-100: oklch(97% 0.008 252);
+	--color-base-200: oklch(93% 0.012 253);
+	--color-base-300: oklch(88% 0.015 253);
+	--color-base-content: oklch(14% 0.02 252);
+	--color-primary: oklch(0.5502 0.1193 263.8209);
+	--color-primary-content: oklch(0.9816 0.0017 247.839);
+	--color-secondary: oklch(0.7499 0.0898 239.3977);
+	--color-secondary-content: oklch(0.2621 0.0095 248.1897);
+	--color-accent: oklch(0.9417 0.0052 247.879);
+	--color-accent-content: oklch(0.2621 0.0095 248.1897);
+	--color-neutral: oklch(88% 0.01 264);
+	--color-neutral-content: oklch(20% 0.02 264);
+	--color-info: oklch(74% 0.16 232.661);
+	--color-info-content: oklch(29% 0.066 243.157);
+	--color-success: oklch(76% 0.177 163.223);
+	--color-success-content: oklch(37% 0.077 168.94);
+	--color-warning: oklch(82% 0.189 84.429);
+	--color-warning-content: oklch(41% 0.112 45.904);
+	--color-error: oklch(71% 0.194 13.428);
+	--color-error-content: oklch(27% 0.105 12.094);
+	--radius-selector: 1rem;
+	--radius-field: 0.25rem;
+	--radius-box: 0.5rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 0;
+	--noise: 0;
 }
 ```
 
@@ -109,20 +110,21 @@ Added as a second `@plugin 'daisyui/theme'` block in `layout.css`. Hue family ma
 
 ```ts
 export const handle: Handle = async ({ event, resolve }) => {
-  // ... existing session bootstrap unchanged ...
+	// ... existing session bootstrap unchanged ...
 
-  const theme = (event.cookies.get('theme') as 'dark' | 'light') ?? 'dark';
-  return resolve(event, {
-    transformPageChunk({ html }) {
-      return html.replace('data-theme="dark"', `data-theme="${theme}"`);
-    }
-  });
+	const theme = (event.cookies.get('theme') as 'dark' | 'light') ?? 'dark';
+	return resolve(event, {
+		transformPageChunk({ html }) {
+			return html.replace('data-theme="dark"', `data-theme="${theme}"`);
+		}
+	});
 };
 ```
 
 ### E2E test coverage
 
 Add a test in a new `tests/e2e/theme.spec.ts` that:
+
 1. Starts unauthenticated, verifies default `data-theme="dark"` on `<html>`.
 2. POSTs to `/app/theme` with `next_theme=light`, follows redirect, verifies `data-theme="light"`.
 3. Verifies the cookie is set with the correct value.
@@ -201,7 +203,7 @@ All fixes follow **option b**: tests are updated to match what the code actually
 // before
 await expect(page.getByText('普通用户')).toBeVisible();
 
-// after  
+// after
 await expect(page.getByRole('main').getByText(loggedInUser.username)).toBeVisible();
 ```
 
@@ -243,20 +245,20 @@ Investigate first; minimal targeted fix preferred.
 
 ```ts
 test('approve button opens approve dialog', async ({ page, superAdminUser }) => {
-  void superAdminUser;
-  await overrideEventInfo();
-  await overrideEventGuide();
-  await mock.override('GET', '/agenda/list', {
-    status: 200,
-    body: {
-      status: 200,
-      data: [{ agenda_id: 'ag1', name: '开幕式', status: 'pending', description: '' }]
-    }
-  });
-  await page.goto('/app/admin/events/adm1/agenda');
-  await page.waitForLoadState('networkidle');
-  await page.getByRole('button', { name: '通过' }).click();
-  await expect(page.getByRole('heading', { name: '审核通过' })).toBeVisible();
+	void superAdminUser;
+	await overrideEventInfo();
+	await overrideEventGuide();
+	await mock.override('GET', '/agenda/list', {
+		status: 200,
+		body: {
+			status: 200,
+			data: [{ agenda_id: 'ag1', name: '开幕式', status: 'pending', description: '' }]
+		}
+	});
+	await page.goto('/app/admin/events/adm1/agenda');
+	await page.waitForLoadState('networkidle');
+	await page.getByRole('button', { name: '通过' }).click();
+	await expect(page.getByRole('heading', { name: '审核通过' })).toBeVisible();
 });
 ```
 

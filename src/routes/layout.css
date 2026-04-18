@@ -49,15 +49,15 @@
 	--color-base-100: oklch(97% 0.008 252);
 	--color-base-200: oklch(93% 0.012 253);
 	--color-base-300: oklch(88% 0.015 253);
-	--color-base-content: oklch(14% 0.020 252);
+	--color-base-content: oklch(14% 0.02 252);
 	--color-primary: oklch(0.5502 0.1193 263.8209);
 	--color-primary-content: oklch(0.9816 0.0017 247.839);
 	--color-secondary: oklch(0.7499 0.0898 239.3977);
 	--color-secondary-content: oklch(0.2621 0.0095 248.1897);
 	--color-accent: oklch(0.9417 0.0052 247.879);
 	--color-accent-content: oklch(0.2621 0.0095 248.1897);
-	--color-neutral: oklch(88% 0.010 264);
-	--color-neutral-content: oklch(20% 0.020 264);
+	--color-neutral: oklch(88% 0.01 264);
+	--color-neutral-content: oklch(20% 0.02 264);
 	--color-info: oklch(74% 0.16 232.661);
 	--color-info-content: oklch(29% 0.066 243.157);
 	--color-success: oklch(76% 0.177 163.223);

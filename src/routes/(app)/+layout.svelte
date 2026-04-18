@@ -2,7 +2,17 @@
 	import { page } from '$app/state';
 	import { resolve, base } from '$app/paths';
 	import { mainNav, secondaryNav } from '$lib/nav';
-	import { BarChart2, Menu, LogOut, QrCode, User, Settings, Users, Sun, Moon } from '@lucide/svelte';
+	import {
+		BarChart2,
+		Menu,
+		LogOut,
+		QrCode,
+		User,
+		Settings,
+		Users,
+		Sun,
+		Moon
+	} from '@lucide/svelte';
 	let { data, children } = $props();
 
 	const allNav = [...mainNav, ...secondaryNav];
@@ -30,7 +40,7 @@
 			<div class="navbar-end gap-1">
 				<form method="POST" action="{base}/theme">
 					<input type="hidden" name="next_theme" value={data.theme === 'dark' ? 'light' : 'dark'} />
-					<button type="submit" class="btn btn-ghost btn-circle" aria-label="切换主题">
+					<button type="submit" class="btn btn-circle btn-ghost" aria-label="切换主题">
 						{#if data.theme === 'dark'}
 							<Sun class="size-5" />
 						{:else}

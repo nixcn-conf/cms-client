@@ -38,6 +38,11 @@ test('full magic-link → token → dashboard flow against mock', async ({ page 
 			}
 		}
 	});
+	// Dashboard (/) loads the event list; override so the page renders instead of 500ing.
+	await mock.override('GET', '/event/list', {
+		status: 200,
+		body: { status: 200, data: [] }
+	});
 
 	await page.goto('/app/authorize');
 	await page.getByPlaceholder('edolstra@gmail.com').fill('edolstra@gmail.com');
