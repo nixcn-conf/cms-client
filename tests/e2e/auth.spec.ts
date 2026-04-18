@@ -42,6 +42,7 @@ test('full magic-link → token → dashboard flow against mock', async ({ page 
 	await page.goto('/app/authorize');
 	await page.getByPlaceholder('edolstra@gmail.com').fill('edolstra@gmail.com');
 	await page.getByRole('button', { name: /发送登录链接/ }).click();
+	await page.waitForLoadState('networkidle');
 
 	await expect(page).toHaveURL(/\/app\/?$/);
 	// Avatar dropdown trigger is always visible; the email lives inside the
