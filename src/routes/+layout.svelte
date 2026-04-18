@@ -8,14 +8,14 @@
 	import '@fontsource/noto-sans-sc/500.css';
 	import '@fontsource/noto-sans-sc/600.css';
 	import './layout.css';
-	import favicon from '$lib/assets/favicon.svg';
+	import { base } from '$app/paths';
 
 	let { children } = $props();
 </script>
 
 <svelte:head>
 	<title>NixCN CMS</title>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" type="image/svg+xml" href="{base}/nixos.svg" />
 </svelte:head>
 
 {@render children()}
