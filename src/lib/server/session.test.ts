@@ -86,4 +86,25 @@ describe('refreshSingleFlight', () => {
 		expect(second).toBeNull();
 		expect(fakeFetch).toHaveBeenCalledTimes(2);
 	});
+
+	it('serves cached result to a sequential caller that arrives after the first refresh completes', async () => {
+		// Reproduces the production race: browser sends request B ~1s after request A,
+		// both carrying the same old refresh token. By the time B arrives, A's refresh
+		// has already completed and the backend has rotated the token, so B must reuse
+		// A's result from the cache instead of hitting the backend again.
+		const fakeFetch = vi.fn(
+			async () =>
+				new Response(JSON.stringify({ data: { access_token: 'new_a', refresh_token: 'new_r' } }), {
+					status: 200
+				})
+		) as any;
+
+		const first = await refreshSingleFlight('rt2', fakeFetch, 'http://test');
+		// Second call arrives after the first completed — the in-flight entry is gone,
+		// but the rotation cache should still have the result.
+		const second = await refreshSingleFlight('rt2', fakeFetch, 'http://test');
+
+		expect(fakeFetch).toHaveBeenCalledTimes(1);
+		expect(second).toEqual(first);
+	});
 });

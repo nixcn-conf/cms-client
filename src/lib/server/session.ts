@@ -27,8 +27,18 @@ export function setOAuthStateCookie(cookies: Cookies, state: string) {
 // Single-flight refresh: collapse concurrent refreshes keyed on the incoming refresh token.
 const inFlight = new Map<string, Promise<TokenPair | null>>();
 
+// Short-lived cache of recently-rotated tokens, keyed by the OLD refresh token.
+// Handles the race where the browser sends a second request before receiving the
+// Set-Cookie from a previous refresh response: both requests carry the same old
+// refresh token, but the backend's grace window closes within milliseconds of the
+// first rotation. The cache lets the second request reuse the result without a
+// second backend call.
+const recentlyRotated = new Map<string, { pair: TokenPair; expiresAt: number }>();
+const ROTATION_CACHE_TTL_MS = 10_000;
+
 export function __resetSingleFlight() {
 	inFlight.clear();
+	recentlyRotated.clear();
 }
 
 export async function refreshSingleFlight(
@@ -36,6 +46,9 @@ export async function refreshSingleFlight(
 	fetcher: typeof fetch,
 	origin: string
 ): Promise<TokenPair | null> {
+	const cached = recentlyRotated.get(refreshToken);
+	if (cached && cached.expiresAt > Date.now()) return cached.pair;
+
 	const existing = inFlight.get(refreshToken);
 	if (existing) return existing;
 
@@ -56,7 +69,12 @@ export async function refreshSingleFlight(
 				console.warn('[session] token refresh response missing token pair');
 				return null;
 			}
-			return { access_token: data.access_token, refresh_token: data.refresh_token };
+			const pair: TokenPair = {
+				access_token: data.access_token,
+				refresh_token: data.refresh_token
+			};
+			recentlyRotated.set(refreshToken, { pair, expiresAt: Date.now() + ROTATION_CACHE_TTL_MS });
+			return pair;
 		} catch (err) {
 			console.warn('[session] token refresh threw', {
 				error: err instanceof Error ? err.message : String(err)
