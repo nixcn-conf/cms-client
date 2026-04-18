@@ -35,7 +35,7 @@
 				>
 					<Menu class="size-5" />
 				</label>
-				<a class="btn font-display text-xl normal-case btn-ghost" href={resolve('/')}>Nix CN CMS</a>
+				<a class="btn font-display text-xl normal-case btn-ghost" href={resolve('/')}>NixCN CMS</a>
 			</div>
 			<div class="navbar-end gap-1">
 				<form method="POST" action="{base}/theme">

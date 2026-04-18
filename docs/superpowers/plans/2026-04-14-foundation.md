@@ -944,7 +944,7 @@ Note: use `api.postAuthMagic(...)` if the generated SDK exports it (grep `src/li
 		<div class="card w-full bg-base-100 shadow-xl card-border">
 			<form method="POST" use:enhance class="card-body gap-4">
 				<div class="text-center">
-					<h1 class="card-title justify-center text-xl">欢迎来到 Nix CN CMS</h1>
+					<h1 class="card-title justify-center text-xl">欢迎来到 NixCN CMS</h1>
 					<p class="text-sm opacity-70">使用邮箱获取登录链接</p>
 				</div>
 
@@ -1275,7 +1275,7 @@ DaisyUI patterns used:
 				>
 					<Menu class="size-5" />
 				</label>
-				<a class="btn text-xl normal-case btn-ghost" href="{base}/">Nix CN CMS</a>
+				<a class="btn text-xl normal-case btn-ghost" href="{base}/">NixCN CMS</a>
 			</div>
 			<div class="navbar-end">
 				<div class="dropdown dropdown-end">
@@ -1466,7 +1466,7 @@ test('anonymous user is redirected from /app/ to /app/authorize', async ({ page 
 
 	await page.goto('/app/');
 	await expect(page).toHaveURL(/\/app\/authorize/);
-	await expect(page.getByRole('heading', { name: /Nix CN CMS/ })).toBeVisible();
+	await expect(page.getByRole('heading', { name: /NixCN CMS/ })).toBeVisible();
 });
 
 test('submitting the email form lands on /magic-link-sent', async ({ page }) => {

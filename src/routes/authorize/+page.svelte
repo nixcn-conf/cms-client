@@ -21,7 +21,7 @@
 		<div class="card w-full bg-base-100 shadow-xl card-border">
 			<form method="POST" use:enhance class="card-body gap-4">
 				<div class="text-center">
-					<h1 class="card-title justify-center font-display text-xl">欢迎来到 Nix CN CMS</h1>
+					<h1 class="card-title justify-center font-display text-xl">欢迎来到 NixCN CMS</h1>
 					<p class="text-sm opacity-70">使用邮箱获取登录链接</p>
 				</div>
 

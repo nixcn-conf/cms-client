@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## App name
+
+The correct spelling is **NixCN CMS** (no space between Nix and CN). Never write "Nix CN CMS".
+
 ## Project context
 
 SvelteKit rewrite of `~/Projects/cms-client` (a React 19 SPA). This is **not a 1:1 port** — we use SSR + server actions instead of client fetching, and DaisyUI 5 instead of shadcn/Radix.

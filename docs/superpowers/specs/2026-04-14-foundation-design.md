@@ -190,7 +190,7 @@ The `(app)/+layout.svelte` renders the DaisyUI drawer pattern the user specified
 			<label for="app-drawer" class="btn btn-square btn-ghost lg:hidden" aria-label="open sidebar">
 				<!-- hamburger -->
 			</label>
-			<div class="px-4">Nix CN CMS</div>
+			<div class="px-4">NixCN CMS</div>
 			<div class="ml-auto">
 				<!-- user avatar menu (bits-ui DropdownMenu with logout form) -->
 			</div>

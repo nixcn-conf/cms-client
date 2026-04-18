@@ -14,6 +14,7 @@
 </script>
 
 <svelte:head>
+	<title>NixCN CMS</title>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 

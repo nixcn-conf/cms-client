@@ -926,7 +926,7 @@ test('anonymous user is redirected from /app/ to /app/authorize', async ({ page 
 	// so this path makes zero backend calls — no overrides needed.
 	await page.goto('/app/');
 	await expect(page).toHaveURL(/\/app\/authorize/);
-	await expect(page.getByRole('heading', { name: /Nix CN CMS/ })).toBeVisible();
+	await expect(page.getByRole('heading', { name: /NixCN CMS/ })).toBeVisible();
 });
 
 test('full magic-link → token → dashboard flow against mock', async ({ page }) => {
