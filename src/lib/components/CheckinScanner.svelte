@@ -29,10 +29,20 @@
 				devices.find((d) => /back|rear|environment/i.test(d.label)) ?? devices[devices.length - 1];
 
 			if (!videoEl) return;
+			// eslint-disable-next-line svelte/prefer-svelte-reactivity
+			const recentCodes = new Map<string, number>();
+			const COOLDOWN_MS = 10_000;
+
 			await reader.decodeFromVideoDevice(rear.deviceId ?? null, videoEl, (result, err) => {
 				if (result) {
-					const text = result.getText().replace(/\D/g, '').slice(0, 6);
-					if (/^\d{6}$/.test(text)) onScan(text);
+					const text = result.getText().trim();
+					if (!/^\d{6}$/.test(text)) return;
+					const now = Date.now();
+					for (const [k, t] of Array.from(recentCodes))
+						if (now - t > COOLDOWN_MS) recentCodes.delete(k);
+					if (recentCodes.has(text)) return;
+					recentCodes.set(text, now);
+					onScan(text);
 				}
 				// err is thrown continuously while no QR in frame — ignore
 				void err;
