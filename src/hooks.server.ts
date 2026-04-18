@@ -1,8 +1,12 @@
+import * as Sentry from '@sentry/sveltekit';
 import type { Handle } from '@sveltejs/kit';
+import { sequence } from '@sveltejs/kit/hooks';
 import { getUserInfo } from '$lib/api';
 import { createApiClient } from '$lib/server/api';
 
-export const handle: Handle = async ({ event, resolve }) => {
+export const handleError = Sentry.handleErrorWithSentry();
+
+const appHandle: Handle = async ({ event, resolve }) => {
 	event.locals.accessToken = event.cookies.get('access_token') ?? null;
 	event.locals.user = null;
 
@@ -18,6 +22,14 @@ export const handle: Handle = async ({ event, resolve }) => {
 		}
 	}
 
+	if (event.locals.user) {
+		Sentry.getIsolationScope().setAttributes({
+			'user.id': event.locals.user.user_id,
+			'user.username': event.locals.user.username,
+			'user.permission_level': event.locals.user.permission_level
+		});
+	}
+
 	const theme = (event.cookies.get('theme') as 'dark' | 'light') ?? 'dark';
 	return resolve(event, {
 		transformPageChunk({ html }) {
@@ -25,3 +37,5 @@ export const handle: Handle = async ({ event, resolve }) => {
 		}
 	});
 };
+
+export const handle = sequence(Sentry.sentryHandle(), appHandle);

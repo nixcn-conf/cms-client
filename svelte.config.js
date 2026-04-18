@@ -10,7 +10,11 @@ const config = {
 	},
 	kit: {
 		adapter: adapter(),
-		paths: { base: '/app' }
+		paths: { base: '/app' },
+		experimental: {
+			instrumentation: { server: true },
+			tracing: { server: true }
+		}
 	}
 };
 
