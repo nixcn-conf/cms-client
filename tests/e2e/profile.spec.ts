@@ -5,8 +5,7 @@ test('own profile renders in view mode', async ({ page, loggedInUser }) => {
 	await page.goto(`/app/profile/${loggedInUser.user_id}`);
 	// Email appears in both the nav menu and the profile dl; scope to main to be unambiguous.
 	await expect(page.getByRole('main').getByText(loggedInUser.email)).toBeVisible();
-	// loggedInUser defaults to permission_level 10 → '普通用户'
-	await expect(page.getByText('普通用户')).toBeVisible();
+	await expect(page.getByRole('main').getByText(loggedInUser.username)).toBeVisible();
 	await expect(page.getByRole('button', { name: /编辑/ })).toBeVisible();
 });
 
