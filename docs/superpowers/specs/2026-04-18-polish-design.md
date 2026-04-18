@@ -7,7 +7,7 @@
 | Deliverable          | In scope                                                | Out of scope                                                                                |
 | -------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | Light theme + toggle | DaisyUI light theme, SSR cookie, navbar button          | Per-user persistence on backend, animate transitions                                        |
-| Container + Caddy    | `Dockerfile` (multi-stage), `Caddyfile` (reverse proxy) | TLS cert management, docker-compose, CI/CD pipeline                                         |
+| Container + Caddy    | `Containerfile` (multi-stage), `Caddyfile` (reverse proxy) | TLS cert management, docker-compose, CI/CD pipeline                                         |
 | E2E test fixes       | Fix 6 failing tests to match existing code              | Adding missing page features (permission label, admin-create-agenda), Storybook, Lighthouse |
 
 ---
@@ -133,7 +133,7 @@ Add a test in a new `tests/e2e/theme.spec.ts` that:
 
 ## Part 2 — Container + Caddy
 
-### `Dockerfile`
+### `Containerfile`
 
 Multi-stage build. The builder stage installs all dependencies and runs `pnpm build`. The runtime stage copies only the built output + `package.json` (needed for `node build` entry point resolution).
 
@@ -172,9 +172,9 @@ Minimal production-ready reverse proxy. TLS termination is handled externally (l
 
 Caddy provides compression. All routing — including the `/app/` base path and static assets — is handled by the Node server. No static file serving in Caddy needed.
 
-### `.dockerignore`
+### `.containerignore`
 
-Create `Dockerfile` alongside a `.dockerignore` to keep build context lean:
+Create `Containerfile` alongside a `.containerignore` to keep build context lean:
 
 ```
 node_modules
@@ -306,5 +306,5 @@ pnpm lint            # prettier + eslint
 pnpm test:unit       # 78 unit tests
 pnpm test:e2e        # all E2E tests green (currently 6 failing → 0)
 pnpm build           # Node adapter build succeeds
-docker build -t cms-client .   # container builds
+podman build -t cms-client .   # container builds
 ```
