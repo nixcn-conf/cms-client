@@ -12,6 +12,8 @@
 			dataType: 'form'
 		})
 	);
+
+	let verified = $state(false);
 </script>
 
 <div class="hero min-h-svh bg-base-200">
@@ -53,6 +55,9 @@
 							theme="dark"
 							responseField={true}
 							responseFieldName="cf-turnstile-response"
+							on:turnstile-callback={() => (verified = true)}
+							on:turnstile-expired={() => (verified = false)}
+							on:turnstile-error={() => (verified = false)}
 						/>
 					</div>
 				{/if}
@@ -67,10 +72,13 @@
 				{/if}
 
 				<div class="card-actions">
-					<button type="submit" class="btn btn-block btn-primary" disabled={$submitting}>
+					<button type="submit" class="btn btn-block btn-primary" disabled={$submitting || (!dev && !verified)}>
 						{#if $submitting}
 							<span class="loading loading-sm loading-spinner"></span>
 							发送中...
+						{:else if !dev && !verified}
+							<span class="loading loading-sm loading-spinner"></span>
+							等待 Turnstile...
 						{:else}
 							发送登录链接
 						{/if}
