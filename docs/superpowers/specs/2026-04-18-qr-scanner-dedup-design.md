@@ -22,7 +22,7 @@ Replace the strip-and-guess approach with an exact match:
 
 ```ts
 const text = result.getText().trim();
-if (!/^\d{6}$/.test(text)) return;   // QR payload must be exactly 6 digits
+if (!/^\d{6}$/.test(text)) return; // QR payload must be exactly 6 digits
 ```
 
 This rejects any QR code whose text is not a bare 6-digit number. Event URLs, product codes, and other incidental codes that happen to contain digits are ignored.

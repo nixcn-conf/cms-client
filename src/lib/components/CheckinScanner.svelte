@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
 	import { onMount, onDestroy } from 'svelte';
+	import { SvelteMap } from 'svelte/reactivity';
 
 	let { onScan }: { onScan: (code: string) => void } = $props();
 
@@ -29,8 +30,7 @@
 				devices.find((d) => /back|rear|environment/i.test(d.label)) ?? devices[devices.length - 1];
 
 			if (!videoEl) return;
-			// eslint-disable-next-line svelte/prefer-svelte-reactivity
-			const recentCodes = new Map<string, number>();
+			const recentCodes = new SvelteMap<string, number>();
 			const COOLDOWN_MS = 10_000;
 
 			await reader.decodeFromVideoDevice(rear.deviceId ?? null, videoEl, (result, err) => {

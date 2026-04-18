@@ -39,8 +39,9 @@ hooks.server.ts
 ```
 
 Constants in `src/lib/server/session.ts`:
+
 ```ts
-const ACCESS_TOKEN_LIFETIME_S = 300;   // must match backend TTL_ACCESS
+const ACCESS_TOKEN_LIFETIME_S = 300; // must match backend TTL_ACCESS
 const PROACTIVE_REFRESH_BUFFER_S = 30; // fire when ≤30s remain
 ```
 
@@ -97,6 +98,7 @@ After investigation, the backend team agreed to raise the access token lifetime 
 ### Redis on the SvelteKit client (distributed lock + result cache)
 
 **Rejected by us.** Would solve the cross-pod race completely, but:
+
 - Adds a new operational dependency to the frontend tier
 - The cross-pod race is already negligible given the full-SSR request model and 5-minute AT
 - The in-process Maps (Layers 2–3) handle all realistic scenarios without any infrastructure
@@ -109,10 +111,10 @@ Viable zero-code fallback if cross-pod ever becomes an issue. Not implemented �
 
 ## Files Changed
 
-| File | Change |
-|------|--------|
-| `src/lib/server/session.ts` | Added `getJwtIat`, `isTokenAboutToExpire`, `inFlight` single-flight, `recentlyRotated` cache; constants raised to 300s / 30s |
-| `src/lib/server/session.test.ts` | Tests for all new functions; timing values updated to match new constants |
-| `src/hooks.server.ts` | Proactive refresh block before `getUserInfo`; imports `isTokenAboutToExpire`, `refreshSingleFlight`, `setSessionCookies`, `clearSessionCookies` |
-| `src/lib/server/errors.ts` | `loadSdk` redirects to `/app/authorize` on 401 instead of throwing an error page |
-| `src/hooks.client.ts` | `beforeSend` filter drops Cloudflare CDN noise (unrelated Sentry issue fixed at the same time) |
+| File                             | Change                                                                                                                                          |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/server/session.ts`      | Added `getJwtIat`, `isTokenAboutToExpire`, `inFlight` single-flight, `recentlyRotated` cache; constants raised to 300s / 30s                    |
+| `src/lib/server/session.test.ts` | Tests for all new functions; timing values updated to match new constants                                                                       |
+| `src/hooks.server.ts`            | Proactive refresh block before `getUserInfo`; imports `isTokenAboutToExpire`, `refreshSingleFlight`, `setSessionCookies`, `clearSessionCookies` |
+| `src/lib/server/errors.ts`       | `loadSdk` redirects to `/app/authorize` on 401 instead of throwing an error page                                                                |
+| `src/hooks.client.ts`            | `beforeSend` filter drops Cloudflare CDN noise (unrelated Sentry issue fixed at the same time)                                                  |
