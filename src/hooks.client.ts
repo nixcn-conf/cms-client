@@ -2,6 +2,7 @@ import * as Sentry from '@sentry/sveltekit';
 
 Sentry.init({
 	dsn: import.meta.env.VITE_SENTRY_DSN,
+	tunnel: '/app/vitals',
 	environment: import.meta.env.MODE,
 	sendDefaultPii: true,
 	tracesSampleRate: 1.0,
