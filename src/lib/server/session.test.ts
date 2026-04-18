@@ -3,6 +3,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
 	setSessionCookies,
 	clearSessionCookies,
+	getJwtIat,
+	isTokenAboutToExpire,
 	refreshSingleFlight,
 	__resetSingleFlight
 } from './session';
@@ -53,6 +55,39 @@ describe('clearSessionCookies', () => {
 		expect(cookies.delete).toHaveBeenCalledWith('access_token', { path: '/app' });
 		expect(cookies.delete).toHaveBeenCalledWith('refresh_token', { path: '/app' });
 		expect(cookies.delete).toHaveBeenCalledWith('oauth_state', { path: '/app' });
+	});
+});
+
+// A minimal JWT with a known iat. Header and signature are arbitrary (not verified here).
+// Payload: { iat: 1000 } → base64url-encoded
+const JWT_IAT_1000 = `eyJhbGciOiJIUzI1NiJ9.${Buffer.from(JSON.stringify({ iat: 1000 })).toString('base64url')}.sig`;
+
+describe('getJwtIat', () => {
+	it('extracts iat from a well-formed JWT', () => {
+		expect(getJwtIat(JWT_IAT_1000)).toBe(1000);
+	});
+
+	it('returns null for a malformed JWT', () => {
+		expect(getJwtIat('not.a.jwt')).toBeNull();
+		expect(getJwtIat('')).toBeNull();
+	});
+});
+
+describe('isTokenAboutToExpire', () => {
+	// Token lifetime = 15s, buffer = 5s → refresh window starts at iat+10s
+
+	it('returns false when the token has more than 5s remaining', () => {
+		// nowMs = (1000 + 9) * 1000 → 9s elapsed, 6s left
+		expect(isTokenAboutToExpire(JWT_IAT_1000, (1000 + 9) * 1000)).toBe(false);
+	});
+
+	it('returns true when exactly at the refresh threshold', () => {
+		// nowMs = (1000 + 10) * 1000 → 10s elapsed, 5s left — at threshold
+		expect(isTokenAboutToExpire(JWT_IAT_1000, (1000 + 10) * 1000)).toBe(true);
+	});
+
+	it('returns true when the token has already expired', () => {
+		expect(isTokenAboutToExpire(JWT_IAT_1000, (1000 + 20) * 1000)).toBe(true);
 	});
 });
 

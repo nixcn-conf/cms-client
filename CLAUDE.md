@@ -57,7 +57,13 @@ Form submissions use `actions` in `+page.server.ts`. Everything data-fetching is
 
 Short-lived JWT access token (~15s) + long-lived refresh token, both in **httpOnly cookies** set by `/token` after the magic-link OAuth callback.
 
-**Refresh is reactive-only, one code path:** the 401 response interceptor in `src/lib/server/api.ts` calls `refreshSingleFlight` (in `src/lib/server/session.ts`), rotates cookies, retries the request once. No JWT decoding, no proactive expiry check. Single-flight collapses concurrent refreshes from the same process (parallel SDK calls in one load, multi-tab races).
+**Refresh has two paths, both funnelling through `refreshSingleFlight` in `src/lib/server/session.ts`:**
+
+1. **Proactive (primary):** `hooks.server.ts` decodes the JWT's `iat` claim (payload only, no signature verification) and calls `refreshSingleFlight` when ≤5s remain on the 15s access token — before any API call is made. This ensures all parallel load functions in the same request already see a freshly-issued token. Single-flight collapses concurrent proactive refreshes from multiple in-flight browser requests on the same process.
+
+2. **Reactive (safety net):** the 401 interceptor in `src/lib/server/api.ts` still fires for any token that slipped through (e.g., clock skew), retrying the original request once.
+
+After a successful rotation, the new token pair is cached in `recentlyRotated` (10s TTL) keyed by the old refresh token. A second browser request that arrives after the first has already refreshed (within 10s) gets the cached pair without a backend round-trip — covering the race where the browser sends a request before receiving the `Set-Cookie` from a previous response.
 
 If refresh fails, cookies are cleared; the next request's `(app)` guard redirects to `/authorize`.
 

@@ -24,6 +24,34 @@ export function setOAuthStateCookie(cookies: Cookies, state: string) {
 	cookies.set('oauth_state', state, { ...COOKIE_OPTS, maxAge: 600 });
 }
 
+// Access token lifetime must match the backend's JWT exp claim.
+const ACCESS_TOKEN_LIFETIME_S = 15;
+// Refresh proactively when ≤ this many seconds remain, so concurrent requests
+// share one single-flight refresh call rather than racing on a near-expired token.
+const PROACTIVE_REFRESH_BUFFER_S = 5;
+
+/**
+ * Decodes iat (issued-at, seconds) from a JWT payload without verifying the signature.
+ * Used only for scheduling proactive refresh — never for authorization decisions.
+ */
+export function getJwtIat(jwt: string): number | null {
+	try {
+		const payload = Buffer.from(jwt.split('.')[1], 'base64url').toString();
+		const parsed = JSON.parse(payload) as { iat?: unknown };
+		return typeof parsed.iat === 'number' ? parsed.iat : null;
+	} catch {
+		return null;
+	}
+}
+
+/** Returns true if the access token has ≤ PROACTIVE_REFRESH_BUFFER_S seconds remaining. */
+export function isTokenAboutToExpire(jwt: string, nowMs = Date.now()): boolean {
+	const iat = getJwtIat(jwt);
+	if (iat === null) return false;
+	const expiresAtMs = (iat + ACCESS_TOKEN_LIFETIME_S) * 1000;
+	return nowMs >= expiresAtMs - PROACTIVE_REFRESH_BUFFER_S * 1000;
+}
+
 // Single-flight refresh: collapse concurrent refreshes keyed on the incoming refresh token.
 const inFlight = new Map<string, Promise<TokenPair | null>>();
 
