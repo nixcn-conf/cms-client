@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { superForm } from 'sveltekit-superforms';
@@ -27,45 +28,51 @@
 		errors: approveErrors,
 		enhance: approveEnhance,
 		submitting: approveSubmitting
-	} = superForm(data.approveForm, {
-		dataType: 'form',
-		onResult: ({ result }) => {
-			if (result.type === 'success') {
-				approveOpen = false;
-				invalidateAll();
+	} = untrack(() =>
+		superForm(data.approveForm, {
+			dataType: 'form',
+			onResult: ({ result }) => {
+				if (result.type === 'success') {
+					approveOpen = false;
+					invalidateAll();
+				}
 			}
-		}
-	});
+		})
+	);
 
 	const {
 		form: updateForm,
 		errors: updateErrors,
 		enhance: updateEnhance,
 		submitting: updateSubmitting
-	} = superForm(data.updateForm, {
-		dataType: 'form',
-		onResult: ({ result }) => {
-			if (result.type === 'success') {
-				editOpen = false;
-				invalidateAll();
+	} = untrack(() =>
+		superForm(data.updateForm, {
+			dataType: 'form',
+			onResult: ({ result }) => {
+				if (result.type === 'success') {
+					editOpen = false;
+					invalidateAll();
+				}
 			}
-		}
-	});
+		})
+	);
 
 	const {
 		form: scheduleForm,
 		errors: scheduleErrors,
 		enhance: scheduleEnhance,
 		submitting: scheduleSubmitting
-	} = superForm(data.scheduleForm, {
-		dataType: 'form',
-		onResult: ({ result }) => {
-			if (result.type === 'success') {
-				scheduleOpen = false;
-				invalidateAll();
+	} = untrack(() =>
+		superForm(data.scheduleForm, {
+			dataType: 'form',
+			onResult: ({ result }) => {
+				if (result.type === 'success') {
+					scheduleOpen = false;
+					invalidateAll();
+				}
 			}
-		}
-	});
+		})
+	);
 
 	function openEdit(item: ServiceAgendaAgendaListItem) {
 		editingItem = item;

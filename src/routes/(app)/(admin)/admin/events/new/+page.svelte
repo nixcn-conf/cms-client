@@ -9,7 +9,7 @@
 
 	// PageData.form is SuperValidated<Record<string,unknown>> due to the ZodObjectType
 	// cast in the server; re-assert the real shape so EventForm types line up.
-	const form = data.form as unknown as SuperValidated<EventFormData>;
+	const form = $derived(data.form as unknown as SuperValidated<EventFormData>);
 </script>
 
 <div class="mx-auto max-w-2xl">

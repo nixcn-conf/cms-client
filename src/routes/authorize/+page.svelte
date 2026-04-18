@@ -3,12 +3,15 @@
 	import { Turnstile } from 'svelte-turnstile';
 	import { env } from '$env/dynamic/public';
 	import { dev } from '$app/environment';
+	import { untrack } from 'svelte';
 	import { Mail } from '@lucide/svelte';
 	let { data } = $props();
 
-	const { form, errors, message, enhance, submitting } = superForm(data.form, {
-		dataType: 'form'
-	});
+	const { form, errors, message, enhance, submitting } = untrack(() =>
+		superForm(data.form, {
+			dataType: 'form'
+		})
+	);
 </script>
 
 <div class="hero min-h-svh bg-base-200">

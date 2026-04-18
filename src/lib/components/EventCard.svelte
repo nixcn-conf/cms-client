@@ -3,6 +3,7 @@
 	import dayjs from 'dayjs';
 	import { ShieldCheck, Ticket } from '@lucide/svelte';
 	import { Dialog } from 'bits-ui';
+	import { untrack } from 'svelte';
 	import type { ServiceEventEventListItems } from '$lib/api';
 	import { createKycState } from '$lib/stores/kyc.svelte';
 	import CheckinQrDialog from './CheckinQrDialog.svelte';
@@ -11,7 +12,7 @@
 
 	const { event }: { event: ServiceEventEventListItems } = $props();
 
-	const kyc = createKycState(event.event_id);
+	const kyc = untrack(() => createKycState(event.event_id));
 	let joinOpen = $state(false);
 
 	const startDate = $derived(dayjs(event.start_time).format('YYYY.MM.DD'));

@@ -4,11 +4,11 @@
 
 ## Scope
 
-| Deliverable          | In scope                                                | Out of scope                                                                                |
-| -------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Light theme + toggle | DaisyUI light theme, SSR cookie, navbar button          | Per-user persistence on backend, animate transitions                                        |
+| Deliverable          | In scope                                                   | Out of scope                                                                                |
+| -------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Light theme + toggle | DaisyUI light theme, SSR cookie, navbar button             | Per-user persistence on backend, animate transitions                                        |
 | Container + Caddy    | `Containerfile` (multi-stage), `Caddyfile` (reverse proxy) | TLS cert management, docker-compose, CI/CD pipeline                                         |
-| E2E test fixes       | Fix 6 failing tests to match existing code              | Adding missing page features (permission label, admin-create-agenda), Storybook, Lighthouse |
+| E2E test fixes       | Fix 6 failing tests to match existing code                 | Adding missing page features (permission label, admin-create-agenda), Storybook, Lighthouse |
 
 ---
 

@@ -3,6 +3,7 @@
 	import { ShieldCheck, Ticket, FileText } from '@lucide/svelte';
 	import JoinDialog from '$lib/components/JoinDialog.svelte';
 	import KycDialog from '$lib/components/KycDialog.svelte';
+	import { untrack } from 'svelte';
 	import { createKycState } from '$lib/stores/kyc.svelte';
 	import type { PageData } from './$types';
 	import { browser } from '$app/environment';
@@ -16,7 +17,7 @@
 	// Re-derive ev so that after invalidateAll() the template sees fresh data.
 	const ev = $derived(data.ev);
 
-	const kyc = createKycState(ev.event_id);
+	const kyc = untrack(() => createKycState(ev.event_id));
 	let joinOpen = $state(false);
 
 	const startStr = $derived(dayjs(ev.start_time).format('YYYY年MM月DD日'));

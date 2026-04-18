@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { superForm } from 'sveltekit-superforms';
 	import { Dialog } from 'bits-ui';
 	import { goto } from '$app/navigation';
@@ -33,13 +34,15 @@
 		return () => clearTimeout(timer);
 	});
 
-	const { form, errors, enhance, submitting } = superForm(formData, {
-		dataType: 'form',
-		resetForm: false,
-		onUpdated: ({ form: f }) => {
-			if (isEdit && f.valid) saved = true;
-		}
-	});
+	const { form, errors, enhance, submitting } = untrack(() =>
+		superForm(formData, {
+			dataType: 'form',
+			resetForm: false,
+			onUpdated: ({ form: f }) => {
+				if (isEdit && f.valid) saved = true;
+			}
+		})
+	);
 
 	// Separate $state for markdown fields so MarkdownEditor can bind:value.
 	// The textarea inside MarkdownEditor carries name="description"/name="attendanceGuide"

@@ -4,7 +4,7 @@
 	import { invalidateAll } from '$app/navigation';
 	import { superForm } from 'sveltekit-superforms';
 	import type { SuperValidated } from 'sveltekit-superforms';
-	import type { Snippet } from 'svelte';
+	import { untrack, type Snippet } from 'svelte';
 	import type { AgendaItemFormData } from '$lib/schemas/agenda';
 	import type { DataAgenda } from '$lib/api';
 
@@ -24,16 +24,18 @@
 
 	let open = $state(false);
 
-	const { form, errors, enhance, submitting, reset } = superForm(formData, {
-		dataType: 'form',
-		onResult: ({ result }) => {
-			if (result.type === 'success') {
-				open = false;
-				reset();
-				invalidateAll();
+	const { form, errors, enhance, submitting, reset } = untrack(() =>
+		superForm(formData, {
+			dataType: 'form',
+			onResult: ({ result }) => {
+				if (result.type === 'success') {
+					open = false;
+					reset();
+					invalidateAll();
+				}
 			}
-		}
-	});
+		})
+	);
 
 	$effect(() => {
 		if (open && mode === 'edit' && item) {

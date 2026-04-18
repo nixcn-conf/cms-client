@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { goto, invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
@@ -12,14 +13,16 @@
 	// ── Inline edit state ──────────────────────────────────────────────────
 	let editingUserId = $state<string | null>(null);
 
-	const { form, enhance, message, errors } = superForm(data.form, {
-		onResult({ result }) {
-			if (result.type === 'success') {
-				editingUserId = null;
-				invalidateAll();
+	const { form, enhance, message, errors } = untrack(() =>
+		superForm(data.form, {
+			onResult({ result }) {
+				if (result.type === 'success') {
+					editingUserId = null;
+					invalidateAll();
+				}
 			}
-		}
-	});
+		})
+	);
 
 	function startEdit(userId: string, currentLevel: number) {
 		editingUserId = userId;
