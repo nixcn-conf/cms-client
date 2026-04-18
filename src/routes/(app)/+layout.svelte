@@ -13,6 +13,9 @@
 		Sun,
 		Moon
 	} from '@lucide/svelte';
+	import OnboardingDialog from '$lib/components/OnboardingDialog.svelte';
+	import type { SuperValidated } from 'sveltekit-superforms';
+	import type { OnboardingInput } from '$lib/schemas/onboarding';
 	let { data, children } = $props();
 
 	const allNav = [...mainNav, ...secondaryNav];
@@ -180,4 +183,9 @@
 			</ul>
 		</aside>
 	</div>
+
+	<OnboardingDialog
+		needsOnboarding={data.needsOnboarding}
+		onboardingForm={data.onboardingForm as unknown as SuperValidated<OnboardingInput>}
+	/>
 </div>
