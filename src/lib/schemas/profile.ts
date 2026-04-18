@@ -15,7 +15,7 @@ export const profileSchema = z.object({
 		.max(512)
 		.regex(/^(https?:\/\/|$)/, '头像必须是 http(s) 链接')
 		.optional(),
-	bio: z.string().trim().max(500).default(''),
+	bio: z.string().trim().default(''),
 	allowPublic: z.boolean().default(false)
 });
 

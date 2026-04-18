@@ -74,22 +74,6 @@ describe('profileSchema', () => {
 		expect(result.success).toBe(true);
 	});
 
-	test('accepts bio up to 500 chars', () => {
-		const result = profileSchema.safeParse({
-			username: 'alice',
-			bio: 'a'.repeat(500)
-		});
-		expect(result.success).toBe(true);
-	});
-
-	test('rejects bio longer than 500 chars', () => {
-		const result = profileSchema.safeParse({
-			username: 'alice',
-			bio: 'a'.repeat(501)
-		});
-		expect(result.success).toBe(false);
-	});
-
 	test('accepts undefined bio — defaults to empty string', () => {
 		const result = profileSchema.safeParse({ username: 'alice' });
 		expect(result.success).toBe(true);
