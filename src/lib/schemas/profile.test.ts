@@ -19,13 +19,13 @@ describe('profileSchema', () => {
 		if (result.success) expect(result.data.allowPublic).toBe(false);
 	});
 
-	test('rejects username shorter than 3 chars', () => {
-		const result = profileSchema.safeParse({ username: 'ab' });
+	test('rejects username shorter than 5 chars', () => {
+		const result = profileSchema.safeParse({ username: 'abcd' });
 		expect(result.success).toBe(false);
 	});
 
-	test('rejects username longer than 32 chars', () => {
-		const result = profileSchema.safeParse({ username: 'a'.repeat(33) });
+	test('rejects username longer than 255 chars', () => {
+		const result = profileSchema.safeParse({ username: 'a'.repeat(256) });
 		expect(result.success).toBe(false);
 	});
 
@@ -34,10 +34,10 @@ describe('profileSchema', () => {
 		expect(result.success).toBe(false);
 	});
 
-	test('rejects nickname longer than 64 chars', () => {
+	test('rejects nickname longer than 24 chars', () => {
 		const result = profileSchema.safeParse({
 			username: 'alice',
-			nickname: 'a'.repeat(65)
+			nickname: 'a'.repeat(25)
 		});
 		expect(result.success).toBe(false);
 	});

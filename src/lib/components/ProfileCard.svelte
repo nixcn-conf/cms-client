@@ -129,15 +129,15 @@
 									class="grow"
 									name="username"
 									bind:value={$formStore.username}
-									minlength="3"
-									maxlength="32"
+									minlength="5"
+									maxlength="255"
 								/>
 							</label>
 							{#if $errorsStore.username}
 								<p class="font-mono text-xs tracking-wider text-error">{$errorsStore.username}</p>
 							{:else}
 								<p class="font-mono text-xs tracking-wider text-base-content/60">
-									3–32 字符，仅字母数字下划线
+									5–255 字符，仅限字母 / 数字 / 下划线
 								</p>
 							{/if}
 						</div>
@@ -150,7 +150,7 @@
 									class="grow"
 									name="nickname"
 									bind:value={$formStore.nickname}
-									maxlength="64"
+									maxlength="24"
 								/>
 							</label>
 							{#if $errorsStore.nickname}
