@@ -25,7 +25,7 @@
 			case 'rejected':
 				return 'badge-error';
 			default:
-				return 'badge-neutral';
+				return 'badge-warning';
 		}
 	}
 
