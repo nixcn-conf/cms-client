@@ -4,7 +4,6 @@ WORKDIR /srv
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 RUN pnpm install --frozen-lockfile
 COPY . .
-ARG PUBLIC_TURNSTILE_SITE_KEY
 ARG VITE_SENTRY_DSN
 ARG SENTRY_DSN
 ARG SENTRY_ORG
