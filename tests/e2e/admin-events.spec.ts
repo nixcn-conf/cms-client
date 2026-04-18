@@ -188,22 +188,24 @@ test('attendance tab shows table rows', async ({ page, superAdminUser }) => {
 		status: 200,
 		body: {
 			status: 200,
-			data: [
-				{
-					attendance_id: 'att1',
-					joined_at: '2026-05-01T10:00:00Z',
-					kyc_status: 'pass',
-					checked_in_at: '2026-05-01T10:30:00Z',
-					user_info: { user_id: 'u1', username: 'alice', nickname: 'Alice', email: '' }
-				},
-				{
-					attendance_id: 'att2',
-					joined_at: '2026-05-02T09:00:00Z',
-					kyc_status: 'fail',
-					checked_in_at: null,
-					user_info: { user_id: 'u2', username: 'bob', nickname: 'Bob', email: '' }
-				}
-			]
+			data: {
+				items: [
+					{
+						attendance_id: 'att1',
+						joined_at: '2026-05-01T10:00:00Z',
+						kyc_status: 'pass',
+						checked_in_at: '2026-05-01T10:30:00Z',
+						user_info: { user_id: 'u1', username: 'alice', nickname: 'Alice', email: '' }
+					},
+					{
+						attendance_id: 'att2',
+						joined_at: '2026-05-02T09:00:00Z',
+						kyc_status: 'fail',
+						checked_in_at: null,
+						user_info: { user_id: 'u2', username: 'bob', nickname: 'Bob', email: '' }
+					}
+				]
+			}
 		}
 	});
 	await page.goto('/app/admin/events/adm1/attendance');
