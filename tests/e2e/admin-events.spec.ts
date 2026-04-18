@@ -90,6 +90,24 @@ test('create event page renders form with required fields', async ({ page, super
 	await expect(page.getByRole('link', { name: '← 返回列表' })).toBeVisible();
 });
 
+test('create event redirects to event list', async ({ page, superAdminUser }) => {
+	void superAdminUser;
+	await mock.override('POST', '/event/create', {
+		status: 200,
+		body: { status: 200, data: { event_id: 'new1' } }
+	});
+	await overrideEventList([]);
+	await page.goto('/app/admin/events/new');
+	await page.waitForLoadState('networkidle');
+	await page.locator('input[name="name"]').fill('测试活动');
+	await page.locator('input[name="subtitle"]').fill('副标题');
+	await page.locator('input[name="start_time"]').fill('2026-07-01T09:00');
+	await page.locator('input[name="end_time"]').fill('2026-07-01T18:00');
+	await page.getByRole('button', { name: '保存' }).click();
+	await page.waitForURL('**/admin/events');
+	await expect(page).toHaveURL(/\/admin\/events$/);
+});
+
 test('edit event saves successfully', async ({ page, superAdminUser }) => {
 	void superAdminUser;
 	await overrideEventInfo();

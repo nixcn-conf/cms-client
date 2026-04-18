@@ -6,7 +6,7 @@ import { createApiClient } from '$lib/server/api';
 import { callSdk } from '$lib/server/errors';
 import { encodeEventBody } from '$lib/server/events';
 import { eventSchema } from '$lib/schemas/events';
-import { isErr, unwrapErr, unwrapOk } from 'option-t/plain_result';
+import { isErr, unwrapErr } from 'option-t/plain_result';
 import type { EventFormData } from '$lib/schemas/events';
 import type { PageServerLoad, Actions } from './$types';
 
@@ -36,7 +36,6 @@ export const actions: Actions = {
 		const result = await callSdk(() => postEventCreate({ client: api, body }));
 		if (isErr(result)) return setError(form, '', unwrapErr(result).message);
 
-		const newId = unwrapOk(result).data!.event_id;
-		redirect(303, `/app/admin/events/${newId}`);
+		redirect(303, `/app/admin/events`);
 	}
 };
