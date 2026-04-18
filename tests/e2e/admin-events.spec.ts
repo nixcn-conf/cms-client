@@ -137,8 +137,8 @@ test('agenda tab lists items', async ({ page, superAdminUser }) => {
 		body: {
 			status: 200,
 			data: [
-				{ agenda_id: 'ag1', name: '开幕式', is_published: true },
-				{ agenda_id: 'ag2', name: '主题演讲', is_published: false }
+				{ agenda_id: 'ag1', name: '开幕式', status: 'pending', description: '' },
+				{ agenda_id: 'ag2', name: '主题演讲', status: 'pending', description: '' }
 			]
 		}
 	});
@@ -148,36 +148,21 @@ test('agenda tab lists items', async ({ page, superAdminUser }) => {
 	await expect(page.getByText('主题演讲')).toBeVisible();
 });
 
-test('agenda create submits form and closes dialog', async ({ page, superAdminUser }) => {
+test('approve button opens approve dialog', async ({ page, superAdminUser }) => {
 	void superAdminUser;
 	await overrideEventInfo();
 	await overrideEventGuide();
 	await mock.override('GET', '/agenda/list', {
 		status: 200,
-		body: { status: 200, data: [] }
-	});
-	await mock.override('POST', '/agenda/submit', {
-		status: 200,
-		body: { status: 200, data: { agenda_id: 'agNew' } }
+		body: {
+			status: 200,
+			data: [{ agenda_id: 'ag1', name: '开幕式', status: 'pending', description: '' }]
+		}
 	});
 	await page.goto('/app/admin/events/adm1/agenda');
 	await page.waitForLoadState('networkidle');
-	await page.getByRole('button', { name: '新增' }).click();
-	// Wait for the create dialog heading to appear
-	await expect(page.getByRole('heading', { name: '新增议程' })).toBeVisible();
-	// Fill the name field in the create dialog modal-box
-	await page.locator('input[name="name"]').first().fill('新议程');
-	// Click 保存 inside the visible dialog modal-box
-	await page
-		.locator('.modal-box')
-		.filter({ hasText: '新增议程' })
-		.getByRole('button', { name: '保存' })
-		.click();
-	await page.waitForLoadState('networkidle');
-	// Dialog should close on success and POST /agenda/submit should have been called
-	await expect(page.getByRole('heading', { name: '新增议程' })).not.toBeVisible();
-	const reqs = await mock.requests({ method: 'POST', path: '/agenda/submit' });
-	expect(reqs.length).toBeGreaterThan(0);
+	await page.getByRole('button', { name: '通过' }).click();
+	await expect(page.getByRole('heading', { name: '审核通过' })).toBeVisible();
 });
 
 test('attendance tab shows table rows', async ({ page, superAdminUser }) => {
