@@ -1,0 +1,9 @@
+# Generated
+src/lib/api/**
+build/
+.svelte-kit/
+node_modules/
+pnpm-lock.yaml
+
+# Static assets
+/static/
