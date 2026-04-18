@@ -38,7 +38,12 @@
 				<Dialog.Title class="text-lg font-bold">完善个人资料</Dialog.Title>
 				<p class="mt-1 text-sm text-base-content/50">请在继续使用前设置您的用户名和昵称。</p>
 
-				<form method="POST" action="?/completeProfile" use:enhance class="mt-4 flex flex-col gap-4">
+				<form
+					method="POST"
+					action="/app/onboarding?/completeProfile"
+					use:enhance
+					class="mt-4 flex flex-col gap-4"
+				>
 					{#if $errors._errors?.[0]}
 						<div role="alert" class="alert alert-soft text-sm alert-error">
 							{$errors._errors[0]}

@@ -1,12 +1,8 @@
-import { redirect, fail } from '@sveltejs/kit';
-import { isErr, unwrapErr } from 'option-t/plain_result';
+import { redirect } from '@sveltejs/kit';
 import { zod, type ZodObjectType } from 'sveltekit-superforms/adapters';
-import { setError, superValidate } from 'sveltekit-superforms';
-import { patchUserUpdate } from '$lib/api';
-import { createApiClient } from '$lib/server/api';
-import { callSdk } from '$lib/server/errors';
+import { superValidate } from 'sveltekit-superforms';
 import { onboardingSchema } from '$lib/schemas/onboarding';
-import type { LayoutServerLoad, Actions } from './$types';
+import type { LayoutServerLoad } from './$types';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -23,23 +19,4 @@ export const load: LayoutServerLoad = async ({ locals, url, cookies }) => {
 	const needsOnboarding = UUID_RE.test(locals.user.username);
 	const onboardingForm = await superValidate(zod(schema));
 	return { user: locals.user, theme, needsOnboarding, onboardingForm };
-};
-
-export const actions: Actions = {
-	completeProfile: async (event) => {
-		const onboardingForm = await superValidate(event.request, zod(schema));
-		if (!onboardingForm.valid) return fail(400, { onboardingForm });
-		const api = createApiClient(event);
-		const result = await callSdk(() =>
-			patchUserUpdate({
-				client: api,
-				body: {
-					username: onboardingForm.data.username as string,
-					nickname: onboardingForm.data.nickname as string
-				}
-			})
-		);
-		if (isErr(result)) return setError(onboardingForm, '', unwrapErr(result).message);
-		return { onboardingForm };
-	}
 };
