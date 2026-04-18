@@ -46,12 +46,21 @@ export async function refreshSingleFlight(
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({ refresh_token: refreshToken })
 			});
-			if (!res.ok) return null;
+			if (!res.ok) {
+				console.warn('[session] token refresh rejected', { status: res.status });
+				return null;
+			}
 			const body = await res.json();
 			const data = body?.data;
-			if (!data?.access_token || !data?.refresh_token) return null;
+			if (!data?.access_token || !data?.refresh_token) {
+				console.warn('[session] token refresh response missing token pair');
+				return null;
+			}
 			return { access_token: data.access_token, refresh_token: data.refresh_token };
-		} catch {
+		} catch (err) {
+			console.warn('[session] token refresh threw', {
+				error: err instanceof Error ? err.message : String(err)
+			});
 			return null;
 		} finally {
 			inFlight.delete(refreshToken);
