@@ -12,19 +12,20 @@
 
 ## File map
 
-| File | Action | Purpose |
-|---|---|---|
-| `src/lib/schemas/onboarding.ts` | **Create** | Zod schema: required username + nickname |
-| `src/routes/(app)/+layout.server.ts` | **Modify** | Add UUID detection, form init, named action |
+| File                                         | Action     | Purpose                                       |
+| -------------------------------------------- | ---------- | --------------------------------------------- |
+| `src/lib/schemas/onboarding.ts`              | **Create** | Zod schema: required username + nickname      |
+| `src/routes/(app)/+layout.server.ts`         | **Modify** | Add UUID detection, form init, named action   |
 | `src/lib/components/OnboardingDialog.svelte` | **Create** | Non-dismissable Bits UI dialog with superform |
-| `src/routes/(app)/+layout.svelte` | **Modify** | Import + render `<OnboardingDialog>` |
-| `tests/e2e/onboarding.spec.ts` | **Create** | 3 E2E tests covering happy path + error path |
+| `src/routes/(app)/+layout.svelte`            | **Modify** | Import + render `<OnboardingDialog>`          |
+| `tests/e2e/onboarding.spec.ts`               | **Create** | 3 E2E tests covering happy path + error path  |
 
 ---
 
 ## Task 1: Onboarding schema
 
 **Files:**
+
 - Create: `src/lib/schemas/onboarding.ts`
 
 - [ ] **Step 1: Create the schema file**
@@ -33,13 +34,13 @@
 import { z } from 'zod';
 
 export const onboardingSchema = z.object({
-  username: z
-    .string()
-    .trim()
-    .min(3, '用户名至少 3 个字符')
-    .max(32, '用户名最长 32 个字符')
-    .regex(/^[a-zA-Z0-9_]+$/, '用户名只能包含字母、数字和下划线'),
-  nickname: z.string().trim().min(1, '请输入昵称').max(64, '昵称最长 64 个字符'),
+	username: z
+		.string()
+		.trim()
+		.min(3, '用户名至少 3 个字符')
+		.max(32, '用户名最长 32 个字符')
+		.regex(/^[a-zA-Z0-9_]+$/, '用户名只能包含字母、数字和下划线'),
+	nickname: z.string().trim().min(1, '请输入昵称').max(64, '昵称最长 64 个字符')
 });
 
 export type OnboardingInput = z.infer<typeof onboardingSchema>;
@@ -62,20 +63,22 @@ git commit -m "feat(onboarding): add onboarding Zod schema"
 ## Task 2: Layout server — detection, form init, and action
 
 **Files:**
+
 - Modify: `src/routes/(app)/+layout.server.ts`
 
 Current file (11 lines):
+
 ```ts
 import { redirect } from '@sveltejs/kit';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = ({ locals, url, cookies }) => {
-  if (!locals.user) {
-    const redirectTo = encodeURIComponent(url.pathname + url.search);
-    throw redirect(303, `/app/authorize?redirect_to=${redirectTo}`);
-  }
-  const theme = (cookies.get('theme') as 'dark' | 'light') ?? 'dark';
-  return { user: locals.user, theme };
+	if (!locals.user) {
+		const redirectTo = encodeURIComponent(url.pathname + url.search);
+		throw redirect(303, `/app/authorize?redirect_to=${redirectTo}`);
+	}
+	const theme = (cookies.get('theme') as 'dark' | 'light') ?? 'dark';
+	return { user: locals.user, theme };
 };
 ```
 
@@ -95,30 +98,30 @@ import type { LayoutServerLoad, Actions } from './$types';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const load: LayoutServerLoad = async ({ locals, url, cookies }) => {
-  if (!locals.user) {
-    const redirectTo = encodeURIComponent(url.pathname + url.search);
-    throw redirect(303, `/app/authorize?redirect_to=${redirectTo}`);
-  }
-  const theme = (cookies.get('theme') as 'dark' | 'light') ?? 'dark';
-  const needsOnboarding = UUID_RE.test(locals.user.username);
-  const onboardingForm = await superValidate(zod(onboardingSchema));
-  return { user: locals.user, theme, needsOnboarding, onboardingForm };
+	if (!locals.user) {
+		const redirectTo = encodeURIComponent(url.pathname + url.search);
+		throw redirect(303, `/app/authorize?redirect_to=${redirectTo}`);
+	}
+	const theme = (cookies.get('theme') as 'dark' | 'light') ?? 'dark';
+	const needsOnboarding = UUID_RE.test(locals.user.username);
+	const onboardingForm = await superValidate(zod(onboardingSchema));
+	return { user: locals.user, theme, needsOnboarding, onboardingForm };
 };
 
 export const actions: Actions = {
-  completeProfile: async (event) => {
-    const onboardingForm = await superValidate(event.request, zod(onboardingSchema));
-    if (!onboardingForm.valid) return fail(400, { onboardingForm });
-    const api = createApiClient(event);
-    const result = await callSdk(() =>
-      patchUserUpdate({
-        client: api,
-        body: { username: onboardingForm.data.username, nickname: onboardingForm.data.nickname }
-      })
-    );
-    if (isErr(result)) return setError(onboardingForm, '', unwrapErr(result).message);
-    return { onboardingForm };
-  }
+	completeProfile: async (event) => {
+		const onboardingForm = await superValidate(event.request, zod(onboardingSchema));
+		if (!onboardingForm.valid) return fail(400, { onboardingForm });
+		const api = createApiClient(event);
+		const result = await callSdk(() =>
+			patchUserUpdate({
+				client: api,
+				body: { username: onboardingForm.data.username, nickname: onboardingForm.data.nickname }
+			})
+		);
+		if (isErr(result)) return setError(onboardingForm, '', unwrapErr(result).message);
+		return { onboardingForm };
+	}
 };
 ```
 
@@ -139,110 +142,110 @@ git commit -m "feat(onboarding): detect UUID username and add completeProfile la
 ## Task 3: OnboardingDialog component
 
 **Files:**
+
 - Create: `src/lib/components/OnboardingDialog.svelte`
 
 - [ ] **Step 1: Create the component**
 
 ```svelte
 <script lang="ts">
-  import { untrack } from 'svelte';
-  import { invalidateAll } from '$app/navigation';
-  import { superForm } from 'sveltekit-superforms';
-  import { zod } from 'sveltekit-superforms/adapters';
-  import { Dialog } from 'bits-ui';
-  import type { SuperValidated } from 'sveltekit-superforms';
-  import { onboardingSchema } from '$lib/schemas/onboarding';
+	import { untrack } from 'svelte';
+	import { invalidateAll } from '$app/navigation';
+	import { superForm } from 'sveltekit-superforms';
+	import { zod } from 'sveltekit-superforms/adapters';
+	import { Dialog } from 'bits-ui';
+	import type { SuperValidated } from 'sveltekit-superforms';
+	import { onboardingSchema } from '$lib/schemas/onboarding';
 
-  let {
-    needsOnboarding,
-    onboardingForm
-  }: {
-    needsOnboarding: boolean;
-    onboardingForm: SuperValidated<typeof onboardingSchema>;
-  } = $props();
+	let {
+		needsOnboarding,
+		onboardingForm
+	}: {
+		needsOnboarding: boolean;
+		onboardingForm: SuperValidated<typeof onboardingSchema>;
+	} = $props();
 
-  const {
-    form,
-    errors,
-    enhance,
-    submitting
-  } = untrack(() =>
-    superForm(onboardingForm, {
-      dataType: 'form',
-      validators: zod(onboardingSchema),
-      onResult: ({ result }) => {
-        if (result.type === 'success') {
-          invalidateAll();
-        }
-      }
-    })
-  );
+	const { form, errors, enhance, submitting } = untrack(() =>
+		superForm(onboardingForm, {
+			dataType: 'form',
+			validators: zod(onboardingSchema),
+			onResult: ({ result }) => {
+				if (result.type === 'success') {
+					invalidateAll();
+				}
+			}
+		})
+	);
 </script>
 
 <Dialog.Root open={needsOnboarding}>
-  <Dialog.Portal>
-    <Dialog.Overlay class="fixed inset-0 z-50 bg-black/50" />
-    <Dialog.Content class="modal-open modal">
-      <div class="modal-box">
-        <Dialog.Title class="text-lg font-bold">完善个人资料</Dialog.Title>
-        <p class="mt-1 text-sm text-base-content/50">请在继续使用前设置您的用户名和昵称。</p>
+	<Dialog.Portal>
+		<Dialog.Overlay class="fixed inset-0 z-50 bg-black/50" />
+		<Dialog.Content class="modal-open modal">
+			<div class="modal-box">
+				<Dialog.Title class="text-lg font-bold">完善个人资料</Dialog.Title>
+				<p class="mt-1 text-sm text-base-content/50">请在继续使用前设置您的用户名和昵称。</p>
 
-        <form method="POST" action="?/completeProfile" use:enhance class="mt-4 flex flex-col gap-4">
-          {#if $errors._errors?.[0]}
-            <div class="alert alert-soft alert-error text-sm">{$errors._errors[0]}</div>
-          {/if}
+				<form method="POST" action="?/completeProfile" use:enhance class="mt-4 flex flex-col gap-4">
+					{#if $errors._errors?.[0]}
+						<div class="alert alert-soft text-sm alert-error">{$errors._errors[0]}</div>
+					{/if}
 
-          <fieldset class="fieldset">
-            <legend class="fieldset-legend">用户名 *</legend>
-            <label class="input w-full" class:input-error={$errors.username}>
-              <span class="opacity-40">@</span>
-              <input
-                type="text"
-                name="username"
-                class="grow"
-                placeholder="alice_chen"
-                bind:value={$form.username}
-                disabled={$submitting}
-              />
-            </label>
-            {#if $errors.username}
-              <p class="fieldset-label text-error">{$errors.username}</p>
-            {:else}
-              <p class="fieldset-label font-mono text-[0.72rem] opacity-40">3–32 字符，仅限字母 / 数字 / 下划线</p>
-            {/if}
-          </fieldset>
+					<fieldset class="fieldset">
+						<legend class="fieldset-legend">用户名 *</legend>
+						<label class="input w-full" class:input-error={$errors.username}>
+							<span class="opacity-40">@</span>
+							<input
+								type="text"
+								name="username"
+								class="grow"
+								placeholder="alice_chen"
+								bind:value={$form.username}
+								disabled={$submitting}
+							/>
+						</label>
+						{#if $errors.username}
+							<p class="fieldset-label text-error">{$errors.username}</p>
+						{:else}
+							<p class="fieldset-label font-mono text-[0.72rem] opacity-40">
+								3–32 字符，仅限字母 / 数字 / 下划线
+							</p>
+						{/if}
+					</fieldset>
 
-          <fieldset class="fieldset">
-            <legend class="fieldset-legend">昵称 *</legend>
-            <label class="input w-full" class:input-error={$errors.nickname}>
-              <input
-                type="text"
-                name="nickname"
-                class="grow"
-                placeholder="Alice"
-                bind:value={$form.nickname}
-                disabled={$submitting}
-              />
-            </label>
-            {#if $errors.nickname}
-              <p class="fieldset-label text-error">{$errors.nickname}</p>
-            {:else}
-              <p class="fieldset-label font-mono text-[0.72rem] opacity-40">最多 64 字符，显示为您的展示名称</p>
-            {/if}
-          </fieldset>
+					<fieldset class="fieldset">
+						<legend class="fieldset-legend">昵称 *</legend>
+						<label class="input w-full" class:input-error={$errors.nickname}>
+							<input
+								type="text"
+								name="nickname"
+								class="grow"
+								placeholder="Alice"
+								bind:value={$form.nickname}
+								disabled={$submitting}
+							/>
+						</label>
+						{#if $errors.nickname}
+							<p class="fieldset-label text-error">{$errors.nickname}</p>
+						{:else}
+							<p class="fieldset-label font-mono text-[0.72rem] opacity-40">
+								最多 64 字符，显示为您的展示名称
+							</p>
+						{/if}
+					</fieldset>
 
-          <div class="modal-action mt-2">
-            <button type="submit" class="btn btn-block btn-primary" disabled={$submitting}>
-              {#if $submitting}
-                <span class="loading loading-sm loading-spinner"></span>
-              {/if}
-              保存并继续
-            </button>
-          </div>
-        </form>
-      </div>
-    </Dialog.Content>
-  </Dialog.Portal>
+					<div class="modal-action mt-2">
+						<button type="submit" class="btn btn-block btn-primary" disabled={$submitting}>
+							{#if $submitting}
+								<span class="loading loading-sm loading-spinner"></span>
+							{/if}
+							保存并继续
+						</button>
+					</div>
+				</form>
+			</div>
+		</Dialog.Content>
+	</Dialog.Portal>
 </Dialog.Root>
 ```
 
@@ -256,6 +259,7 @@ Expected: no errors
 ## Task 4: Wire component into app layout
 
 **Files:**
+
 - Modify: `src/routes/(app)/+layout.svelte`
 
 - [ ] **Step 1: Add import at the top of the `<script>` block**
@@ -270,23 +274,23 @@ The full import block should look like:
 
 ```svelte
 <script lang="ts">
-  import { page } from '$app/state';
-  import { resolve, base } from '$app/paths';
-  import { mainNav, secondaryNav } from '$lib/nav';
-  import {
-    BarChart2,
-    Menu,
-    LogOut,
-    QrCode,
-    User,
-    Settings,
-    Users,
-    Sun,
-    Moon
-  } from '@lucide/svelte';
-  import OnboardingDialog from '$lib/components/OnboardingDialog.svelte';
-  let { data, children } = $props();
-  // ... rest unchanged
+	import { page } from '$app/state';
+	import { resolve, base } from '$app/paths';
+	import { mainNav, secondaryNav } from '$lib/nav';
+	import {
+		BarChart2,
+		Menu,
+		LogOut,
+		QrCode,
+		User,
+		Settings,
+		Users,
+		Sun,
+		Moon
+	} from '@lucide/svelte';
+	import OnboardingDialog from '$lib/components/OnboardingDialog.svelte';
+	let { data, children } = $props();
+	// ... rest unchanged
 </script>
 ```
 
@@ -323,9 +327,11 @@ git commit -m "feat(onboarding): add OnboardingDialog component and wire into ap
 ## Task 5: E2E tests
 
 **Files:**
+
 - Create: `tests/e2e/onboarding.spec.ts`
 
 Three tests:
+
 1. Dialog appears when username is a UUID
 2. Successful submit closes the dialog
 3. Backend error (username taken) shows the error alert and keeps dialog open
@@ -341,89 +347,89 @@ import { mock } from './helpers/mock';
 const UUID_USERNAME = '550e8400-e29b-41d4-a716-446655440000';
 
 const emptyEventList = {
-  status: 200,
-  body: { status: 200, data: { items: [] } }
+	status: 200,
+	body: { status: 200, data: { items: [] } }
 };
 
 test('dialog appears for UUID username and is not dismissable', async ({ page, loggedInUser }) => {
-  void loggedInUser;
-  // Override user/info AFTER fixture runs (last writer wins)
-  await mock.override('GET', '/user/info', {
-    status: 200,
-    body: { status: 200, data: { ...loggedInUser, username: UUID_USERNAME } }
-  });
-  await mock.override('GET', '/event/list', emptyEventList);
+	void loggedInUser;
+	// Override user/info AFTER fixture runs (last writer wins)
+	await mock.override('GET', '/user/info', {
+		status: 200,
+		body: { status: 200, data: { ...loggedInUser, username: UUID_USERNAME } }
+	});
+	await mock.override('GET', '/event/list', emptyEventList);
 
-  await page.goto('/app/');
-  await page.waitForLoadState('networkidle');
+	await page.goto('/app/');
+	await page.waitForLoadState('networkidle');
 
-  // Dialog is visible
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByText('完善个人资料')).toBeVisible();
+	// Dialog is visible
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await expect(page.getByText('完善个人资料')).toBeVisible();
 
-  // Pressing Escape does not close it (non-dismissable)
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toBeVisible();
+	// Pressing Escape does not close it (non-dismissable)
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('dialog')).toBeVisible();
 });
 
 test('successful submit closes the dialog', async ({ page, loggedInUser }) => {
-  void loggedInUser;
-  await mock.override('GET', '/user/info', {
-    status: 200,
-    body: { status: 200, data: { ...loggedInUser, username: UUID_USERNAME } }
-  });
-  await mock.override('GET', '/event/list', emptyEventList);
+	void loggedInUser;
+	await mock.override('GET', '/user/info', {
+		status: 200,
+		body: { status: 200, data: { ...loggedInUser, username: UUID_USERNAME } }
+	});
+	await mock.override('GET', '/event/list', emptyEventList);
 
-  await page.goto('/app/');
-  await page.waitForLoadState('networkidle');
-  await expect(page.getByRole('dialog')).toBeVisible();
+	await page.goto('/app/');
+	await page.waitForLoadState('networkidle');
+	await expect(page.getByRole('dialog')).toBeVisible();
 
-  // Register success responses before submitting
-  await mock.override('PATCH', '/user/update', { status: 200, body: { status: 200 } });
-  await mock.override('GET', '/user/info', {
-    status: 200,
-    body: { status: 200, data: { ...loggedInUser, username: 'alice_real', nickname: 'Alice Real' } }
-  });
+	// Register success responses before submitting
+	await mock.override('PATCH', '/user/update', { status: 200, body: { status: 200 } });
+	await mock.override('GET', '/user/info', {
+		status: 200,
+		body: { status: 200, data: { ...loggedInUser, username: 'alice_real', nickname: 'Alice Real' } }
+	});
 
-  const dialog = page.getByRole('dialog');
-  await dialog.locator('input[name="username"]').fill('alice_real');
-  await dialog.locator('input[name="nickname"]').fill('Alice Real');
-  await page.getByRole('button', { name: /保存并继续/i }).click();
+	const dialog = page.getByRole('dialog');
+	await dialog.locator('input[name="username"]').fill('alice_real');
+	await dialog.locator('input[name="nickname"]').fill('Alice Real');
+	await page.getByRole('button', { name: /保存并继续/i }).click();
 
-  await expect(page.getByRole('dialog')).not.toBeVisible();
+	await expect(page.getByRole('dialog')).not.toBeVisible();
 
-  // Verify PATCH body
-  const patches = await mock.requests({ method: 'PATCH', path: '/user/update' });
-  expect(patches).toHaveLength(1);
-  expect(patches[0].body).toMatchObject({ username: 'alice_real', nickname: 'Alice Real' });
+	// Verify PATCH body
+	const patches = await mock.requests({ method: 'PATCH', path: '/user/update' });
+	expect(patches).toHaveLength(1);
+	expect(patches[0].body).toMatchObject({ username: 'alice_real', nickname: 'Alice Real' });
 });
 
 test('backend error shows alert and keeps dialog open', async ({ page, loggedInUser }) => {
-  void loggedInUser;
-  await mock.override('GET', '/user/info', {
-    status: 200,
-    body: { status: 200, data: { ...loggedInUser, username: UUID_USERNAME } }
-  });
-  await mock.override('GET', '/event/list', emptyEventList);
+	void loggedInUser;
+	await mock.override('GET', '/user/info', {
+		status: 200,
+		body: { status: 200, data: { ...loggedInUser, username: UUID_USERNAME } }
+	});
+	await mock.override('GET', '/event/list', emptyEventList);
 
-  await page.goto('/app/');
-  await page.waitForLoadState('networkidle');
-  await expect(page.getByRole('dialog')).toBeVisible();
+	await page.goto('/app/');
+	await page.waitForLoadState('networkidle');
+	await expect(page.getByRole('dialog')).toBeVisible();
 
-  await mock.override('PATCH', '/user/update', {
-    status: 409,
-    body: { status: 409, msg: '用户名已被使用' }
-  });
+	await mock.override('PATCH', '/user/update', {
+		status: 409,
+		body: { status: 409, msg: '用户名已被使用' }
+	});
 
-  const dialog = page.getByRole('dialog');
-  await dialog.locator('input[name="username"]').fill('taken_name');
-  await dialog.locator('input[name="nickname"]').fill('Alice');
-  await page.getByRole('button', { name: /保存并继续/i }).click();
+	const dialog = page.getByRole('dialog');
+	await dialog.locator('input[name="username"]').fill('taken_name');
+	await dialog.locator('input[name="nickname"]').fill('Alice');
+	await page.getByRole('button', { name: /保存并继续/i }).click();
 
-  // Error alert is shown
-  await expect(page.getByText('用户名已被使用')).toBeVisible();
-  // Dialog remains open
-  await expect(page.getByRole('dialog')).toBeVisible();
+	// Error alert is shown
+	await expect(page.getByText('用户名已被使用')).toBeVisible();
+	// Dialog remains open
+	await expect(page.getByRole('dialog')).toBeVisible();
 });
 ```
 

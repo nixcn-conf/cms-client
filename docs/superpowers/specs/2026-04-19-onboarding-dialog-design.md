@@ -32,8 +32,12 @@ New file `src/lib/schemas/onboarding.ts`:
 
 ```ts
 export const onboardingSchema = z.object({
-  username: z.string().min(3).max(32).regex(/^[a-zA-Z0-9_]+$/, 'Only letters, numbers, and underscores'),
-  nickname: z.string().min(1).max(64),
+	username: z
+		.string()
+		.min(3)
+		.max(32)
+		.regex(/^[a-zA-Z0-9_]+$/, 'Only letters, numbers, and underscores'),
+	nickname: z.string().min(1).max(64)
 });
 ```
 
@@ -45,16 +49,19 @@ Both fields are required. Username rules are identical to `profileSchema`; nickn
 
 ```ts
 export const actions = {
-  completeProfile: async (event) => {
-    const form = await superValidate(event.request, zod(onboardingSchema));
-    if (!form.valid) return fail(400, { form });
-    const api = createApiClient(event);
-    const result = await callSdk(() =>
-      patchUserUpdate({ client: api, body: { username: form.data.username, nickname: form.data.nickname } })
-    );
-    if (isErr(result)) return setError(form, '', unwrapErr(result).message);
-    return { form };
-  },
+	completeProfile: async (event) => {
+		const form = await superValidate(event.request, zod(onboardingSchema));
+		if (!form.valid) return fail(400, { form });
+		const api = createApiClient(event);
+		const result = await callSdk(() =>
+			patchUserUpdate({
+				client: api,
+				body: { username: form.data.username, nickname: form.data.nickname }
+			})
+		);
+		if (isErr(result)) return setError(form, '', unwrapErr(result).message);
+		return { form };
+	}
 };
 ```
 
@@ -80,6 +87,7 @@ Subtitle: 请在继续使用前设置您的用户名和昵称。
 Submit button: **保存并继续** (full-width `btn btn-primary`)
 
 Field hints (monospace, muted):
+
 - Username: `3–32 字符，仅限字母 / 数字 / 下划线`
 - Nickname: `最多 64 字符，显示为您的展示名称`
 
@@ -87,16 +95,17 @@ No close button, no skip affordance.
 
 ## Error handling
 
-| Scenario | Handling |
-|---|---|
-| Client-side validation failure | superforms inline field errors, form stays open |
-| Backend 400 (username taken / invalid) | `setError(form, '', message)` → `alert-soft alert-error` above fields |
-| Network error | same as backend error — message prefixed `网络错误:` by `normalizeSdkError` |
-| Unexpected 500 | same path, generic message |
+| Scenario                               | Handling                                                                    |
+| -------------------------------------- | --------------------------------------------------------------------------- |
+| Client-side validation failure         | superforms inline field errors, form stays open                             |
+| Backend 400 (username taken / invalid) | `setError(form, '', message)` → `alert-soft alert-error` above fields       |
+| Network error                          | same as backend error — message prefixed `网络错误:` by `normalizeSdkError` |
+| Unexpected 500                         | same path, generic message                                                  |
 
 ## Testing
 
 E2E test in `tests/e2e/onboarding.spec.ts`:
+
 - Uses `loggedInUser` fixture, then overrides `GET /user/info` to return a UUID `username` (overrides the fixture's default real-username response)
 - Verifies dialog is present and fields are required
 - Overrides `PATCH /user/update` → 200; asserts dialog closes and page remains usable
