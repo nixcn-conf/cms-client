@@ -74,20 +74,20 @@ describe('getJwtIat', () => {
 });
 
 describe('isTokenAboutToExpire', () => {
-	// Token lifetime = 15s, buffer = 5s → refresh window starts at iat+10s
+	// Token lifetime = 300s, buffer = 30s → refresh window starts at iat+270s
 
-	it('returns false when the token has more than 5s remaining', () => {
-		// nowMs = (1000 + 9) * 1000 → 9s elapsed, 6s left
-		expect(isTokenAboutToExpire(JWT_IAT_1000, (1000 + 9) * 1000)).toBe(false);
+	it('returns false when the token has more than 30s remaining', () => {
+		// nowMs = (1000 + 269) * 1000 → 269s elapsed, 31s left
+		expect(isTokenAboutToExpire(JWT_IAT_1000, (1000 + 269) * 1000)).toBe(false);
 	});
 
 	it('returns true when exactly at the refresh threshold', () => {
-		// nowMs = (1000 + 10) * 1000 → 10s elapsed, 5s left — at threshold
-		expect(isTokenAboutToExpire(JWT_IAT_1000, (1000 + 10) * 1000)).toBe(true);
+		// nowMs = (1000 + 270) * 1000 → 270s elapsed, 30s left — at threshold
+		expect(isTokenAboutToExpire(JWT_IAT_1000, (1000 + 270) * 1000)).toBe(true);
 	});
 
 	it('returns true when the token has already expired', () => {
-		expect(isTokenAboutToExpire(JWT_IAT_1000, (1000 + 20) * 1000)).toBe(true);
+		expect(isTokenAboutToExpire(JWT_IAT_1000, (1000 + 310) * 1000)).toBe(true);
 	});
 });
 

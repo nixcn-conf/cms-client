@@ -25,10 +25,10 @@ export function setOAuthStateCookie(cookies: Cookies, state: string) {
 }
 
 // Access token lifetime must match the backend's JWT exp claim.
-const ACCESS_TOKEN_LIFETIME_S = 15;
+const ACCESS_TOKEN_LIFETIME_S = 300;
 // Refresh proactively when ≤ this many seconds remain, so concurrent requests
 // share one single-flight refresh call rather than racing on a near-expired token.
-const PROACTIVE_REFRESH_BUFFER_S = 5;
+const PROACTIVE_REFRESH_BUFFER_S = 30;
 
 /**
  * Decodes iat (issued-at, seconds) from a JWT payload without verifying the signature.
