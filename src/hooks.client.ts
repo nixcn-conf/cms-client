@@ -17,7 +17,7 @@ Sentry.init({
 		// Cloudflare injects /cdn-cgi/ scripts for email obfuscation. These scripts
 		// occasionally throw when removing themselves from the DOM — pure third-party noise.
 		const frames = event.exception?.values?.flatMap((v) => v.stacktrace?.frames ?? []) ?? [];
-		if (frames.length > 0 && frames.every((f) => f.filename?.startsWith('/cdn-cgi/'))) {
+		if (frames.length > 0 && frames.every((f) => f.filename?.includes('/cdn-cgi/'))) {
 			return null;
 		}
 		return event;
