@@ -72,7 +72,11 @@
 				{/if}
 
 				<div class="card-actions">
-					<button type="submit" class="btn btn-block btn-primary" disabled={$submitting || (!dev && !verified)}>
+					<button
+						type="submit"
+						class="btn btn-block btn-primary"
+						disabled={$submitting || (!dev && !verified)}
+					>
 						{#if $submitting}
 							<span class="loading loading-sm loading-spinner"></span>
 							发送中...

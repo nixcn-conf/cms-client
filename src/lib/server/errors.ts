@@ -1,4 +1,4 @@
-import { error } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import {
 	createErr,
 	createOk,
@@ -72,6 +72,9 @@ export async function loadSdk<T>(
 	const result = await callSdk(fn);
 	if (isErr(result)) {
 		const e = unwrapErr(result);
+		// 401 means the session expired and the refresh couldn't recover it.
+		// Redirect to login rather than showing an error page.
+		if (e.status === 401) throw redirect(303, '/app/authorize');
 		throw error(e.status || 500, e.message || fallback);
 	}
 	return unwrapOk(result);

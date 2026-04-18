@@ -12,7 +12,16 @@ Sentry.init({
 	],
 	replaysSessionSampleRate: 0.1,
 	replaysOnErrorSampleRate: 1.0,
-	enableLogs: true
+	enableLogs: true,
+	beforeSend(event) {
+		// Cloudflare injects /cdn-cgi/ scripts for email obfuscation. These scripts
+		// occasionally throw when removing themselves from the DOM — pure third-party noise.
+		const frames = event.exception?.values?.flatMap((v) => v.stacktrace?.frames ?? []) ?? [];
+		if (frames.length > 0 && frames.every((f) => f.filename?.startsWith('/cdn-cgi/'))) {
+			return null;
+		}
+		return event;
+	}
 });
 
 export const handleError = Sentry.handleErrorWithSentry();
