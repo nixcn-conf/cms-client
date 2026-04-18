@@ -251,7 +251,7 @@
 						<MarkdownEditor
 							name="bio"
 							bind:value={$formStore.bio}
-							placeholder="支持 Markdown 格式，最多 500 字"
+							placeholder="支持 Markdown 格式"
 						/>
 						{#if $errorsStore?.bio}
 							<p class="font-mono text-xs tracking-wider text-error">{$errorsStore.bio}</p>
