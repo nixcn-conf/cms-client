@@ -1,9 +1,0 @@
-:3000 {
-    root * /srv
-    encode zstd gzip
-
-    handle_path /app/* {
-        try_files {path} /index.html
-        file_server
-    }
-}
