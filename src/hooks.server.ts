@@ -18,5 +18,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 		}
 	}
 
-	return resolve(event);
+	const theme = (event.cookies.get('theme') as 'dark' | 'light') ?? 'dark';
+	return resolve(event, {
+		transformPageChunk({ html }) {
+			return html.replace('data-theme="dark"', `data-theme="${theme}"`);
+		}
+	});
 };

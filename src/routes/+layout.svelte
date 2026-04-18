@@ -15,7 +15,6 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<meta name="color-scheme" content="dark" />
 </svelte:head>
 
 {@render children()}
