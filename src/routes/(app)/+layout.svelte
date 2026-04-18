@@ -184,6 +184,8 @@
 		</aside>
 	</div>
 
+	<!-- LayoutData.onboardingForm is SuperValidated<Record<string,unknown>> due to the
+	     ZodObjectType cast in +layout.server.ts — re-assert the concrete shape here. -->
 	<OnboardingDialog
 		needsOnboarding={data.needsOnboarding}
 		onboardingForm={data.onboardingForm as unknown as SuperValidated<OnboardingInput>}
