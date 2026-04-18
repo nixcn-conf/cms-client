@@ -67,7 +67,7 @@
 							<p class="fieldset-label text-error">{$errors.username}</p>
 						{:else}
 							<p class="fieldset-label font-mono text-[0.72rem] opacity-40">
-								3–32 字符，仅限字母 / 数字 / 下划线
+								5–255 字符，仅限字母 / 数字 / 下划线
 							</p>
 						{/if}
 					</fieldset>
@@ -88,7 +88,7 @@
 							<p class="fieldset-label text-error">{$errors.nickname}</p>
 						{:else}
 							<p class="fieldset-label font-mono text-[0.72rem] opacity-40">
-								最多 64 字符，显示为您的展示名称
+								最多 24 字符，显示为您的展示名称
 							</p>
 						{/if}
 					</fieldset>
