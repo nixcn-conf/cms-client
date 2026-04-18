@@ -117,7 +117,7 @@ test('attendee sees "立即签到" button during ongoing event', async ({ page, 
 		eventListResponse([mkEvent({ start_time: start, end_time: end })])
 	);
 	await page.goto('/app/');
-	await expect(page.getByRole('link', { name: /立即签到/ })).toBeVisible();
+	await expect(page.getByRole('button', { name: /立即签到/ })).toBeVisible();
 });
 
 test('"立即签到" button is hidden when already checked in', async ({ page, loggedInUser }) => {
@@ -130,7 +130,7 @@ test('"立即签到" button is hidden when already checked in', async ({ page, l
 		eventListResponse([mkEvent({ start_time: start, end_time: end, is_checked_in: true })])
 	);
 	await page.goto('/app/');
-	await expect(page.getByRole('link', { name: /立即签到/ })).toHaveCount(0);
+	await expect(page.getByRole('button', { name: /立即签到/ })).toHaveCount(0);
 });
 
 test('"立即签到" button is hidden for an upcoming (not yet started) event', async ({
@@ -146,7 +146,7 @@ test('"立即签到" button is hidden for an upcoming (not yet started) event', 
 		eventListResponse([mkEvent({ start_time: start, end_time: end })])
 	);
 	await page.goto('/app/');
-	await expect(page.getByRole('link', { name: /立即签到/ })).toHaveCount(0);
+	await expect(page.getByRole('button', { name: /立即签到/ })).toHaveCount(0);
 });
 
 // ── Upcoming schedule ────────────────────────────────────────────────────────
