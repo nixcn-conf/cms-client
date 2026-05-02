@@ -4,7 +4,7 @@ import { sentrySvelteKit } from '@sentry/sveltekit';
 import { defineConfig } from 'vite';
 
 const isTest = process.env.NODE_ENV === 'test';
-const apiTarget = isTest ? 'http://localhost:4010' : 'http://10.0.0.10:8000';
+const apiTarget = isTest ? 'http://localhost:4010' : 'https://test.nix.org.cn';
 
 export default defineConfig({
 	plugins: [
