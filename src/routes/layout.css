@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
-@plugin 'daisyui';
+@plugin 'daisyui' {
+	themes: false;
+}
 
 @theme {
 	--font-display: 'IBM Plex Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
@@ -12,7 +14,7 @@
 	name: 'dark';
 	default: true;
 	prefersdark: true;
-	color-scheme: 'dark';
+	color-scheme: dark;
 	--color-base-100: oklch(25.33% 0.016 252.42);
 	--color-base-200: oklch(23.26% 0.014 253.1);
 	--color-base-300: oklch(21.15% 0.012 254.09);
@@ -45,12 +47,13 @@
 
 @plugin 'daisyui/theme' {
 	name: 'light';
-	color-scheme: 'light';
+	color-scheme: light;
+	prefersdark: false;
 	--color-base-100: oklch(97% 0.008 252);
 	--color-base-200: oklch(93% 0.012 253);
 	--color-base-300: oklch(88% 0.015 253);
 	--color-base-content: oklch(14% 0.02 252);
-	--color-primary: oklch(0.5502 0.1193 263.8209);
+	--color-primary: oklch(0.5774 0.1248 263.38);
 	--color-primary-content: oklch(0.9816 0.0017 247.839);
 	--color-secondary: oklch(0.7499 0.0898 239.3977);
 	--color-secondary-content: oklch(0.2621 0.0095 248.1897);
