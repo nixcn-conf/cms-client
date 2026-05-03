@@ -2,6 +2,7 @@
 	import { untrack } from 'svelte';
 	import { invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import dayjs from '$lib/dayjs';
 	import { superForm } from 'sveltekit-superforms';
 	import { Dialog } from 'bits-ui';
 	import { Pencil, X, Clock, Check } from '@lucide/svelte';
@@ -238,8 +239,8 @@
 							{/if}
 							{#if item.status === 'approved' && item.start_time && !item.start_time.startsWith('0001')}
 								<p class="font-mono text-xs text-base-content/40">
-									{item.start_time.slice(0, 16).replace('T', ' ')} —
-									{item.end_time ? item.end_time.slice(0, 16).replace('T', ' ') : '?'}
+									{dayjs.utc(item.start_time).format('MM-DD HH:mm')} —
+									{item.end_time ? dayjs.utc(item.end_time).format('HH:mm') : '?'}
 								</p>
 							{/if}
 						</div>
