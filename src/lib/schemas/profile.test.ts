@@ -34,7 +34,15 @@ describe('profileSchema', () => {
 		expect(result.success).toBe(false);
 	});
 
-	test('rejects nickname longer than 24 chars', () => {
+	test('accepts nickname of exactly 24 runes', () => {
+		const result = profileSchema.safeParse({
+			username: 'alice',
+			nickname: '中'.repeat(24)
+		});
+		expect(result.success).toBe(true);
+	});
+
+	test('rejects nickname longer than 24 runes', () => {
 		const result = profileSchema.safeParse({
 			username: 'alice',
 			nickname: 'a'.repeat(25)
@@ -42,10 +50,26 @@ describe('profileSchema', () => {
 		expect(result.success).toBe(false);
 	});
 
-	test('rejects subtitle longer than 128 chars', () => {
+	test('accepts subtitle of exactly 32 runes', () => {
 		const result = profileSchema.safeParse({
 			username: 'alice',
-			subtitle: 'a'.repeat(129)
+			subtitle: '中'.repeat(32)
+		});
+		expect(result.success).toBe(true);
+	});
+
+	test('rejects subtitle longer than 32 runes', () => {
+		const result = profileSchema.safeParse({
+			username: 'alice',
+			subtitle: 'a'.repeat(33)
+		});
+		expect(result.success).toBe(false);
+	});
+
+	test('rejects subtitle longer than 32 runes (emoji)', () => {
+		const result = profileSchema.safeParse({
+			username: 'alice',
+			subtitle: '😀'.repeat(33)
 		});
 		expect(result.success).toBe(false);
 	});

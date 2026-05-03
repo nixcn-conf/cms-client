@@ -150,7 +150,6 @@
 									class="grow"
 									name="nickname"
 									bind:value={$formStore.nickname}
-									maxlength="24"
 								/>
 							</label>
 							{#if $errorsStore.nickname}
@@ -166,7 +165,6 @@
 									class="grow"
 									name="subtitle"
 									bind:value={$formStore.subtitle}
-									maxlength="128"
 								/>
 							</label>
 							{#if $errorsStore.subtitle}
