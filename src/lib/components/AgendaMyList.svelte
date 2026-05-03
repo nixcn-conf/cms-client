@@ -1,5 +1,5 @@
 <script lang="ts">
-	import dayjs from 'dayjs';
+	import dayjs from '$lib/dayjs';
 	import { Dialog } from 'bits-ui';
 	import type { SuperValidated } from 'sveltekit-superforms';
 	import type { DataAgenda } from '$lib/api';
@@ -77,7 +77,7 @@
 						<!-- Time range — only for approved + scheduled (start_time set) -->
 						{#if agenda.status === 'approved' && agenda.start_time}
 							<p class="mt-0.5 font-mono text-xs text-base-content/40">
-								{dayjs(agenda.start_time).format('MM-DD HH:mm')} – {dayjs(agenda.end_time).format(
+								{dayjs.utc(agenda.start_time).format('MM-DD HH:mm')} – {dayjs.utc(agenda.end_time).format(
 									'HH:mm'
 								)}
 							</p>

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import dayjs from '$lib/dayjs';
 	import type { ServiceEventEventListItems } from '$lib/api';
 
 	let {
@@ -13,14 +14,7 @@
 		([...events, null, null, null] as (ServiceEventEventListItems | null)[]).slice(0, 3)
 	);
 
-	function formatTime(iso: string): string {
-		const d = new Date(iso);
-		const mm = String(d.getMonth() + 1).padStart(2, '0');
-		const dd = String(d.getDate()).padStart(2, '0');
-		const hh = String(d.getHours()).padStart(2, '0');
-		const min = String(d.getMinutes()).padStart(2, '0');
-		return `${mm}-${dd} ${hh}:${min}`;
-	}
+	const fmt = (iso: string) => dayjs.utc(iso).format('MM-DD HH:mm');
 </script>
 
 <div class="card bg-base-300 card-border">
@@ -41,7 +35,7 @@
 							{slot.name}
 						</p>
 						<p class="font-mono text-[0.62rem] text-base-content/40">
-							{formatTime(slot.start_time)} – {formatTime(slot.end_time)}
+							{fmt(slot.start_time)} – {fmt(slot.end_time)}
 						</p>
 						<div class="flex items-center justify-between">
 							<span class="badge badge-soft badge-sm badge-warning">待开始</span>

@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { Dialog } from 'bits-ui';
 	import { CalendarDays, QrCode } from '@lucide/svelte';
+	import dayjs from '$lib/dayjs';
 	import type { CurrentEvent } from '$lib/workbench';
 	import CheckinQrDialog from './CheckinQrDialog.svelte';
 
@@ -11,14 +12,7 @@
 		event: CurrentEvent | null;
 	} = $props();
 
-	function formatTime(iso: string): string {
-		const d = new Date(iso);
-		const mm = String(d.getMonth() + 1).padStart(2, '0');
-		const dd = String(d.getDate()).padStart(2, '0');
-		const hh = String(d.getHours()).padStart(2, '0');
-		const min = String(d.getMinutes()).padStart(2, '0');
-		return `${mm}-${dd} ${hh}:${min}`;
-	}
+	const fmt = (iso: string) => dayjs.utc(iso).format('MM-DD HH:mm');
 </script>
 
 <div class="card relative overflow-hidden bg-base-300 card-border">
@@ -41,13 +35,13 @@
 					<p class="font-mono text-[0.53rem] tracking-[0.12em] text-base-content/25 uppercase">
 						开始
 					</p>
-					<p class="font-mono text-[0.78rem]">{formatTime(event.start_time)}</p>
+					<p class="font-mono text-[0.78rem]">{fmt(event.start_time)}</p>
 				</div>
 				<div>
 					<p class="font-mono text-[0.53rem] tracking-[0.12em] text-base-content/25 uppercase">
 						结束
 					</p>
-					<p class="font-mono text-[0.78rem]">{formatTime(event.end_time)}</p>
+					<p class="font-mono text-[0.78rem]">{fmt(event.end_time)}</p>
 				</div>
 			</div>
 

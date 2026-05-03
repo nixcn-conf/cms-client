@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import dayjs from 'dayjs';
+	import dayjs from '$lib/dayjs';
 	import { ShieldCheck, Ticket } from '@lucide/svelte';
 	import { Dialog } from 'bits-ui';
 	import { untrack } from 'svelte';
@@ -15,8 +15,8 @@
 	const kyc = untrack(() => createKycState(event.event_id));
 	let joinOpen = $state(false);
 
-	const startDate = $derived(dayjs(event.start_time).format('YYYY.MM.DD'));
-	const endDate = $derived(dayjs(event.end_time).format('YYYY.MM.DD'));
+	const startDate = $derived(dayjs.utc(event.start_time).format('YYYY.MM.DD'));
+	const endDate = $derived(dayjs.utc(event.end_time).format('YYYY.MM.DD'));
 	const now = new Date();
 	const isOngoing = $derived(new Date(event.start_time) <= now && now <= new Date(event.end_time));
 

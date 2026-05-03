@@ -1,5 +1,5 @@
 <script lang="ts">
-	import dayjs from 'dayjs';
+	import dayjs from '$lib/dayjs';
 	import type { DataAgendaDoc } from '$lib/api';
 
 	const { items }: { items: Array<DataAgendaDoc & { descriptionHtml: string | null }> } = $props();
@@ -14,10 +14,10 @@
 					<!-- Time column -->
 					<div class="w-16 shrink-0 text-right">
 						<div class="font-mono text-xs text-primary">
-							{dayjs(item.start_time).format('HH:mm')}
+							{dayjs.utc(item.start_time).format('HH:mm')}
 						</div>
 						<div class="font-mono text-xs text-base-content/40">
-							– {dayjs(item.end_time).format('HH:mm')}
+							– {dayjs.utc(item.end_time).format('HH:mm')}
 						</div>
 					</div>
 					<!-- Content column -->
