@@ -23,7 +23,7 @@ Add alongside `agendaItemSchema`:
 
 ```ts
 export const agendaSubmitSchema = agendaItemSchema.extend({
-  estimatedTime: z.coerce.number().int().min(1, '请填写预计时间').max(999, '时间最多 999 分钟')
+	estimatedTime: z.coerce.number().int().min(1, '请填写预计时间').max(999, '时间最多 999 分钟')
 });
 export type AgendaSubmitSchema = typeof agendaSubmitSchema;
 ```
@@ -33,11 +33,12 @@ export type AgendaSubmitSchema = typeof agendaSubmitSchema;
 **File:** `src/routes/(app)/events/[eventId]/+page.server.ts`
 
 `submitAgenda` action:
+
 - Validate with `superValidate(request, zod(agendaSubmitSchema))`
 - After validation, build the full description before base64-encoding:
   ```ts
   const fullDescription = `${fd.description}\n\n预计时间：${fd.estimatedTime} 分钟`;
-  description: Buffer.from(fullDescription).toString('base64')
+  description: Buffer.from(fullDescription).toString('base64');
   ```
 - All other logic (blocking rules, pending limit, API call) is unchanged.
 
@@ -50,12 +51,15 @@ export type AgendaSubmitSchema = typeof agendaSubmitSchema;
 Both submit and edit dialogs receive the same `agendaForm` instance from `load` (via `AgendaMyList`). Since `agendaSubmitSchema` is a superset of `agendaItemSchema`, the single form is initialised with `agendaSubmitSchema`. The `editAgenda` action reads only `agenda_id`/`name`/`description` from raw `FormData` and is unaffected by the extra field.
 
 **`+page.server.ts` (load):**
+
 - `agendaForm` is initialised with `submitSchema` and typed as `SuperValidated<AgendaSubmitFormData>`.
 
 **`AgendaMyList.svelte`:**
+
 - `formData` prop type changes from `SuperValidated<AgendaItemFormData>` to `SuperValidated<AgendaSubmitFormData>`.
 
 **`AgendaDialog.svelte`:**
+
 - `formData` prop type changes from `SuperValidated<AgendaItemFormData>` to `SuperValidated<AgendaSubmitFormData>`.
 - A number input is rendered below the description field, **only when `mode === 'submit'`**:
   - Label: `预计时间（分钟）`

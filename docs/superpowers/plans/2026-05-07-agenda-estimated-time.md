@@ -12,18 +12,19 @@
 
 ## File Map
 
-| File | Change |
-|------|--------|
-| `src/lib/schemas/agenda.ts` | Add `agendaSubmitSchema` + `AgendaSubmitFormData` export |
+| File                                                | Change                                                                      |
+| --------------------------------------------------- | --------------------------------------------------------------------------- |
+| `src/lib/schemas/agenda.ts`                         | Add `agendaSubmitSchema` + `AgendaSubmitFormData` export                    |
 | `src/routes/(app)/events/[eventId]/+page.server.ts` | Import new types; add `submitSchema` cast; update `load` and `submitAgenda` |
-| `src/lib/components/AgendaMyList.svelte` | Widen `formData` prop type |
-| `src/lib/components/AgendaDialog.svelte` | Widen `formData` prop type; add field in submit mode |
+| `src/lib/components/AgendaMyList.svelte`            | Widen `formData` prop type                                                  |
+| `src/lib/components/AgendaDialog.svelte`            | Widen `formData` prop type; add field in submit mode                        |
 
 ---
 
 ### Task 1: Add `agendaSubmitSchema` to the schema file
 
 **Files:**
+
 - Modify: `src/lib/schemas/agenda.ts`
 
 - [ ] **Step 1: Add the submit schema and its type**
@@ -32,11 +33,7 @@
 
   ```ts
   export const agendaSubmitSchema = agendaItemSchema.extend({
-  	estimatedTime: z.coerce
-  		.number()
-  		.int()
-  		.min(1, '请填写预计时间')
-  		.max(999, '时间最多 999 分钟')
+  	estimatedTime: z.coerce.number().int().min(1, '请填写预计时间').max(999, '时间最多 999 分钟')
   });
 
   export type AgendaSubmitFormData = z.infer<typeof agendaSubmitSchema>;
@@ -58,11 +55,7 @@
   export type AgendaItemFormData = z.infer<typeof agendaItemSchema>;
 
   export const agendaSubmitSchema = agendaItemSchema.extend({
-  	estimatedTime: z.coerce
-  		.number()
-  		.int()
-  		.min(1, '请填写预计时间')
-  		.max(999, '时间最多 999 分钟')
+  	estimatedTime: z.coerce.number().int().min(1, '请填写预计时间').max(999, '时间最多 999 分钟')
   });
 
   export type AgendaSubmitFormData = z.infer<typeof agendaSubmitSchema>;
@@ -128,6 +121,7 @@
 ### Task 2: Update the page server to use `agendaSubmitSchema`
 
 **Files:**
+
 - Modify: `src/routes/(app)/events/[eventId]/+page.server.ts`
 
 - [ ] **Step 1: Update imports**
@@ -173,7 +167,9 @@
   Replace with:
 
   ```ts
-  const agendaForm = (await superValidate(zod(submitSchema))) as SuperValidated<AgendaSubmitFormData>;
+  const agendaForm = (await superValidate(
+  	zod(submitSchema)
+  )) as SuperValidated<AgendaSubmitFormData>;
   ```
 
 - [ ] **Step 4: Update `submitAgenda` action to validate and concatenate**
@@ -181,6 +177,7 @@
   Find the `submitAgenda` action (starting around line 145). Replace the validation and description handling:
 
   Current code (lines 146–149):
+
   ```ts
   const raw = await event.request.formData();
   const form = await superValidate(raw, zod(itemSchema));
@@ -189,6 +186,7 @@
   ```
 
   Replace with:
+
   ```ts
   const raw = await event.request.formData();
   const form = await superValidate(raw, zod(submitSchema));
@@ -247,6 +245,7 @@
 ### Task 3: Update component prop types and add the UI field
 
 **Files:**
+
 - Modify: `src/lib/components/AgendaMyList.svelte`
 - Modify: `src/lib/components/AgendaDialog.svelte`
 
@@ -255,19 +254,25 @@
   In `src/lib/components/AgendaMyList.svelte`, replace the import and prop type.
 
   Replace line 6:
+
   ```ts
   import type { AgendaItemFormData } from '$lib/schemas/agenda';
   ```
+
   With:
+
   ```ts
   import type { AgendaSubmitFormData } from '$lib/schemas/agenda';
   ```
 
   Replace in the props destructuring (line 18):
+
   ```ts
   formData: SuperValidated<AgendaItemFormData>;
   ```
+
   With:
+
   ```ts
   formData: SuperValidated<AgendaSubmitFormData>;
   ```
@@ -277,19 +282,25 @@
   In `src/lib/components/AgendaDialog.svelte`:
 
   **2a.** Replace the schema import on line 8:
+
   ```ts
   import type { AgendaItemFormData } from '$lib/schemas/agenda';
   ```
+
   With:
+
   ```ts
   import type { AgendaSubmitFormData } from '$lib/schemas/agenda';
   ```
 
   **2b.** Replace the `formData` prop type in the `$props()` destructuring (line 20):
+
   ```ts
   formData: SuperValidated<AgendaItemFormData>;
   ```
+
   With:
+
   ```ts
   formData: SuperValidated<AgendaSubmitFormData>;
   ```
@@ -387,7 +398,9 @@
 
   			<form method="POST" action={actionUrl} use:enhance class="flex flex-col gap-4">
   				{#if $errors._errors?.[0]}
-  					<div role="alert" class="alert alert-soft text-sm alert-error">{$errors._errors[0]}</div>
+  					<div role="alert" class="alert alert-soft text-sm alert-error">
+  						{$errors._errors[0]}
+  					</div>
   				{/if}
 
   				{#if mode === 'edit' && item}
@@ -428,7 +441,8 @@
 
   				{#if mode === 'submit'}
   					<div class="flex flex-col gap-1">
-  						<label for="agenda-estimated-time" class="text-sm font-medium">预计时间（分钟）</label>
+  						<label for="agenda-estimated-time" class="text-sm font-medium">预计时间（分钟）</label
+  						>
   						<input
   							id="agenda-estimated-time"
   							name="estimatedTime"
