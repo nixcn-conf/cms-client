@@ -3,7 +3,7 @@
 	import { Dialog } from 'bits-ui';
 	import type { SuperValidated } from 'sveltekit-superforms';
 	import type { DataAgenda } from '$lib/api';
-	import type { AgendaItemFormData } from '$lib/schemas/agenda';
+	import type { AgendaSubmitFormData } from '$lib/schemas/agenda';
 	import AgendaDialog from './AgendaDialog.svelte';
 
 	let {
@@ -15,7 +15,7 @@
 		myAgendas: DataAgenda[];
 		eventId: string;
 		canSubmit: boolean;
-		formData: SuperValidated<AgendaItemFormData>;
+		formData: SuperValidated<AgendaSubmitFormData>;
 	} = $props();
 
 	function badgeClass(status: string | undefined): string {

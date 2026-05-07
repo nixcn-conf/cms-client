@@ -5,7 +5,7 @@
 	import { superForm } from 'sveltekit-superforms';
 	import type { SuperValidated } from 'sveltekit-superforms';
 	import { untrack, type Snippet } from 'svelte';
-	import type { AgendaItemFormData } from '$lib/schemas/agenda';
+	import type { AgendaSubmitFormData } from '$lib/schemas/agenda';
 	import type { DataAgenda } from '$lib/api';
 
 	let {
@@ -17,7 +17,7 @@
 	}: {
 		mode: 'submit' | 'edit';
 		eventId: string;
-		formData: SuperValidated<AgendaItemFormData>;
+		formData: SuperValidated<AgendaSubmitFormData>;
 		item?: DataAgenda;
 		children: Snippet;
 	} = $props();
@@ -104,6 +104,24 @@
 						<p class="text-xs text-error">{$errors.description}</p>
 					{/if}
 				</div>
+
+				{#if mode === 'submit'}
+					<div class="flex flex-col gap-1">
+						<label for="agenda-estimated-time" class="text-sm font-medium">预计时间（分钟）</label>
+						<input
+							id="agenda-estimated-time"
+							name="estimatedTime"
+							type="number"
+							min="1"
+							max="999"
+							class="input w-full {$errors.estimatedTime ? 'input-error' : ''}"
+							bind:value={$form.estimatedTime}
+						/>
+						{#if $errors.estimatedTime}
+							<p class="text-xs text-error">{$errors.estimatedTime}</p>
+						{/if}
+					</div>
+				{/if}
 
 				<div class="mt-2 flex justify-end gap-2">
 					<Dialog.Close type="button" class="btn btn-ghost">取消</Dialog.Close>
