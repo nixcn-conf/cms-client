@@ -114,6 +114,8 @@
 							type="number"
 							min="1"
 							max="999"
+							placeholder="30"
+							required
 							class="input w-full {$errors.estimatedTime ? 'input-error' : ''}"
 							bind:value={$form.estimatedTime}
 						/>
