@@ -8,13 +8,24 @@ export const agendaItemSchema = z.object({
 	description: z.string().min(1, '请填写描述')
 });
 
+export type AgendaItemFormData = z.infer<typeof agendaItemSchema>;
+
+export const agendaSubmitSchema = agendaItemSchema.extend({
+	estimatedTime: z.coerce
+		.number()
+		.int()
+		.min(1, '请填写预计时间')
+		.max(999, '时间最多 999 分钟')
+});
+
+export type AgendaSubmitFormData = z.infer<typeof agendaSubmitSchema>;
+
 // Schedule form: set start/end time on an approved agenda item
 export const agendaScheduleSchema = z.object({
 	start_time: z.string().min(1, '请填写开始时间'),
 	end_time: z.string().min(1, '请填写结束时间')
 });
 
-export type AgendaItemFormData = z.infer<typeof agendaItemSchema>;
 export type AgendaScheduleFormData = z.infer<typeof agendaScheduleSchema>;
 
 // Approve form: set start/end time as part of the approval action
