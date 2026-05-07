@@ -14,9 +14,16 @@
 
 	let activeTab = $state<'pending' | 'approved' | 'rejected'>('pending');
 
-	// Derived per-status lists — no DnD, server returns items time-ordered.
 	const pendingItems = $derived(data.items.filter((i) => i.status === 'pending'));
-	const approvedItems = $derived(data.items.filter((i) => i.status === 'approved'));
+	const approvedItems = $derived(
+		data.items
+			.filter((i) => i.status === 'approved')
+			.sort((a, b) => {
+				if (!a.start_time || a.start_time.startsWith('0001')) return 1;
+				if (!b.start_time || b.start_time.startsWith('0001')) return -1;
+				return new Date(a.start_time).getTime() - new Date(b.start_time).getTime();
+			})
+	);
 	const rejectedItems = $derived(data.items.filter((i) => i.status === 'rejected'));
 
 	let editOpen = $state(false);
