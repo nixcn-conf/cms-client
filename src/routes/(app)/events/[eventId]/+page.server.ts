@@ -15,8 +15,8 @@ import type { DataAgenda, DataAgendaDoc } from '$lib/api';
 import { superValidate, setError } from 'sveltekit-superforms';
 import type { SuperValidated } from 'sveltekit-superforms';
 import { zod, type ZodObjectType } from 'sveltekit-superforms/adapters';
-import { agendaItemSchema } from '$lib/schemas/agenda';
-import type { AgendaItemFormData } from '$lib/schemas/agenda';
+import { agendaItemSchema, agendaSubmitSchema } from '$lib/schemas/agenda';
+import type { AgendaItemFormData, AgendaSubmitFormData } from '$lib/schemas/agenda';
 import { createApiClient } from '$lib/server/api';
 import { callSdk, loadSdk } from '$lib/server/errors';
 import type { Actions, PageServerLoad } from './$types';
@@ -24,6 +24,7 @@ import type { Actions, PageServerLoad } from './$types';
 // sveltekit-superforms ZodObjectType constraint doesn't accept typed ZodObject directly
 // in strict mode — cast required, same pattern as other pages in this project.
 const itemSchema = agendaItemSchema as unknown as ZodObjectType;
+const submitSchema = agendaSubmitSchema as unknown as ZodObjectType;
 
 export const load: PageServerLoad = async (event) => {
 	const api = createApiClient(event);
@@ -86,9 +87,11 @@ export const load: PageServerLoad = async (event) => {
 		}
 	}
 
-	// Cast required: itemSchema is cast to ZodObjectType (strips generic info) so superValidate
+	// Cast required: submitSchema is cast to ZodObjectType (strips generic info) so superValidate
 	// infers Record<string,unknown>. Re-assert to the concrete type for downstream prop checking.
-	const agendaForm = (await superValidate(zod(itemSchema))) as SuperValidated<AgendaItemFormData>;
+	const agendaForm = (await superValidate(
+		zod(submitSchema)
+	)) as SuperValidated<AgendaSubmitFormData>;
 
 	return { ev, descriptionHtml, attendanceGuideHtml, myAgendas, agendaSchedule, agendaForm };
 };
@@ -144,9 +147,9 @@ export const actions: Actions = {
 
 	submitAgenda: async (event) => {
 		const raw = await event.request.formData();
-		const form = await superValidate(raw, zod(itemSchema));
+		const form = await superValidate(raw, zod(submitSchema));
 		if (!form.valid) return fail(400, { form });
-		const fd = form.data as unknown as AgendaItemFormData;
+		const fd = form.data as unknown as AgendaSubmitFormData;
 		const eventId = event.params.eventId;
 
 		const api = createApiClient(event);
@@ -175,13 +178,14 @@ export const actions: Actions = {
 			return setError(form, '', '您已提交 5 个待审核议程，请等待审核后再提交');
 		}
 
+		const fullDescription = `${fd.description}\n\n预计时间：${fd.estimatedTime} 分钟`;
 		const result = await callSdk(() =>
 			postAgendaSubmit({
 				client: api,
 				body: {
 					event_id: eventId,
 					name: fd.name,
-					description: Buffer.from(fd.description).toString('base64')
+					description: Buffer.from(fullDescription).toString('base64')
 				}
 			})
 		);

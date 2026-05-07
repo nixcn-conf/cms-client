@@ -11,11 +11,7 @@ export const agendaItemSchema = z.object({
 export type AgendaItemFormData = z.infer<typeof agendaItemSchema>;
 
 export const agendaSubmitSchema = agendaItemSchema.extend({
-	estimatedTime: z.coerce
-		.number()
-		.int()
-		.min(1, '请填写预计时间')
-		.max(999, '时间最多 999 分钟')
+	estimatedTime: z.coerce.number().int().min(1, '请填写预计时间').max(999, '时间最多 999 分钟')
 });
 
 export type AgendaSubmitFormData = z.infer<typeof agendaSubmitSchema>;
