@@ -1,10 +1,10 @@
 import { z } from 'zod';
 
-// Submit/Update form: name + description
+// Submit/Update form: title + description
 // description is required — backend stores it as base64 markdown for both
 // postAgendaSubmit and patchAgendaUpdate.
 export const agendaItemSchema = z.object({
-	name: z.string().min(1, '请填写名称').max(255, '名称最多 255 字'),
+	title: z.string().min(1, '请填写名称').max(255, '名称最多 255 字'),
 	description: z.string().min(1, '请填写描述')
 });
 

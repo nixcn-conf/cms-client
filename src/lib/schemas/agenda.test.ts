@@ -7,28 +7,28 @@ import {
 } from './agenda';
 
 describe('agendaItemSchema', () => {
-	it('accepts name and description', () => {
-		expect(agendaItemSchema.safeParse({ name: '开幕式', description: '活动开场' }).success).toBe(
+	it('accepts title and description', () => {
+		expect(agendaItemSchema.safeParse({ title: '开幕式', description: '活动开场' }).success).toBe(
 			true
 		);
 	});
 
-	it('rejects empty name', () => {
-		expect(agendaItemSchema.safeParse({ name: '', description: '描述' }).success).toBe(false);
+	it('rejects empty title', () => {
+		expect(agendaItemSchema.safeParse({ title: '', description: '描述' }).success).toBe(false);
 	});
 
-	it('rejects name over 255 chars', () => {
-		expect(agendaItemSchema.safeParse({ name: 'a'.repeat(256), description: '描述' }).success).toBe(
+	it('rejects title over 255 chars', () => {
+		expect(agendaItemSchema.safeParse({ title: 'a'.repeat(256), description: '描述' }).success).toBe(
 			false
 		);
 	});
 
 	it('rejects missing description', () => {
-		expect(agendaItemSchema.safeParse({ name: '开幕式' }).success).toBe(false);
+		expect(agendaItemSchema.safeParse({ title: '开幕式' }).success).toBe(false);
 	});
 
 	it('rejects empty description', () => {
-		expect(agendaItemSchema.safeParse({ name: '开幕式', description: '' }).success).toBe(false);
+		expect(agendaItemSchema.safeParse({ title: '开幕式', description: '' }).success).toBe(false);
 	});
 });
 

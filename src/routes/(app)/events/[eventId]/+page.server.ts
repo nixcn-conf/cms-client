@@ -184,7 +184,7 @@ export const actions: Actions = {
 				client: api,
 				body: {
 					event_id: eventId,
-					name: fd.name,
+					name: fd.title,
 					description: Buffer.from(fullDescription).toString('base64')
 				}
 			})
@@ -209,7 +209,7 @@ export const actions: Actions = {
 				client: api,
 				body: {
 					agenda_id,
-					name: fd.name,
+					name: fd.title,
 					description: Buffer.from(fd.description).toString('base64')
 				}
 			})

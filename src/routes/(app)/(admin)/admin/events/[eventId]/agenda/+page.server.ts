@@ -61,7 +61,7 @@ export const actions: Actions = {
 				client: api,
 				body: {
 					agenda_id,
-					name: fd.name,
+					name: fd.title,
 					// Backend stores description as base64; encode before sending.
 					description: fd.description ? Buffer.from(fd.description).toString('base64') : undefined
 				}

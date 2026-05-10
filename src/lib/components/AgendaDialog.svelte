@@ -39,7 +39,7 @@
 
 	$effect(() => {
 		if (open && mode === 'edit' && item) {
-			$form.name = item.name ?? '';
+			$form.title = item.name ?? '';
 			$form.description = item.description ?? '';
 		} else if (!open) {
 			reset();
@@ -75,18 +75,18 @@
 
 				<div class="flex flex-col gap-1">
 					<label for="agenda-name" class="text-sm font-medium">名称</label>
-					<label class="input w-full {$errors.name ? 'input-error' : ''}">
+					<label class="input w-full {$errors.title ? 'input-error' : ''}">
 						<input
 							id="agenda-name"
-							name="name"
+							name="title"
 							type="text"
 							placeholder="议程标题"
 							maxlength="255"
-							bind:value={$form.name}
+							bind:value={$form.title}
 						/>
 					</label>
-					{#if $errors.name}
-						<p class="text-xs text-error">{$errors.name}</p>
+					{#if $errors.title}
+						<p class="text-xs text-error">{$errors.title}</p>
 					{/if}
 				</div>
 
