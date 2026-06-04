@@ -1,8 +1,9 @@
 <script lang="ts">
 	import dayjs from '$lib/dayjs';
-	import type { DataAgendaDoc } from '$lib/api';
+	import { resolve } from '$app/paths';
+	import type { ServiceAgendaAgendaListItem } from '$lib/api';
 
-	type Item = DataAgendaDoc & { descriptionHtml: string | null };
+	type Item = ServiceAgendaAgendaListItem & { descriptionHtml: string | null };
 
 	const { items }: { items: Item[] } = $props();
 
@@ -43,6 +44,16 @@
 								<!-- Content column -->
 								<div class="min-w-0 flex-1">
 									<div class="font-sans text-sm font-medium">{item.name}</div>
+									{#if item.user_profile?.user_id}
+										<p class="mt-0.5 text-xs text-base-content/50">
+											<a
+												href={resolve(`/profile/${item.user_profile.user_id}` as '/')}
+												class="link link-hover"
+											>
+												{item.user_profile.nickname ?? item.user_profile.username}
+											</a>
+										</p>
+									{/if}
 									{#if item.descriptionHtml}
 										<!-- eslint-disable svelte/no-at-html-tags -->
 										<div class="prose prose-sm mt-1 max-w-none dark:prose-invert">
