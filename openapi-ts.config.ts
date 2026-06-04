@@ -1,7 +1,7 @@
 import { defineConfig } from '@hey-api/openapi-ts';
 
 export default defineConfig({
-	input: 'http://10.0.0.10:8000/swagger/doc.json',
+	input: 'http://100.79.132.76:8000/swagger/doc.json',
 	output: 'src/lib/api',
 	plugins: [
 		'@hey-api/client-fetch',

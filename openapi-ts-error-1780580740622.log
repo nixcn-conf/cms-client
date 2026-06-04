@@ -1,0 +1,13 @@
+[2026-06-04T13:45:40.622Z] Error: Request failed with status 500: fetch failed
+Stack:
+Error: Request failed with status 500: fetch failed
+    at getSpecData (file:///var/home/nvirellia/Projects/cms-client/node_modules/.pnpm/@hey-api+openapi-ts@0.96.0_typescript@6.0.2/node_modules/@hey-api/openapi-ts/dist/src-D2PCex5z.mjs:73:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async createClient$1 (file:///var/home/nvirellia/Projects/cms-client/node_modules/.pnpm/@hey-api+openapi-ts@0.96.0_typescript@6.0.2/node_modules/@hey-api/openapi-ts/dist/src-D2PCex5z.mjs:80:20)
+    at async file:///var/home/nvirellia/Projects/cms-client/node_modules/.pnpm/@hey-api+openapi-ts@0.96.0_typescript@6.0.2/node_modules/@hey-api/openapi-ts/dist/src-D2PCex5z.mjs:203:12
+    at async Promise.all (index 0)
+    at async createClient (file:///var/home/nvirellia/Projects/cms-client/node_modules/.pnpm/@hey-api+openapi-ts@0.96.0_typescript@6.0.2/node_modules/@hey-api/openapi-ts/dist/src-D2PCex5z.mjs:201:21)
+    at async Command.<anonymous> (file:///var/home/nvirellia/Projects/cms-client/node_modules/.pnpm/@hey-api+openapi-ts@0.96.0_typescript@6.0.2/node_modules/@hey-api/openapi-ts/dist/run.mjs:35:8)
+    at async Command.parseAsync (/var/home/nvirellia/Projects/cms-client/node_modules/.pnpm/commander@14.0.3/node_modules/commander/lib/command.js:1122:5)
+    at async runCli (file:///var/home/nvirellia/Projects/cms-client/node_modules/.pnpm/@hey-api+openapi-ts@0.96.0_typescript@6.0.2/node_modules/@hey-api/openapi-ts/dist/run.mjs:39:3)
