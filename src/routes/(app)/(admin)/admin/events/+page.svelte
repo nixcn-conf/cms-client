@@ -66,8 +66,8 @@
 
 					<!-- Date range — hidden on mobile -->
 					<div class="hidden font-mono text-xs leading-relaxed text-base-content/40 lg:block">
-						<span class="block">{dayjs.utc(ev.start_time).format('YYYY-MM-DD')}</span>
-						<span class="block">{dayjs.utc(ev.end_time).format('YYYY-MM-DD')}</span>
+						<span class="block">{dayjs(ev.start_time).format('YYYY-MM-DD')}</span>
+						<span class="block">{dayjs(ev.end_time).format('YYYY-MM-DD')}</span>
 					</div>
 
 					<!-- Join count — hidden on mobile -->

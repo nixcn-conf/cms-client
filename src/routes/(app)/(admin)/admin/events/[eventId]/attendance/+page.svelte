@@ -63,7 +63,7 @@
 						<tr>
 							<td class="font-mono text-sm">{a.user_info.nickname ?? a.user_info.username}</td>
 							<td class="font-mono text-xs text-base-content/50">
-								{a.joined_at ? dayjs.utc(a.joined_at).format('MM-DD HH:mm') : '—'}
+								{a.joined_at ? dayjs(a.joined_at).format('MM-DD HH:mm') : '—'}
 							</td>
 							<td class="text-center">
 								{#if a.kyc_info != null}

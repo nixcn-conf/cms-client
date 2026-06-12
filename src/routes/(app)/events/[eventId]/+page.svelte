@@ -20,8 +20,8 @@
 	const kyc = untrack(() => createKycState(ev.event_id));
 	let joinOpen = $state(false);
 
-	const startStr = $derived(dayjs.utc(ev.start_time).format('YYYY年MM月DD日'));
-	const endStr = $derived(dayjs.utc(ev.end_time).format('YYYY年MM月DD日'));
+	const startStr = $derived(dayjs(ev.start_time).format('YYYY年MM月DD日'));
+	const endStr = $derived(dayjs(ev.end_time).format('YYYY年MM月DD日'));
 
 	// Check-in is active only while the event is ongoing (client clock).
 	// SSR renders "未到签到时间" as a safe default; $derived updates on mount.
