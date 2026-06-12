@@ -30,7 +30,8 @@ export const load: PageServerLoad = async ({ parent }) => {
 			description,
 			attendanceGuide
 		},
-		zod(schema)
+		zod(schema),
+		{ errors: false }
 	);
 	return { form, rawStartTime: ev.start_time ?? '', rawEndTime: ev.end_time ?? '' };
 };
