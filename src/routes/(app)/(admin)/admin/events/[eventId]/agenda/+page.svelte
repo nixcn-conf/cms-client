@@ -9,6 +9,7 @@
 	import type { PageData } from './$types';
 	import type { ServiceAgendaAgendaListItem } from '$lib/api';
 	import { validateAgendaTimeRange } from '$lib/schemas/agenda';
+	import { toLocalDatetimeStr } from '$lib/utils/time';
 
 	let { data }: { data: PageData } = $props();
 
@@ -39,6 +40,14 @@
 	} = untrack(() =>
 		superForm(data.approveForm, {
 			dataType: 'form',
+			onSubmit: ({ formData }) => {
+				for (const field of ['start_time', 'end_time']) {
+					const val = formData.get(field);
+					if (typeof val === 'string' && val) {
+						formData.set(field, new Date(val).toISOString());
+					}
+				}
+			},
 			onResult: ({ result }) => {
 				if (result.type === 'success') {
 					approveOpen = false;
@@ -73,6 +82,14 @@
 	} = untrack(() =>
 		superForm(data.scheduleForm, {
 			dataType: 'form',
+			onSubmit: ({ formData }) => {
+				for (const field of ['start_time', 'end_time']) {
+					const val = formData.get(field);
+					if (typeof val === 'string' && val) {
+						formData.set(field, new Date(val).toISOString());
+					}
+				}
+			},
 			onResult: ({ result }) => {
 				if (result.type === 'success') {
 					scheduleOpen = false;
@@ -91,9 +108,9 @@
 
 	function openSchedule(item: ServiceAgendaAgendaListItem) {
 		editingItem = item;
-		// Pre-fill existing times if present; datetime-local expects "YYYY-MM-DDTHH:mm"
-		$scheduleForm.start_time = item.start_time ? item.start_time.slice(0, 16) : '';
-		$scheduleForm.end_time = item.end_time ? item.end_time.slice(0, 16) : '';
+		// Pre-fill existing times if present; datetime-local expects "YYYY-MM-DDTHH:mm" in local time
+		$scheduleForm.start_time = item.start_time ? toLocalDatetimeStr(item.start_time) : '';
+		$scheduleForm.end_time = item.end_time ? toLocalDatetimeStr(item.end_time) : '';
 		scheduleOpen = true;
 	}
 
@@ -246,8 +263,8 @@
 							{/if}
 							{#if item.status === 'approved' && item.start_time && !item.start_time.startsWith('0001')}
 								<p class="font-mono text-xs text-base-content/40">
-									{dayjs.utc(item.start_time).format('MM-DD HH:mm')} —
-									{item.end_time ? dayjs.utc(item.end_time).format('HH:mm') : '?'}
+									{dayjs(item.start_time).format('MM-DD HH:mm')} —
+									{item.end_time ? dayjs(item.end_time).format('HH:mm') : '?'}
 								</p>
 							{/if}
 						</div>

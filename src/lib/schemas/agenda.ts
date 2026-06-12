@@ -36,7 +36,7 @@ export type AgendaApproveFormData = z.infer<typeof agendaApproveSchema>;
  * Validates that an agenda slot falls within the event's time bounds and that
  * end is after start. Returns an error message string on failure, null on success.
  *
- * `startTime` / `endTime` are datetime-local strings ("YYYY-MM-DDTHH:mm").
+ * `startTime` / `endTime` are UTC ISO 8601 strings as submitted by the form.
  * `evStart` / `evEnd` are ISO 8601 strings from the API.
  * Both sides are compared as UTC milliseconds — timezone-safe.
  */
