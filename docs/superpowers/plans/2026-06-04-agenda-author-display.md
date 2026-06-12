@@ -22,15 +22,19 @@
 `DataAgendaDoc` was removed from the SDK. The load function still references it in the import and the `agendaSchedule` variable type.
 
 **Files:**
+
 - Modify: `src/routes/(app)/events/[eventId]/+page.server.ts`
 
 - [ ] **Step 1: Update the import**
 
 On line 14, change:
+
 ```ts
 import type { DataAgenda, DataAgendaDoc } from '$lib/api';
 ```
+
 to:
+
 ```ts
 import type { DataAgenda, ServiceAgendaAgendaListItem } from '$lib/api';
 ```
@@ -38,10 +42,13 @@ import type { DataAgenda, ServiceAgendaAgendaListItem } from '$lib/api';
 - [ ] **Step 2: Update the variable type annotation**
 
 On line 73, change:
+
 ```ts
 let agendaSchedule: Array<DataAgendaDoc & { descriptionHtml: string | null }> = [];
 ```
+
 to:
+
 ```ts
 let agendaSchedule: Array<ServiceAgendaAgendaListItem & { descriptionHtml: string | null }> = [];
 ```
@@ -51,6 +58,7 @@ let agendaSchedule: Array<ServiceAgendaAgendaListItem & { descriptionHtml: strin
 ```bash
 pnpm check
 ```
+
 Expected: no errors mentioning `DataAgendaDoc`.
 
 ---
@@ -58,11 +66,13 @@ Expected: no errors mentioning `DataAgendaDoc`.
 ### Task 2: Update `AgendaSchedule.svelte` — fix type and add author link
 
 **Files:**
+
 - Modify: `src/lib/components/AgendaSchedule.svelte`
 
 - [ ] **Step 1: Fix the import and type alias**
 
 Replace the current `<script>` block top (lines 1–7):
+
 ```svelte
 <script lang="ts">
 	import dayjs from '$lib/dayjs';
@@ -70,7 +80,9 @@ Replace the current `<script>` block top (lines 1–7):
 
 	type Item = DataAgendaDoc & { descriptionHtml: string | null };
 ```
+
 with:
+
 ```svelte
 <script lang="ts">
 	import dayjs from '$lib/dayjs';
@@ -83,10 +95,13 @@ with:
 - [ ] **Step 2: Add the author link beneath the item name**
 
 In the content column (currently around line 45), after:
+
 ```svelte
 <div class="font-sans text-sm font-medium">{item.name}</div>
 ```
+
 add:
+
 ```svelte
 {#if item.user_profile}
   <p class="mt-0.5 text-xs text-base-content/50">
@@ -105,6 +120,7 @@ add:
 ```bash
 pnpm check
 ```
+
 Expected: exits 0, no errors.
 
 - [ ] **Step 4: Lint and auto-format**
@@ -112,6 +128,7 @@ Expected: exits 0, no errors.
 ```bash
 pnpm lint:fix
 ```
+
 Expected: exits 0 (or only prints files it reformatted — no unfixable lint errors).
 
 - [ ] **Step 5: Commit**
