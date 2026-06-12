@@ -42,9 +42,9 @@ initial page load. This is acceptable for an authenticated app where SSR is for 
  * Call only in browser context.
  */
 export function toLocalDatetimeStr(utcISO: string): string {
-    const d = new Date(utcISO);
-    const pad = (n: number) => n.toString().padStart(2, '0');
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+	const d = new Date(utcISO);
+	const pad = (n: number) => n.toString().padStart(2, '0');
+	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 ```
 
@@ -59,16 +59,17 @@ field values from local time to UTC ISO before posting.
 ```ts
 // pattern used in every affected superForm() call
 onSubmit: ({ formData }) => {
-    for (const field of ['start_time', 'end_time']) {
-        const val = formData.get(field);
-        if (typeof val === 'string' && val) {
-            formData.set(field, new Date(val).toISOString());
-        }
-    }
-}
+	for (const field of ['start_time', 'end_time']) {
+		const val = formData.get(field);
+		if (typeof val === 'string' && val) {
+			formData.set(field, new Date(val).toISOString());
+		}
+	}
+};
 ```
 
 **Affected forms:**
+
 - `EventForm.svelte` — event create and update
 - Agenda approve form in `admin/events/[eventId]/agenda/+page.svelte`
 - Agenda schedule form in `admin/events/[eventId]/agenda/+page.svelte`
@@ -98,9 +99,9 @@ as separate page data fields and leaves the superforms defaults empty:
 ```ts
 // +page.server.ts load change
 return {
-    form,                        // start_time / end_time defaults are empty strings
-    rawStartTime: ev.start_time, // raw UTC ISO for client-side conversion
-    rawEndTime: ev.end_time
+	form, // start_time / end_time defaults are empty strings
+	rawStartTime: ev.start_time, // raw UTC ISO for client-side conversion
+	rawEndTime: ev.end_time
 };
 ```
 
@@ -109,8 +110,8 @@ mode) and uses `$effect` to convert them on mount:
 
 ```ts
 $effect(() => {
-    if (rawStartTime) $form.start_time = toLocalDatetimeStr(rawStartTime);
-    if (rawEndTime)   $form.end_time   = toLocalDatetimeStr(rawEndTime);
+	if (rawStartTime) $form.start_time = toLocalDatetimeStr(rawStartTime);
+	if (rawEndTime) $form.end_time = toLocalDatetimeStr(rawEndTime);
 });
 ```
 
@@ -121,7 +122,7 @@ times when the admin opens it. The current `.slice(0, 16)` is replaced with `toL
 
 ```ts
 $scheduleForm.start_time = item.start_time ? toLocalDatetimeStr(item.start_time) : '';
-$scheduleForm.end_time   = item.end_time   ? toLocalDatetimeStr(item.end_time)   : '';
+$scheduleForm.end_time = item.end_time ? toLocalDatetimeStr(item.end_time) : '';
 ```
 
 This runs inside a click handler (browser-only context), so `toLocalDatetimeStr` is safe to call
@@ -135,18 +136,18 @@ during hydration.
 
 **Complete list of changed call sites:**
 
-| File | Format string | Type |
-|---|---|---|
-| `src/lib/components/EventCard.svelte:18-19` | `YYYY.MM.DD` | date |
-| `src/lib/components/WorkbenchCurrentEvent.svelte:15` | `MM-DD HH:mm` | date+time |
-| `src/lib/components/WorkbenchUpcoming.svelte:17` | `MM-DD HH:mm` | date+time |
-| `src/lib/components/AgendaSchedule.svelte:13` | `M月D日` | date (group key) |
-| `src/lib/components/AgendaSchedule.svelte:38,41` | `HH:mm` | time |
-| `src/lib/components/AgendaMyList.svelte:80-81` | `MM-DD HH:mm` / `HH:mm` | date+time |
-| `src/routes/(app)/events/[eventId]/+page.svelte:23-24` | `YYYY年MM月DD日` | date |
-| `src/routes/(app)/(admin)/admin/events/+page.svelte:69-70` | `YYYY-MM-DD` | date |
-| `src/routes/(app)/(admin)/admin/events/[eventId]/agenda/+page.svelte:249-250` | `MM-DD HH:mm` / `HH:mm` | date+time |
-| `src/routes/(app)/(admin)/admin/events/[eventId]/attendance/+page.svelte:66` | `MM-DD HH:mm` | date+time |
+| File                                                                          | Format string           | Type             |
+| ----------------------------------------------------------------------------- | ----------------------- | ---------------- |
+| `src/lib/components/EventCard.svelte:18-19`                                   | `YYYY.MM.DD`            | date             |
+| `src/lib/components/WorkbenchCurrentEvent.svelte:15`                          | `MM-DD HH:mm`           | date+time        |
+| `src/lib/components/WorkbenchUpcoming.svelte:17`                              | `MM-DD HH:mm`           | date+time        |
+| `src/lib/components/AgendaSchedule.svelte:13`                                 | `M月D日`                | date (group key) |
+| `src/lib/components/AgendaSchedule.svelte:38,41`                              | `HH:mm`                 | time             |
+| `src/lib/components/AgendaMyList.svelte:80-81`                                | `MM-DD HH:mm` / `HH:mm` | date+time        |
+| `src/routes/(app)/events/[eventId]/+page.svelte:23-24`                        | `YYYY年MM月DD日`        | date             |
+| `src/routes/(app)/(admin)/admin/events/+page.svelte:69-70`                    | `YYYY-MM-DD`            | date             |
+| `src/routes/(app)/(admin)/admin/events/[eventId]/agenda/+page.svelte:249-250` | `MM-DD HH:mm` / `HH:mm` | date+time        |
+| `src/routes/(app)/(admin)/admin/events/[eventId]/attendance/+page.svelte:66`  | `MM-DD HH:mm`           | date+time        |
 
 Note: `AgendaSchedule.svelte` uses the formatted date string as a `{#each}` group key. Using
 local date for grouping is correct behaviour — agenda items that span UTC midnight will be grouped
@@ -160,23 +161,23 @@ in both Node.js and the browser. No changes to these.
 
 ## File Change Summary
 
-| File | Change |
-|---|---|
-| `src/lib/utils/time.ts` | **New** — exports `toLocalDatetimeStr` |
-| `src/lib/schemas/events.ts` | `datetime({ local: true })` → `datetime()` for both time fields |
-| `src/lib/schemas/agenda.ts` | Comment-only update to `validateAgendaTimeRange` docstring |
-| `src/lib/server/events.ts` | `toRFC3339` simplified to pass-through (`return dt ?? undefined`) |
-| `src/lib/components/EventForm.svelte` | Add `rawStartTime`/`rawEndTime` props; `$effect` pre-fill; `onSubmit` UTC conversion |
-| `src/lib/components/AgendaSchedule.svelte` | Drop `.utc()` from all dayjs calls |
-| `src/lib/components/AgendaMyList.svelte` | Drop `.utc()` from all dayjs calls |
-| `src/lib/components/EventCard.svelte` | Drop `.utc()` from date-display derived values |
-| `src/lib/components/WorkbenchCurrentEvent.svelte` | Drop `.utc()` from `fmt` |
-| `src/lib/components/WorkbenchUpcoming.svelte` | Drop `.utc()` from `fmt` |
-| `src/routes/(app)/events/[eventId]/+page.svelte` | Drop `.utc()` from date derived values |
-| `src/routes/(app)/(admin)/admin/events/+page.svelte` | Drop `.utc()` from date display |
-| `src/routes/(app)/(admin)/admin/events/[eventId]/+page.server.ts` | Remove `toDatetimeLocal`; add `rawStartTime`/`rawEndTime` to returned data |
-| `src/routes/(app)/(admin)/admin/events/[eventId]/agenda/+page.svelte` | `onSubmit` UTC conversion for approve+schedule forms; `toLocalDatetimeStr` for schedule pre-fill; drop `.utc()` from display |
-| `src/routes/(app)/(admin)/admin/events/[eventId]/attendance/+page.svelte` | Drop `.utc()` from `joined_at` display |
+| File                                                                      | Change                                                                                                                       |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/utils/time.ts`                                                   | **New** — exports `toLocalDatetimeStr`                                                                                       |
+| `src/lib/schemas/events.ts`                                               | `datetime({ local: true })` → `datetime()` for both time fields                                                              |
+| `src/lib/schemas/agenda.ts`                                               | Comment-only update to `validateAgendaTimeRange` docstring                                                                   |
+| `src/lib/server/events.ts`                                                | `toRFC3339` simplified to pass-through (`return dt ?? undefined`)                                                            |
+| `src/lib/components/EventForm.svelte`                                     | Add `rawStartTime`/`rawEndTime` props; `$effect` pre-fill; `onSubmit` UTC conversion                                         |
+| `src/lib/components/AgendaSchedule.svelte`                                | Drop `.utc()` from all dayjs calls                                                                                           |
+| `src/lib/components/AgendaMyList.svelte`                                  | Drop `.utc()` from all dayjs calls                                                                                           |
+| `src/lib/components/EventCard.svelte`                                     | Drop `.utc()` from date-display derived values                                                                               |
+| `src/lib/components/WorkbenchCurrentEvent.svelte`                         | Drop `.utc()` from `fmt`                                                                                                     |
+| `src/lib/components/WorkbenchUpcoming.svelte`                             | Drop `.utc()` from `fmt`                                                                                                     |
+| `src/routes/(app)/events/[eventId]/+page.svelte`                          | Drop `.utc()` from date derived values                                                                                       |
+| `src/routes/(app)/(admin)/admin/events/+page.svelte`                      | Drop `.utc()` from date display                                                                                              |
+| `src/routes/(app)/(admin)/admin/events/[eventId]/+page.server.ts`         | Remove `toDatetimeLocal`; add `rawStartTime`/`rawEndTime` to returned data                                                   |
+| `src/routes/(app)/(admin)/admin/events/[eventId]/agenda/+page.svelte`     | `onSubmit` UTC conversion for approve+schedule forms; `toLocalDatetimeStr` for schedule pre-fill; drop `.utc()` from display |
+| `src/routes/(app)/(admin)/admin/events/[eventId]/attendance/+page.svelte` | Drop `.utc()` from `joined_at` display                                                                                       |
 
 ## Testing
 

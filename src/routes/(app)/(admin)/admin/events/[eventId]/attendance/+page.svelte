@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import dayjs from '$lib/dayjs';
 	import type { PageData } from './$types';
 
@@ -96,14 +97,18 @@
 				<div class="join">
 					{#if data.page > 1}
 						<a
-							href={`${page.url.pathname}?page=${data.page - 1}`}
+							href={resolve(
+								`/admin/events/${page.params.eventId}/attendance?page=${data.page - 1}` as '/'
+							)}
 							class="btn join-item btn-sm"
 							aria-label="上一页">«</a
 						>
 					{/if}
 					{#if hasNextPage}
 						<a
-							href={`${page.url.pathname}?page=${data.page + 1}`}
+							href={resolve(
+								`/admin/events/${page.params.eventId}/attendance?page=${data.page + 1}` as '/'
+							)}
 							class="btn join-item btn-sm"
 							aria-label="下一页">»</a
 						>

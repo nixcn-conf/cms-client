@@ -18,9 +18,9 @@ describe('agendaItemSchema', () => {
 	});
 
 	it('rejects title over 255 chars', () => {
-		expect(agendaItemSchema.safeParse({ title: 'a'.repeat(256), description: '描述' }).success).toBe(
-			false
-		);
+		expect(
+			agendaItemSchema.safeParse({ title: 'a'.repeat(256), description: '描述' }).success
+		).toBe(false);
 	});
 
 	it('rejects missing description', () => {
