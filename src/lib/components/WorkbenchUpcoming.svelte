@@ -14,7 +14,7 @@
 		([...events, null, null, null] as (ServiceEventEventListItems | null)[]).slice(0, 3)
 	);
 
-	const fmt = (iso: string) => dayjs.utc(iso).format('MM-DD HH:mm');
+	const fmt = (iso: string) => dayjs(iso).format('MM-DD HH:mm');
 </script>
 
 <div class="card bg-base-300 card-border">

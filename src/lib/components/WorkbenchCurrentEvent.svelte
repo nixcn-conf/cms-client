@@ -12,7 +12,7 @@
 		event: CurrentEvent | null;
 	} = $props();
 
-	const fmt = (iso: string) => dayjs.utc(iso).format('MM-DD HH:mm');
+	const fmt = (iso: string) => dayjs(iso).format('MM-DD HH:mm');
 </script>
 
 <div class="card relative overflow-hidden bg-base-300 card-border">

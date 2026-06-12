@@ -10,7 +10,7 @@
 	const groupedByDay = $derived.by(() => {
 		const groups: { day: string; dayItems: Item[] }[] = [];
 		for (const item of items) {
-			const day = dayjs.utc(item.start_time).format('M月D日');
+			const day = dayjs(item.start_time).format('M月D日');
 			const group = groups.find((g) => g.day === day);
 			if (group) {
 				group.dayItems.push(item);
@@ -35,10 +35,10 @@
 								<!-- Time column -->
 								<div class="w-16 shrink-0 text-right">
 									<div class="font-mono text-xs text-primary">
-										{dayjs.utc(item.start_time).format('HH:mm')}
+										{dayjs(item.start_time).format('HH:mm')}
 									</div>
 									<div class="font-mono text-xs text-base-content/40">
-										– {dayjs.utc(item.end_time).format('HH:mm')}
+										– {dayjs(item.end_time).format('HH:mm')}
 									</div>
 								</div>
 								<!-- Content column -->

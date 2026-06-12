@@ -77,8 +77,8 @@
 						<!-- Time range — only for approved + scheduled (start_time set) -->
 						{#if agenda.status === 'approved' && agenda.start_time}
 							<p class="mt-0.5 font-mono text-xs text-base-content/40">
-								{dayjs.utc(agenda.start_time).format('MM-DD HH:mm')} – {dayjs
-									.utc(agenda.end_time)
+								{dayjs(agenda.start_time).format('MM-DD HH:mm')} – {dayjs
+									(agenda.end_time)
 									.format('HH:mm')}
 							</p>
 						{/if}
