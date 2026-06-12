@@ -12,4 +12,6 @@
 	action="?/update"
 	isEdit={true}
 	userLevel={data.user?.permission_level ?? 30}
+	rawStartTime={data.rawStartTime}
+	rawEndTime={data.rawEndTime}
 />

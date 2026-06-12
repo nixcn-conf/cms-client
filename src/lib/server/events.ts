@@ -1,10 +1,8 @@
 import type { EventFormData } from '$lib/schemas/events';
 
-// datetime-local inputs produce 'YYYY-MM-DDTHH:mm' (no timezone). The backend
-// requires RFC3339 (e.g. '2026-06-01T09:00:00.000Z'). Convert via Date — same
-// pattern as the React reference implementation (event-admin-form.container.tsx).
+// onSubmit in EventForm converts datetime-local to UTC ISO before posting.
 function toRFC3339(dt: string | undefined): string | undefined {
-	return dt ? new Date(dt).toISOString() : undefined;
+	return dt || undefined;
 }
 
 /**

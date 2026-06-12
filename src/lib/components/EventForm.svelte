@@ -7,18 +7,23 @@
 	import MarkdownEditor from './MarkdownEditor.svelte';
 	import type { SuperValidated } from 'sveltekit-superforms';
 	import type { EventFormData } from '$lib/schemas/events';
+	import { toLocalDatetimeStr } from '$lib/utils/time';
 
 	let {
 		form: formData,
 		action,
 		isEdit = false,
-		userLevel = 30
+		userLevel = 30,
+		rawStartTime = '',
+		rawEndTime = ''
 	}: {
 		form: SuperValidated<EventFormData>;
 		/** SvelteKit form action — e.g. '?/create' or '?/update' */
 		action: string;
 		isEdit?: boolean;
 		userLevel?: number;
+		rawStartTime?: string;
+		rawEndTime?: string;
 	} = $props();
 
 	let saved = $state(false);
@@ -40,9 +45,22 @@
 			resetForm: false,
 			onUpdated: ({ form: f }) => {
 				if (isEdit && f.valid) saved = true;
+			},
+			onSubmit: ({ formData: fd }) => {
+				for (const field of ['start_time', 'end_time']) {
+					const val = fd.get(field);
+					if (typeof val === 'string' && val) {
+						fd.set(field, new Date(val).toISOString());
+					}
+				}
 			}
 		})
 	);
+
+	$effect(() => {
+		if (rawStartTime) $form.start_time = toLocalDatetimeStr(rawStartTime);
+		if (rawEndTime) $form.end_time = toLocalDatetimeStr(rawEndTime);
+	});
 
 	// Separate $state for markdown fields so MarkdownEditor can bind:value.
 	// The textarea inside MarkdownEditor carries name="description"/name="attendanceGuide"

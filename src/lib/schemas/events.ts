@@ -4,9 +4,8 @@ export const eventSchema = z
 	.object({
 		name: z.string().min(1, '请填写活动名称'),
 		subtitle: z.string().min(1, '请填写副标题'),
-		// { local: true } accepts 'YYYY-MM-DDTHH:mm' from datetime-local inputs
-		start_time: z.string().datetime({ local: true, message: '请选择有效的开始时间' }),
-		end_time: z.string().datetime({ local: true, message: '请选择有效的结束时间' }),
+		start_time: z.string().datetime({ message: '请选择有效的开始时间' }),
+		end_time: z.string().datetime({ message: '请选择有效的结束时间' }),
 		quota: z.coerce.number().int().positive().optional(),
 		type: z.enum(['official', 'party']),
 		enable_kyc: z.boolean().default(false),

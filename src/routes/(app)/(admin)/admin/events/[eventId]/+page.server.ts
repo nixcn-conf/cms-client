@@ -14,21 +14,14 @@ import type { PageServerLoad, Actions } from './$types';
 // superforms' ZodObjectType constraint doesn't accept ZodEffects directly.
 const schema = eventSchema as unknown as ZodObjectType;
 
-// datetime-local inputs require 'YYYY-MM-DDTHH:mm'; the API returns full ISO strings
-// like '2026-06-01T09:00:00Z'. Slicing to 16 chars gives the right format regardless
-// of whether the backend appends seconds, a Z, or an offset.
-function toDatetimeLocal(s: string | undefined | null): string {
-	return s ? s.slice(0, 16) : '';
-}
-
 export const load: PageServerLoad = async ({ parent }) => {
 	const { ev, description, attendanceGuide } = await parent();
 	const form = await superValidate(
 		{
 			name: ev.name ?? '',
 			subtitle: ev.subtitle ?? '',
-			start_time: toDatetimeLocal(ev.start_time),
-			end_time: toDatetimeLocal(ev.end_time),
+			start_time: '',
+			end_time: '',
 			quota: ev.quota,
 			type: (ev.type as 'official' | 'party') ?? 'party',
 			enable_kyc: ev.enable_kyc ?? false,
@@ -39,7 +32,7 @@ export const load: PageServerLoad = async ({ parent }) => {
 		},
 		zod(schema)
 	);
-	return { form };
+	return { form, rawStartTime: ev.start_time ?? '', rawEndTime: ev.end_time ?? '' };
 };
 
 export const actions: Actions = {
