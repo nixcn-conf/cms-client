@@ -53,6 +53,7 @@
 	});
 
 	function beep() {
+		if (!browser) return;
 		const ctx = new AudioContext();
 		const osc = ctx.createOscillator();
 		const gain = ctx.createGain();
@@ -64,6 +65,7 @@
 		gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.2);
 		osc.start(ctx.currentTime);
 		osc.stop(ctx.currentTime + 0.2);
+		osc.onended = () => ctx.close();
 	}
 </script>
 
