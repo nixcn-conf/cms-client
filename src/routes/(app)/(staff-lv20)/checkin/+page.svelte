@@ -15,6 +15,7 @@
 	let resetTimer: ReturnType<typeof setTimeout> | null = null;
 
 	function showResult(kind: 'success' | 'error', msg: string) {
+		if (kind === 'success') beep();
 		resultKind = kind;
 		resultMsg = msg;
 		if (resetTimer) clearTimeout(resetTimer);
@@ -50,15 +51,35 @@
 	$effect(() => () => {
 		if (resetTimer) clearTimeout(resetTimer);
 	});
+
+	function beep() {
+		const ctx = new AudioContext();
+		const osc = ctx.createOscillator();
+		const gain = ctx.createGain();
+		osc.connect(gain);
+		gain.connect(ctx.destination);
+		osc.type = 'sine';
+		osc.frequency.value = 880;
+		gain.gain.setValueAtTime(0.3, ctx.currentTime);
+		gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.2);
+		osc.start(ctx.currentTime);
+		osc.stop(ctx.currentTime + 0.2);
+	}
 </script>
 
 <div class="mx-auto max-w-sm px-4 py-8">
 	<h1 class="mb-6 font-sans text-xl font-semibold">扫码签到</h1>
 
-	{#if resultKind === 'success'}
-		<div class="mb-4 alert alert-soft alert-success">签到成功</div>
-	{:else if resultKind === 'error'}
+	{#if resultKind === 'error'}
 		<div class="mb-4 alert alert-soft alert-error">{resultMsg}</div>
+	{/if}
+
+	{#if resultKind === 'success'}
+		<div class="toast toast-end toast-top z-50">
+			<div class="alert alert-success">
+				<span>签到成功</span>
+			</div>
+		</div>
 	{/if}
 
 	<form bind:this={formEl} method="POST" action="?/submit" use:enhance class="flex flex-col gap-6">

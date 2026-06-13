@@ -28,8 +28,8 @@ test('staff scanner: valid code shows success alert', async ({ page, staffUser }
 		await boxes.nth(i).fill(digits[i]);
 	}
 
-	// Last digit fill auto-submits; wait for success alert
-	await expect(page.getByText('签到成功')).toBeVisible({ timeout: 5000 });
+	// Last digit fill auto-submits; wait for success toast
+	await expect(page.locator('.toast').getByText('签到成功')).toBeVisible({ timeout: 5000 });
 });
 
 test('staff scanner: backend error shows error alert', async ({ page, staffUser }) => {
