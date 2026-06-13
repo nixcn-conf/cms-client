@@ -95,12 +95,12 @@ export const actions: Actions = {
 		);
 
 		if (isErr(result)) {
-			const msg = unwrapErr(result).message;
-			// Heuristic: username-taken errors come back as a generic envelope;
-			// match by message substring so the error attaches to the username
-			// field rather than the top-level alert banner.
-			const field = /用户名|username/i.test(msg) ? 'username' : '';
-			return setError(form, field, msg);
+			const err = unwrapErr(result);
+			if (err.status === 500) {
+				return setError(form, 'username', '用户名已被占用');
+			}
+			const field = /用户名|username/i.test(err.message) ? 'username' : '';
+			return setError(form, field, err.message);
 		}
 
 		return { form };

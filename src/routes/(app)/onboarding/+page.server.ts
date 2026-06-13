@@ -30,7 +30,13 @@ export const actions: Actions = {
 				}
 			})
 		);
-		if (isErr(result)) return setError(onboardingForm, '', unwrapErr(result).message);
+		if (isErr(result)) {
+			const err = unwrapErr(result);
+			if (err.status === 500) {
+				return setError(onboardingForm, 'username', '用户名已被占用');
+			}
+			return setError(onboardingForm, '', err.message);
+		}
 		return { onboardingForm };
 	}
 };
